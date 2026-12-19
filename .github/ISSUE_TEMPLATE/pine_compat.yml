@@ -9,7 +9,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: OpenBar Version / 版本号
+      label: Dela.ai Version / 版本号
       placeholder: e.g. v0.12.13
     validations:
       required: true
@@ -30,6 +30,6 @@ body:
     id: expected
     attributes:
       label: Expected vs Actual / 预期与实际表现
-      placeholder: What does TradingView show, and what error or visual difference happens in OpenBar?
+      placeholder: What does TradingView show, and what error or visual difference happens in Dela.ai?
     validations:
       required: true

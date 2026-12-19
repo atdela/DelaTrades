@@ -139,7 +139,7 @@ func (a *application) closeSettings(keep bool) {
 	}
 }
 
-// language is the language OpenBar shows, as the user chose it: "" follows
+// language is the language Dela.ai shows, as the user chose it: "" follows
 // the system's, else "zh-Hans" or "en". The app's is MyGo's, which keeps
 // the choice for the next launches; ownLanguage stands in for it in tests.
 type language struct {
@@ -155,7 +155,7 @@ func ownLanguage() language {
 	}
 }
 
-// languages are those OpenBar speaks, each named in itself.
+// languages are those Dela.ai speaks, each named in itself.
 var languages = []option{{"", "跟随系统"}, {"zh-Hans", "简体中文"}, {"en", "English"}}
 
 // gearButton opens the settings.
@@ -580,7 +580,7 @@ func (a *application) dataPage(t *ui.Theme, k palette) {
 		ui.TextInput(tqPassValue).OnChange(func() { a.set.TqPass = tqPassValue.Peek() }).Password(true).Key("tq-pass").Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).Label(lang.T("快期密码"))
 	})
 	ui.Column().Style(s.Width(s.Fill), s.Padding(4, 0, 0, 162), s.Gap(6)).Children(func() {
-		ui.Text(lang.T("账号和密码原样存在这台电脑的 OpenBar 设置文件里，只用来登录天勤行情。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		ui.Text(lang.T("账号和密码原样存在这台电脑的 Dela.ai 设置文件里，只用来登录天勤行情。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
 		ui.Link(lang.T("没有账号？到信易科技免费注册"), "https://www.shinnytech.com/register-intro/")
 	})
 	a.oandaSettings(t, k)
@@ -719,8 +719,8 @@ func (a *application) apiPage(t *ui.Theme, k palette) {
 		}
 	})
 	section(t, "MCP")
-	sectionNote(t, "Claude Code 等 MCP 客户端可把 OpenBar 当工具用：读图表状态、K 线、足迹、GEX、永续的持仓量与资金费率、爆仓和爆仓价位估算。先启用上面的本地 API，再在终端运行：")
-	cmd := "claude mcp add --transport http openbar http://127.0.0.1:" + strconv.Itoa(localAPIPort(a.set.LocalAPIPort)) + "/mcp"
+	sectionNote(t, "Claude Code 等 MCP 客户端可把 Dela.ai 当工具用：读图表状态、K 线、足迹、GEX、永续的持仓量与资金费率、爆仓和爆仓价位估算。先启用上面的本地 API，再在终端运行：")
+	cmd := "claude mcp add --transport http dela-ai http://127.0.0.1:" + strconv.Itoa(localAPIPort(a.set.LocalAPIPort)) + "/mcp"
 	ui.Row().Style(s.Width(s.Fill), s.MaxWidth(noteW), s.Padding(8, 12), s.Gap(10), s.Align(s.Center), s.Radius(6), s.Background(k.field)).Children(func() {
 		ui.Text(cmd).Style(s.FontSize(12), s.FontFeatures("tnum"), s.TextColor(t.Text), s.Grow(1), s.MinWidth(0))
 		ui.Button(lang.T("复制")).Key("mcp-copy").OnClick(func() {

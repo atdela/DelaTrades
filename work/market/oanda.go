@@ -47,7 +47,7 @@ const (
 	oandaLiveS     = "https://stream-fxtrade.oanda.com"
 	oandaDemoS     = "https://stream-fxpractice.oanda.com"
 	// oandaPage is how many bars one request asks for: OANDA takes 5000, and
-	// a thousand is what the rest of OpenBar pages by.
+	// a thousand is what the rest of Dela.ai pages by.
 	oandaPage = 1000
 )
 
@@ -78,13 +78,13 @@ func (o Oanda) every(defaults time.Duration) time.Duration {
 	return defaults
 }
 
-// IsOanda is whether OpenBar's name for a market is one of OANDA's:
+// IsOanda is whether Dela.ai's name for a market is one of OANDA's:
 // "Oanda:XAUUSD", or "OANDA:XAUUSD" as earlier builds wrote it.
 func IsOanda(id string) bool {
 	return strings.HasPrefix(id, oandaPrefix) || strings.HasPrefix(id, oandaOldPrefix)
 }
 
-// OandaName is the market's name as OpenBar writes it: "Oanda:XAUUSD" for
+// OandaName is the market's name as Dela.ai writes it: "Oanda:XAUUSD" for
 // the account's "XAU_USD".
 func OandaName(code string) string {
 	return oandaPrefix + strings.ReplaceAll(code, "_", "")
@@ -110,7 +110,7 @@ func oandaCode(id string) (string, error) {
 	return code, nil
 }
 
-// oandaLengths are the bars OANDA has, as OpenBar names them; the others
+// oandaLengths are the bars OANDA has, as Dela.ai names them; the others
 // are made of these.
 var oandaLengths = []string{"1m", "2m", "4m", "5m", "10m", "15m", "30m", "1h", "2h", "3h", "4h", "6h", "8h", "12h", "1d", "1w", "1M"}
 
@@ -121,7 +121,7 @@ var oandaGranularity = map[string]string{
 	"1d": "D", "1w": "W", "1M": "M",
 }
 
-// oandaExtras are the markets OpenBar charts from OANDA even where the
+// oandaExtras are the markets Dela.ai charts from OANDA even where the
 // account does not trade them: a demo account of pairs has no gold in its
 // instruments at all, yet OANDA has its bars and its prices. They are asked
 // for, charted and quoted, never ordered.
@@ -167,7 +167,7 @@ func (o Oanda) Klines(ctx context.Context, symbol, interval string, end int64, l
 
 // candles is up to count of code's bars of granularity opening at or before
 // end, oldest first, the newest when end is 0. Days and weeks open at London
-// midnight and on Monday, as the rest of OpenBar's forex does; a spot CFD's
+// midnight and on Monday, as the rest of Dela.ai's forex does; a spot CFD's
 // day opens where its market does, at Opens on its clock: 18:00 in New York
 // for the CME's metals, index CFDs and energy, 01:00 in London for Brent.
 // in is zero for every other market.
@@ -619,7 +619,7 @@ type oandaInstrument struct {
 	MarginRate  string `json:"marginRate"`
 }
 
-// symbol is the instrument as OpenBar knows it: its name, what it reads as
+// symbol is the instrument as Dela.ai knows it: its name, what it reads as
 // and the step of its prices.
 func (in oandaInstrument) symbol() Symbol {
 	return Symbol{Name: OandaName(in.Name), Base: strings.ReplaceAll(in.Name, "_", ""), Tick: math.Pow(10, float64(in.PipLocation)), Desc: in.DisplayName}
@@ -684,9 +684,9 @@ func oandaKind(in oandaInstrument) string {
 	return ""
 }
 
-// ParseOandaList reads the account's markets as OpenBar's: "Oanda:XAUUSD",
+// ParseOandaList reads the account's markets as Dela.ai's: "Oanda:XAUUSD",
 // gold, with the step of its prices, and the section of the search each is
-// filed under. Its names are the ones OpenBar shows.
+// filed under. Its names are the ones Dela.ai shows.
 func ParseOandaList(data []byte) ([]Instrument, map[string]string, error) {
 	list, err := parseOandaInstruments(data)
 	if err != nil {

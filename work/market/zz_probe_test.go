@@ -19,12 +19,30 @@ type zzWatchSettings struct {
 	} `json:"Exness"`
 }
 
-func TestZZProbeExnessMultiWatch(t *testing.T) {
-	b, _ := os.ReadFile("/Users/hd/Library/Application Support/OpenBar/settings.json")
-	var s zzWatchSettings
-	if err := json.Unmarshal(b, &s); err != nil {
-		t.Fatal(err)
+func loadZZExnessSettings(t *testing.T) zzWatchSettings {
+	t.Helper()
+	if os.Getenv("EXN_LIVE_PROBE") == "" {
+		t.Skip("live Exness probe; set EXN_LIVE_PROBE=1")
 	}
+	for _, p := range []string{
+		"/Users/hd/Library/Application Support/Dela.ai/settings.json",
+		"/Users/hd/Library/Application Support/OpenBar/settings.json",
+	} {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		var s zzWatchSettings
+		if json.Unmarshal(b, &s) == nil {
+			return s
+		}
+	}
+	t.Skip("no Exness settings found")
+	return zzWatchSettings{}
+}
+
+func TestZZProbeExnessMultiWatch(t *testing.T) {
+	s := loadZZExnessSettings(t)
 	e := &Exness{HTTP: &http.Client{Timeout: 20 * time.Second}, APIKey: s.Exness.APIKey, Secret: s.Exness.Secret, Account: s.Exness.AccountID, Gateway: s.Exness.Gateway}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
@@ -43,11 +61,7 @@ func TestZZProbeExnessMultiWatch(t *testing.T) {
 }
 
 func TestZZProbeExnessWeirdSymbol(t *testing.T) {
-	b, _ := os.ReadFile("/Users/hd/Library/Application Support/OpenBar/settings.json")
-	var s zzWatchSettings
-	if err := json.Unmarshal(b, &s); err != nil {
-		t.Fatal(err)
-	}
+	s := loadZZExnessSettings(t)
 	e := &Exness{HTTP: &http.Client{Timeout: 20 * time.Second}, APIKey: s.Exness.APIKey, Secret: s.Exness.Secret, Account: s.Exness.AccountID, Gateway: s.Exness.Gateway}
 	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
 	defer cancel()

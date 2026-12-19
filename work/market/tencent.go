@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-// Tencent's quotes (腾讯财经, gtimg.cn), where OpenBar turns while Eastmoney
+// Tencent's quotes (腾讯财经, gtimg.cn), where Dela.ai turns while Eastmoney
 // does not answer: the same A shares, Hong Kong's and their indices, as they
 // trade, from China with or without a proxy. Its bars are adjusted from the
 // newest back (前复权) as Eastmoney's, and its A shares' volumes come in the
@@ -22,7 +22,7 @@ import (
 // more of them than Eastmoney: about four weeks of 1 minute, six months of 5,
 // a year of 30 and of 60 (measured 2026-12-09 on 600795); 640 days a request.
 // Of Hong Kong's, no bars shorter than a day but its price each minute of the
-// last five days, which OpenBar makes its bars of. Its Hong Kong indices'
+// last five days, which Dela.ai makes its bars of. Its Hong Kong indices'
 // volumes are no number of shares (恒生指数's day: Tencent 152,710,499,872,
 // Eastmoney 8,970,237,440), so their bars from it carry none.
 const (
@@ -31,7 +31,7 @@ const (
 	tencentPrices = "https://qt.gtimg.cn"
 )
 
-// tencent is where Tencent's bars and prices are; "" when OpenBar has no
+// tencent is where Tencent's bars and prices are; "" when Dela.ai has no
 // Tencent to ask, a test's Eastmoney's.
 func (e Eastmoney) tencent() (bars, prices string) {
 	switch {
@@ -116,7 +116,7 @@ func tencentUnit(unit string) time.Duration {
 // most: 1,000 bars of 3 minutes are 3,000 of 1.
 const tencentPages = 8
 
-// A tencentPlan is how OpenBar's bars of an interval are made of Tencent's:
+// A tencentPlan is how Dela.ai's bars of an interval are made of Tencent's:
 // its days, weeks or months (days), or an A share's minutes of unit,
 // grouped by n steps when n says; Hong Kong's from its minutes by n of
 // hkStep (1 for none given).
@@ -368,7 +368,7 @@ func (e Eastmoney) tencentPoints(ctx context.Context, in Instrument) ([]Bar, err
 }
 
 // tencentRow is one of Tencent's bars: when, open, close, high, low and
-// volume, and more OpenBar does not read.
+// volume, and more Dela.ai does not read.
 type tencentRow struct {
 	at string
 	v  [5]float64
@@ -448,7 +448,7 @@ func (e Eastmoney) tencentQuotes(ctx context.Context, ids []string) ([]Ticker, e
 
 // tencentSymbol is in's name and price step from Tencent: the name, in UTF-8
 // with its days; the step from the decimals its price is written with (5.42,
-// 343.000), an index's OpenBar's own (Tencent writes 恒生指数's with 3,
+// 343.000), an index's Dela.ai's own (Tencent writes 恒生指数's with 3,
 // Eastmoney 2).
 func (e Eastmoney) tencentSymbol(ctx context.Context, in Instrument) (Symbol, error) {
 	code, path := tencentCode(in), "/appstock/app/fqkline/get"

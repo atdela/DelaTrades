@@ -236,7 +236,7 @@ func krakenFuturesOrderType(t string) string {
 
 // krakenFuturesOrder parses the wire shapes returned by sendStatus, openOrders
 // and the orders/status history. The nested order fields are flattened so a
-// stop-loss/take-profit and a regular limit look the same to OpenBar.
+// stop-loss/take-profit and a regular limit look the same to Dela.ai.
 func krakenFuturesOrder(r map[string]any) Order {
 	o := Order{
 		ID:       firstText(r, "order_id", "orderId", "uid"),

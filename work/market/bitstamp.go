@@ -23,7 +23,7 @@ const (
 )
 
 // Bitstamp reads Bitstamp's spot pairs, or with Perp its perpetuals, by
-// OpenBar's names for them: "BITSTAMP:BTCUSD", "BITSTAMP:BTCUSD.P".
+// Dela.ai's names for them: "BITSTAMP:BTCUSD", "BITSTAMP:BTCUSD.P".
 type Bitstamp struct {
 	HTTP *http.Client
 	Perp bool
@@ -155,7 +155,7 @@ type bitstampMarket struct {
 	Type     string `json:"market_type"`
 }
 
-// id is OpenBar's name for the market: "BITSTAMP:BTCUSD", "BITSTAMP:BTCUSD.P".
+// id is Dela.ai's name for the market: "BITSTAMP:BTCUSD", "BITSTAMP:BTCUSD.P".
 func (m bitstampMarket) id() string {
 	code, perp := strings.CutSuffix(m.Symbol, "-perp")
 	id := bitstampPrefix + strings.ToUpper(code)

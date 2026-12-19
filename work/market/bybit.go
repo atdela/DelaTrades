@@ -23,7 +23,7 @@ const (
 )
 
 // Bybit reads Bybit's spot pairs, Category "spot", or its USDT perpetuals,
-// "linear", by OpenBar's names for them: "BYBIT:BTCUSDT", "BYBIT:BTCUSDT.P".
+// "linear", by Dela.ai's names for them: "BYBIT:BTCUSDT", "BYBIT:BTCUSDT.P".
 type Bybit struct {
 	HTTP     *http.Client
 	Category string
@@ -31,7 +31,7 @@ type Bybit struct {
 
 func (b Bybit) perp() bool { return b.Category == "linear" }
 
-// id is OpenBar's name for Bybit's symbol.
+// id is Dela.ai's name for Bybit's symbol.
 func (b Bybit) id(symbol string) string {
 	if b.perp() {
 		return bybitPrefix + symbol + ".P"

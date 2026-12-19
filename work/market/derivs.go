@@ -101,7 +101,7 @@ func (p Perp) FundingHours(ctx context.Context, symbol string) (float64, error) 
 // ForceOrder is a liquidation Binance tells of: a long's sold off when
 // Sell, a short's bought back otherwise, filled at T (Unix ms).
 type ForceOrder struct {
-	Symbol     string // OpenBar's name: BTCUSDT.P
+	Symbol     string // Dela.ai's name: BTCUSDT.P
 	T          int64
 	Sell       bool
 	Price, Qty float64 // the average fill and the quantity filled

@@ -1,5 +1,5 @@
-// Package lang says OpenBar's words in the language it shows. The code
-// writes them in Chinese, as OpenBar first spoke; en has them in English.
+// Package lang says Dela.ai's words in the language it shows. The code
+// writes them in Chinese, as Dela.ai first spoke; en has them in English.
 package lang
 
 import (
@@ -14,7 +14,7 @@ var english atomic.Bool
 // any of Chinese ("zh-Hans", "zh-Hant"), English for the rest.
 func Set(tag string) { english.Store(tag != "" && !strings.HasPrefix(tag, "zh")) }
 
-// English is whether OpenBar shows English.
+// English is whether Dela.ai shows English.
 func English() bool { return english.Load() }
 
 // T is s, written in Chinese, in the language shown: s itself where en has

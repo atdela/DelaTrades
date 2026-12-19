@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Command release automates OpenBar's version bump, parallel cross-platform
+// Command release automates Dela.ai's version bump, parallel cross-platform
 // build, packaging, and concurrent GitHub Release upload.
 //
 // Install once for instant startup:
@@ -9,12 +9,12 @@
 //
 // Common commands:
 //
-//	openbar-release changelog 0.12.14
-//	openbar-release bump 0.12.14
-//	openbar-release build -platform darwin/arm64,windows/amd64
-//	openbar-release upload -publish
-//	openbar-release cut 0.12.14 -mode local   # build & publish locally (~25-35s)
-//	openbar-release cut 0.12.14 -mode tag     # push tag for GitHub Actions (~2s local)
+//	dela-ai-release changelog 0.12.14
+//	dela-ai-release bump 0.12.14
+//	dela-ai-release build -platform darwin/arm64,windows/amd64
+//	dela-ai-release upload -publish
+//	dela-ai-release cut 0.12.14 -mode local   # build & publish locally (~25-35s)
+//	dela-ai-release cut 0.12.14 -mode tag     # push tag for GitHub Actions (~2s local)
 package main
 
 import (
@@ -96,10 +96,10 @@ func main() {
 }
 
 func usage() {
-	fmt.Print(`OpenBar fast release tool
+	fmt.Print(`Dela.ai fast release tool
 
 Commands:
-  setup       Pre-install mygo, go-winres, and openbar-release into GOBIN
+  setup       Pre-install mygo, go-winres, and dela-ai-release into GOBIN
   changelog   Draft a CHANGELOG.md section from commits since the last tag
   bump        Update version across mygo.json, docs, READMEs, and Windows .syso
   build       Build platforms in parallel and stage all release assets
@@ -185,8 +185,8 @@ func cmdSetup(args []string) error {
 		{1, "go-winres@" + winresVersion, func() error {
 			return runCmd(".", nil, "go", "install", "github.com/tc-hib/go-winres@"+winresVersion)
 		}},
-		{2, "openbar-release", func() error {
-			out := filepath.Join(binDir, "openbar-release")
+		{2, "dela-ai-release", func() error {
+			out := filepath.Join(binDir, "dela-ai-release")
 			if runtime.GOOS == "windows" {
 				out += ".exe"
 			}
@@ -358,15 +358,15 @@ func regenWinRes(ver string) error {
 		defer wg.Done()
 		errs[0] = runWinRes("work", []string{
 			"simply", "--arch", "amd64", "--icon", "assets/icon.png", "--manifest", "gui",
-			"--product-name", "OpenBar", "--file-description", "OpenBar K 线图",
-			"--product-version", ver, "--file-version", ver, "--original-filename", "OpenBar.exe",
+			"--product-name", "Dela.ai", "--file-description", "Dela.ai K 线图",
+			"--product-version", ver, "--file-version", ver, "--original-filename", "Dela.ai.exe",
 		})
 	}()
 	go func() {
 		defer wg.Done()
 		errs[1] = runWinRes("work/cmd/candleshim", []string{
 			"simply", "--arch", "amd64", "--icon", "../../assets/icon.png", "--manifest", "gui",
-			"--product-name", "OpenBar", "--file-description", "OpenBar（原 Candle）",
+			"--product-name", "Dela.ai", "--file-description", "Dela.ai（原 OpenBar / Candle）",
 			"--product-version", ver, "--file-version", ver, "--original-filename", "Candle.exe",
 		})
 	}()
@@ -556,7 +556,7 @@ func stageDarwin(srcDir, stageDir, ver string) error {
 		src := filepath.Join(srcDir, name)
 		switch {
 		case strings.HasSuffix(name, ".dmg"):
-			dst := filepath.Join(stageDir, fmt.Sprintf("OpenBar-v%s-macos-arm64.dmg", ver))
+			dst := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-macos-arm64.dmg", ver))
 			if err := copyFile(src, dst); err != nil {
 				return err
 			}
@@ -583,7 +583,7 @@ func stageWindows(srcDir, stageDir, ver string) error {
 		name := e.Name()
 		src := filepath.Join(srcDir, name)
 		switch {
-		case name == "OpenBar.exe",
+		case name == "Dela.ai.exe",
 			strings.HasSuffix(name, ".tar.gz"),
 			strings.HasSuffix(name, ".delta"),
 			strings.HasPrefix(name, "update-") && strings.HasSuffix(name, ".json"):
@@ -592,11 +592,11 @@ func stageWindows(srcDir, stageDir, ver string) error {
 			}
 		}
 	}
-	zipPath := filepath.Join(stageDir, fmt.Sprintf("OpenBar-v%s-windows-x64.zip", ver))
+	zipPath := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-windows-x64.zip", ver))
 	return buildWindowsZip(srcDir, zipPath)
 }
 
-// buildWindowsZip puts OpenBar.exe, LICENSE, and licenses/ under OpenBar/
+// buildWindowsZip puts Dela.ai.exe, LICENSE, and licenses/ under Dela.ai/
 // without Candle.exe or .mygo-files.
 func buildWindowsZip(srcDir, zipPath string) error {
 	f, err := os.Create(zipPath)
@@ -632,8 +632,8 @@ func buildWindowsZip(srcDir, zipPath string) error {
 		return err
 	}
 
-	for _, top := range []string{"OpenBar.exe", "LICENSE"} {
-		if err := addFile(filepath.Join(srcDir, top), filepath.Join("OpenBar", top)); err != nil {
+	for _, top := range []string{"Dela.ai.exe", "LICENSE"} {
+		if err := addFile(filepath.Join(srcDir, top), filepath.Join("Dela.ai", top)); err != nil {
 			zw.Close()
 			f.Close()
 			return err
@@ -648,7 +648,7 @@ func buildWindowsZip(srcDir, zipPath string) error {
 		if err != nil {
 			return err
 		}
-		return addFile(p, filepath.Join("OpenBar", rel))
+		return addFile(p, filepath.Join("Dela.ai", rel))
 	}); err != nil {
 		zw.Close()
 		f.Close()

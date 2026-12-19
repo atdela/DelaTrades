@@ -1330,7 +1330,7 @@ func timePart(t time.Time, part string) float64 {
 
 func compileTimestamp(c *compiler, a []cx, x *callX) (cx, error) {
 	if given(a[0]) && a[0].k == kStr {
-		return cx{}, errAt(x.t, "OpenBar 的 timestamp 不支持时区参数")
+		return cx{}, errAt(x.t, "Dela.ai 的 timestamp 不支持时区参数")
 	}
 	if err := need(x, a, []string{"year", "month", "day"}, "year", "month", "day"); err != nil {
 		return cx{}, err

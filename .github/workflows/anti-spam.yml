@@ -68,7 +68,7 @@ jobs:
                   marker,
                   `⚠️ ${mention}刚才这里有一条疑似钓鱼的评论（让你粘贴运行远程脚本），已被自动删除。`,
                   "",
-                  "GitHub 的邮件通知里可能还留着那条内容：**请不要在 PowerShell、命令提示符或终端里运行其中的任何命令**。OpenBar 排查问题从不需要你运行联网脚本，安装包只在本仓库的 [Releases](https://github.com/margbug01/OpenBar/releases) 发布。",
+                  "GitHub 的邮件通知里可能还留着那条内容：**请不要在 PowerShell、命令提示符或终端里运行其中的任何命令**。Dela.ai 排查问题从不需要你运行联网脚本，安装包只在本仓库的 [Releases](https://github.com/margbug01/OpenBar/releases) 发布。",
                   "",
                   "如果已经运行过，请先断网，用杀毒软件全盘扫描，并在另一台干净的设备上修改交易所、邮箱等重要账号的密码和 API Key，开启两步验证。",
                 ].join("\n"),

@@ -31,7 +31,7 @@ func gateCancelled(ack map[string]any) string {
 	return reason
 }
 
-// gateSymbol converts OpenBar's BTCUSDT into Gate's BTC_USDT without
+// gateSymbol converts Dela.ai's BTCUSDT into Gate's BTC_USDT without
 // doubling an already-native underscore form.
 // gateText returns the wire client id. Gate V4 requires user-supplied `text`
 // values to begin with the "t-" prefix.

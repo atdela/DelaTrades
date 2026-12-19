@@ -55,7 +55,7 @@ func oandaClient(srv *httptest.Server) Oanda {
 	return Oanda{HTTP: srv.Client(), Token: "tok", Account: "ACC", Base: srv.URL, StreamBase: srv.URL}
 }
 
-// The market's name at OANDA and OpenBar's are each other's back.
+// The market's name at OANDA and Dela.ai's are each other's back.
 func TestOandaNames(t *testing.T) {
 	for _, c := range []struct{ code, name string }{
 		{"XAU_USD", "Oanda:XAUUSD"},
@@ -205,7 +205,7 @@ func TestOandaStreamVolume(t *testing.T) {
 	}
 }
 
-// The account's markets read as OpenBar's, with the step of their prices.
+// The account's markets read as Dela.ai's, with the step of their prices.
 func TestOandaSymbols(t *testing.T) {
 	srv, _ := oandaServer(t)
 	defer srv.Close()

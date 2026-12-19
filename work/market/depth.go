@@ -31,7 +31,7 @@ type OrderBook struct {
 	UpdatedAt int64
 }
 
-// SupportsDepth reports whether OpenBar has a live L2 order book feed for sym:
+// SupportsDepth reports whether Dela.ai has a live L2 order book feed for sym:
 // Binance Spot, Binance USD-M Perpetuals, Bybit Spot, and Bybit Linear Perpetuals.
 func SupportsDepth(sym string) bool {
 	if sym == "" {

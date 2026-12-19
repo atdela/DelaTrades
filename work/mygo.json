@@ -1,7 +1,7 @@
 {
-  "name": "OpenBar",
+  "name": "Dela.ai",
   "identifier": "dev.margbug.candle",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "out": "../outputs",
   "icon": "assets/icon-macos.png",
   "resources": ["../LICENSE", "../licenses"],

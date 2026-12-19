@@ -16,7 +16,7 @@ import (
 // stock heatmap draws, a board's largest stocks by market cap with their
 // sector, ratios and logo, 500 in one request. No key; reached from
 // mainland China without a proxy (measured 2026-12-17: 1.6 to 2.4 s a
-// board). It is no published API, so OpenBar falls back to Eastmoney when
+// board). It is no published API, so Dela.ai falls back to Eastmoney when
 // it does not answer.
 type TVScan struct {
 	HTTP *http.Client

@@ -808,7 +808,7 @@ func TestChartPointerRetainedBudget(t *testing.T) {
 	}
 }
 
-// An exchange's throttle reads out on the chart as OpenBar resting, in the
+// An exchange's throttle reads out on the chart as Dela.ai resting, in the
 // language shown, however the feed wrapped it (#82).
 func TestThrottleReadsOut(t *testing.T) {
 	err := fmt.Errorf("bybit klines: %w", &market.StatusError{Code: 429, Text: "10006 Too many visits!"})

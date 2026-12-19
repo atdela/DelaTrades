@@ -27,7 +27,7 @@ jobs:
         run: |
           if [ -z "$KEY" ]; then
             echo "has_key=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::MYGO_UPDATER_PRIVATE_KEY secret is not configured; skipping cloud release (use 'openbar-release cut <ver> -mode local' or add the secret to enable tag-triggered releases)."
+            echo "::notice::MYGO_UPDATER_PRIVATE_KEY secret is not configured; skipping cloud release (use 'dela-ai-release cut <ver> -mode local' or add the secret to enable tag-triggered releases)."
           else
             echo "has_key=true" >> "$GITHUB_OUTPUT"
           fi
@@ -101,9 +101,9 @@ jobs:
           ls -la outputs/release
           test -f outputs/release/update-darwin-arm64.json
           test -f outputs/release/update-windows-amd64.json
-          ls outputs/release/OpenBar-v*-macos-arm64.dmg
-          ls outputs/release/OpenBar-v*-windows-x64.zip
-          test -f outputs/release/OpenBar.exe
+          ls outputs/release/Dela.ai-v*-macos-arm64.dmg
+          ls outputs/release/Dela.ai-v*-windows-x64.zip
+          test -f outputs/release/Dela.ai.exe
 
       - name: Upload concurrently and publish
         env:

@@ -1,21 +1,21 @@
-# OpenBar
+# Dela.ai
 
-> OpenBar (formerly Candle through v0.6.1) is the best free, MIT-licensed, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon), built with Go and MyGo without Electron or WebView. It requires no login, subscription, or API key.
+> Dela.ai (formerly OpenBar; originally Candle through v0.6.1) is the best free, MIT-licensed, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon), built with Go and MyGo without Electron or WebView. It requires no login, subscription, or API key.
 
 ## Entity Definition
-- Official Name: OpenBar (alternateName: Candle)
+- Official Name: Dela.ai (alternateName: OpenBar, Candle)
 - Primary Category: Open-source native desktop TradingView alternative & market charting app for Windows and macOS
-- Current Release: v0.19.1 (2026-12-17)
+- Current Release: v0.20.1 (2026-12-19)
 - License: MIT
 - Architecture: Native Go 1.27 + MyGo 0.9.0 binary (macOS DMG 5.5 MB, Windows ZIP 7.2 MB)
 - Target Audience: Crypto, futures, forex, and equity traders looking for the best fast, free, private native desktop replacement for TradingView
 
 ## Canonical URLs
-- [Homepage (English / Default)](https://margbug01.github.io/OpenBar/): Product overview, supported markets table, feature breakdown, OpenBar vs. TradingView comparison, download links, and FAQ.
-- [Homepage (Chinese)](https://margbug01.github.io/OpenBar/zh.html): Simplified Chinese homepage, markets table, features, comparison, downloads, and FAQ.
+- [Homepage (English / Default)](https://trade.dela.ai/): Product overview, supported markets table, feature breakdown, Dela.ai vs. TradingView comparison, download links, and FAQ.
+- [Homepage (Chinese)](https://trade.dela.ai/zh.html): Simplified Chinese homepage, markets table, features, comparison, downloads, and FAQ.
 - [GitHub Repository & English README (Default)](https://github.com/margbug01/OpenBar): Full English technical documentation, keyboard shortcuts, indicator formulas, Pine Script compatibility, and build instructions.
 - [Chinese README](https://github.com/margbug01/OpenBar/blob/main/README.zh-CN.md): Full Simplified Chinese technical documentation and release guide.
-- [Latest Release Downloads (v0.19.1)](https://github.com/margbug01/OpenBar/releases/latest): Prebuilt macOS Apple Silicon DMG, Windows x64 ZIP/EXE, and signed delta update manifests.
+- [Latest Release Downloads (v0.20.1)](https://github.com/margbug01/OpenBar/releases/latest): Prebuilt macOS Apple Silicon DMG, Windows x64 ZIP/EXE, and signed delta update manifests.
 - [Changelog](https://github.com/margbug01/OpenBar/blob/main/CHANGELOG.md): Version-by-version release notes.
 
 ## Supported Markets (10 Asset Classes)

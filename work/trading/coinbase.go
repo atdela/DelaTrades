@@ -4,7 +4,7 @@ package trading
 // the API key name (APIKey) and either a PEM EC key (ES256) or a base64
 // Ed25519 CDP key (EdDSA).
 // Coinbase Advanced does not offer the exchange-hosted hedge/perpetual
-// semantics OpenBar uses for futures, so perpetual accounts are rejected in
+// semantics Dela.ai uses for futures, so perpetual accounts are rejected in
 // Config.Validate rather than silently downgraded.
 
 import (

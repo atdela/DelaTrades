@@ -31,7 +31,7 @@ import (
 // without notice, exactly as Yahoo's do.
 //
 // A Backup never replaces Yahoo in the app's feed list: Yahoo asks it only
-// when one of its own requests fails, so the prices keep the same OpenBar
+// when one of its own requests fails, so the prices keep the same Dela.ai
 // symbols, ticks and chart conventions either way.
 type Backup struct {
 	HTTP  *http.Client
@@ -81,7 +81,7 @@ const (
 	backupCboe                         // the VIX's daily bars, from Cboe
 )
 
-// backupMarket is one OpenBar market's address in the backup sources.
+// backupMarket is one Dela.ai market's address in the backup sources.
 type backupMarket struct {
 	id, code, quote string
 	kind            backupKind
@@ -97,7 +97,7 @@ var sinaFutures = map[string]string{
 	"CME:GC": "GC", "CME:SI": "SI", "CME:CL": "CL",
 }
 
-// backupMarketOf maps an OpenBar symbol to a backup source. A market with no
+// backupMarketOf maps an Dela.ai symbol to a backup source. A market with no
 // mapping simply has no backup; Yahoo stays its only source.
 func backupMarketOf(id string) (backupMarket, bool) {
 	if code, ok := strings.CutPrefix(id, "US:"); ok && code != "" && !strings.ContainsAny(code, ".=^") {
@@ -522,7 +522,7 @@ func (b Backup) Stream(ctx context.Context, symbol, interval string, fn func(bar
 	}
 }
 
-// Symbols reads the tick and name from OpenBar's own market table: unlike
+// Symbols reads the tick and name from Dela.ai's own market table: unlike
 // Yahoo it needs no request, and it is what keeps the chart's price rounding
 // the same after a switch.
 func (b Backup) Symbols(ctx context.Context, names ...string) ([]Symbol, error) {
@@ -543,7 +543,7 @@ func (b Backup) Symbols(ctx context.Context, names ...string) ([]Symbol, error) 
 }
 
 // Search finds US stocks by symbol or name in Naver's autocomplete. The
-// Nasdaq list OpenBar also reads gives the English and Chinese names.
+// Nasdaq list Dela.ai also reads gives the English and Chinese names.
 func (b Backup) Search(ctx context.Context, query string) ([]Instrument, error) {
 	u := "https://ac.stock.naver.com/ac?q=" + url.QueryEscape(query) + "&target=worldstock"
 	body, err := b.get(ctx, u, naverRef)
@@ -642,7 +642,7 @@ func (b Backup) Klines(ctx context.Context, symbol, interval string, end int64, 
 
 // backupGroup turns a source's own bars into iv's. Intraday bars are bucketed
 // by their clock; days into weeks and months by calendar, weekdays only, as
-// OpenBar does for every listed market.
+// Dela.ai does for every listed market.
 func backupGroup(bars []Bar, iv Interval, base string, loc *time.Location) ([]Bar, error) {
 	slices.SortFunc(bars, func(a, b Bar) int { return cmp.Compare(a.T, b.T) })
 	if !iv.Intraday() {
@@ -936,7 +936,7 @@ func (r naverBar) open(loc *time.Location, minute bool) (Bar, bool) {
 }
 
 // naverDays reads day bars from the foreign or the foreign-index chart. The
-// Nikkei and the individual stocks OpenBar takes from Yahoo are all there.
+// Nikkei and the individual stocks Dela.ai takes from Yahoo are all there.
 func (b Backup) naverDays(ctx context.Context, m backupMarket) ([]Bar, error) {
 	path, layout := "foreign/item", "20060102"
 	switch {

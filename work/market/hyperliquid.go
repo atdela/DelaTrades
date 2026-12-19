@@ -20,7 +20,7 @@ import (
 // candleSnapshot request. Its stream is wss://api.hyperliquid.xyz/ws: a
 // subscription is {"method":"subscribe","subscription":{...}} and each push
 // is {"channel":...,"data":...}. A perpetual's coin is the bare asset, e.g.
-// "BTC"; its margin is USDC, so OpenBar names it "HYPERLIQUID:BTCUSDC.P" as
+// "BTC"; its margin is USDC, so Dela.ai names it "HYPERLIQUID:BTCUSDC.P" as
 // TradingView does.
 const (
 	hyperliquidPrefix = "HYPERLIQUID:"
@@ -49,10 +49,10 @@ func (h Hyperliquid) ws() string {
 	return hyperliquidWS
 }
 
-// id is OpenBar's name for a Hyperliquid coin.
+// id is Dela.ai's name for a Hyperliquid coin.
 func (h Hyperliquid) id(coin string) string { return hyperliquidPrefix + coin + "USDC.P" }
 
-// code is Hyperliquid's coin for an OpenBar market id. Coins are
+// code is Hyperliquid's coin for an Dela.ai market id. Coins are
 // case-sensitive: kPEPE is not KPEPE.
 func (h Hyperliquid) code(id string) string {
 	c := strings.TrimSuffix(strings.TrimPrefix(id, hyperliquidPrefix), ".P")

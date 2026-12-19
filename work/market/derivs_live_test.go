@@ -10,7 +10,7 @@ import (
 )
 
 // TestForceOrdersLive follows Binance's liquidations for 30 seconds: every
-// market's, and BTCUSDT's by its own stream, as OpenBar does. Binance sends
+// market's, and BTCUSDT's by its own stream, as Dela.ai does. Binance sends
 // nothing while there are none. CANDLE_LIVE=1 turns it on.
 func TestForceOrdersLive(t *testing.T) {
 	if os.Getenv("CANDLE_LIVE") == "" {

@@ -529,7 +529,7 @@ func (t *TqSdk) Stream(ctx context.Context, symbol, interval string, fn func(bar
 	})
 }
 
-// Symbols are the markets of names as OpenBar lists them, with no
+// Symbols are the markets of names as Dela.ai lists them, with no
 // connection needed.
 func (t *TqSdk) Symbols(ctx context.Context, names ...string) ([]Symbol, error) {
 	var out []Symbol

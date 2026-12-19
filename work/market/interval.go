@@ -9,7 +9,7 @@ import (
 
 // An Interval is a bar size as TradingView takes it: N of a unit, seconds
 // (s), minutes (m), hours (h), days (d), weeks (w) or months (M). Its key is
-// how OpenBar names it: "5s", "6m", "3h", "2d", "1w", "3M".
+// how Dela.ai names it: "5s", "6m", "3h", "2d", "1w", "3M".
 type Interval struct {
 	N    int
 	Unit byte

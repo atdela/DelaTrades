@@ -37,7 +37,7 @@ func (h *hosts) take() string {
 	return strings.Join(s, ",")
 }
 
-// Tencent itself, with CANDLE_LIVE=1, through the system proxy as OpenBar
+// Tencent itself, with CANDLE_LIVE=1, through the system proxy as Dela.ai
 // asks: every size of bars of an A share, an index and Hong Kong's, from
 // Tencent alone; then Eastmoney's Klines, Quotes and Symbols, which answer
 // from Tencent when Eastmoney does not.

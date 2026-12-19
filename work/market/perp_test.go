@@ -80,7 +80,7 @@ func TestPerpWatchLargeFrame(t *testing.T) {
 	}
 }
 
-// OpenBar's names for perpetuals end in .P; Binance's do not.
+// Dela.ai's names for perpetuals end in .P; Binance's do not.
 func TestPerp(t *testing.T) {
 	var asked []string
 	p, done := fakePerp(t, &asked)

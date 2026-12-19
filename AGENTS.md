@@ -1,6 +1,6 @@
 # AGENTS.md
 
-OpenBar is a native Go + MyGo desktop charting app (`work/` is the Go module root).
+Dela.ai is a native Go + MyGo desktop charting app (`work/` is the Go module root).
 
 ## Default Workflow: Use `pstack` (`poteto-mode`)
 
@@ -35,11 +35,11 @@ cd work && go run ./cmd/pinecheck -markdown < issue.md
 # Sync third-party license bundle after touching work/go.mod
 go run tools/licenses.go
 
-# Release workflow (one-time setup installs mygo, go-winres, openbar-release)
+# Release workflow (one-time setup installs mygo, go-winres, dela-ai-release)
 go run tools/release.go setup
-openbar-release changelog 0.12.14
-openbar-release cut 0.12.14 -mode local   # local parallel build + concurrent upload
-openbar-release cut 0.12.14 -mode tag     # tag push for GitHub Actions release
+dela-ai-release changelog 0.12.14
+dela-ai-release cut 0.12.14 -mode local   # local parallel build + concurrent upload
+dela-ai-release cut 0.12.14 -mode tag     # tag push for GitHub Actions release
 ```
 
 ## Non-Negotiable Repository Invariants

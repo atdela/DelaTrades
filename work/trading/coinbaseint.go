@@ -188,7 +188,7 @@ func coinbaseIntLinear(symbol string) bool {
 	return strings.Contains(s, "_USDC-") || strings.HasSuffix(s, "_USDC-PERPETUAL")
 }
 
-// coinbaseIntWireAmount converts OpenBar's base-unit order size into the unit
+// coinbaseIntWireAmount converts Dela.ai's base-unit order size into the unit
 // expected by the gateway: USD for inverse contracts, base coins for USDC
 // linear contracts. Quote-unit callers speak the venue's quote currency; an
 // unknown price falls back to the caller's value so a network hiccup can never

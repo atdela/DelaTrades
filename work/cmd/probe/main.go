@@ -197,7 +197,7 @@ func probeYahoo(args []string) error {
 func probeFallback(args []string) error {
 	fs := flag.NewFlagSet("fallback", flag.ExitOnError)
 	proxy := fs.Bool("proxy", false, "connect through the system proxy")
-	symbol := fs.String("symbol", "US:AAPL", "OpenBar symbol")
+	symbol := fs.String("symbol", "US:AAPL", "Dela.ai symbol")
 	interval := fs.String("interval", "1d", "bar size")
 	limit := fs.Int("limit", 2, "how many bars to print")
 	fs.Parse(args)
@@ -224,11 +224,11 @@ func probeFallback(args []string) error {
 	return nil
 }
 
-// probeBackup checks the free sources OpenBar uses when Yahoo is down.
+// probeBackup checks the free sources Dela.ai uses when Yahoo is down.
 func probeBackup(args []string) error {
 	fs := flag.NewFlagSet("backup", flag.ExitOnError)
 	proxy := fs.Bool("proxy", false, "connect through the system proxy")
-	symbol := fs.String("symbol", "AAPL", "OpenBar symbol: US:AAPL, CME:NQ, FX:EURUSD, KRX:000660, CBOE:VIX…")
+	symbol := fs.String("symbol", "AAPL", "Dela.ai symbol: US:AAPL, CME:NQ, FX:EURUSD, KRX:000660, CBOE:VIX…")
 	interval := fs.String("interval", "1d", "bar size, e.g. 1m 15m 1h 1d 1w 1M")
 	limit := fs.Int("limit", 10, "how many bars to print")
 	fs.Parse(args)

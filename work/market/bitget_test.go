@@ -40,7 +40,7 @@ func TestBitgetGranularity(t *testing.T) {
 			t.Errorf("perp %s = %s, want %s", in, got, want)
 		}
 	}
-	// The supported sizes cover every interval OpenBar's chart offers: the
+	// The supported sizes cover every interval Dela.ai's chart offers: the
 	// rest are grouped from them.
 	for _, iv := range []string{"1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "12h", "1d", "1w", "1M"} {
 		for _, p := range []bool{false, true} {

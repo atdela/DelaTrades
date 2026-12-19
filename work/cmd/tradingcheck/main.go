@@ -44,7 +44,7 @@ func clean(s string) string {
 
 func main() {
 	base, _ := os.UserConfigDir()
-	accounts := flag.String("accounts", filepath.Join(base, "OpenBar", "trading", "accounts.json"), "local credential store")
+	accounts := flag.String("accounts", filepath.Join(base, "Dela.ai", "trading", "accounts.json"), "local credential store")
 	out := flag.String("out", "trading-validation", "report path without extension")
 	environment := flag.String("environment", "demo", "demo or real; all checks are read-only")
 	symbol := flag.String("symbol", "BTCUSDT", "compact symbol for queries")

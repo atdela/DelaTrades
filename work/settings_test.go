@@ -365,10 +365,10 @@ func TestMonoColors(t *testing.T) {
 	}
 }
 
-// Candle's folder becomes OpenBar's, once; one OpenBar has already is kept.
+// Candle's folder becomes Dela.ai's, once; one Dela.ai has already is kept.
 func TestAppDirMovesCandles(t *testing.T) {
 	base := t.TempDir()
-	if got := appDir(base); got != filepath.Join(base, "OpenBar") {
+	if got := appDir(base); got != filepath.Join(base, "Dela.ai") {
 		t.Fatalf("without Candle's: %s", got)
 	}
 	base = t.TempDir()
@@ -377,7 +377,7 @@ func TestAppDirMovesCandles(t *testing.T) {
 	os.WriteFile(filepath.Join(base, "Candle", "indicators", "my.pine"), []byte("x"), 0o644)
 	for range 2 {
 		dir := appDir(base)
-		if dir != filepath.Join(base, "OpenBar") {
+		if dir != filepath.Join(base, "Dela.ai") {
 			t.Fatalf("moved to %s", dir)
 		}
 		for _, f := range []string{"settings.json", "indicators/my.pine"} {
@@ -390,7 +390,7 @@ func TestAppDirMovesCandles(t *testing.T) {
 		}
 	}
 	os.MkdirAll(filepath.Join(base, "Candle"), 0o755)
-	if dir := appDir(base); dir != filepath.Join(base, "OpenBar") {
+	if dir := appDir(base); dir != filepath.Join(base, "Dela.ai") {
 		t.Fatalf("with both: %s", dir)
 	}
 	if _, err := os.Stat(filepath.Join(base, "Candle")); err != nil {
@@ -530,7 +530,7 @@ func TestConfigBundleExportImport(t *testing.T) {
 	if got := loadSettings(b.file); !slices.Equal(got.Watch, a.set.Watch) {
 		t.Fatalf("the import was not saved: %v", got.Watch)
 	}
-	if _, err := os.Stat(filepath.Join(filepath.Dir(b.file), "OpenBar-backup.json")); err != nil {
+	if _, err := os.Stat(filepath.Join(filepath.Dir(b.file), "Dela.ai-backup.json")); err != nil {
 		t.Fatal("no backup of the setup replaced:", err)
 	}
 }

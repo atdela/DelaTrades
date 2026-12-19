@@ -14,7 +14,7 @@ import (
 )
 
 // MEXC's perpetuals have an API of their own, its streams in JSON. Its
-// symbols part the coin from the money, BTC_USDT; OpenBar names that one
+// symbols part the coin from the money, BTC_USDT; Dela.ai names that one
 // "MEXC:BTCUSDT.P". From mainland China it takes a proxy (the system's).
 const (
 	mexcPerpREST = "https://contract.mexc.com/api/v1/contract"
@@ -24,7 +24,7 @@ const (
 // MexcPerp reads MEXC's USDT perpetuals.
 type MexcPerp struct{ HTTP *http.Client }
 
-// mexcContract is MEXC's symbol for a perpetual OpenBar names id.
+// mexcContract is MEXC's symbol for a perpetual Dela.ai names id.
 func mexcContract(id string) string { return strings.TrimSuffix(Code(id), "USDT") + "_USDT" }
 
 func mexcPerpID(contract string) string {

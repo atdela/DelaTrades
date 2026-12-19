@@ -15,7 +15,7 @@ import (
 	"candle/lang"
 )
 
-// A bundle is OpenBar's setup in one JSON file, for another machine to
+// A bundle is Dela.ai's setup in one JSON file, for another machine to
 // take: the settings, with the watchlists, workspaces, indicator templates,
 // drawings, alerts and notes they hold, and the user's own Pine scripts.
 // What is this machine's alone stays out (machineOwn). The settings export
@@ -30,7 +30,12 @@ type configBundle struct {
 	Scripts  map[string]string `json:"scripts,omitempty"` // by file name in the indicators folder
 }
 
-const bundleApp, bundleVersion, bundleFile = "OpenBar", 1, "OpenBar-sync.json"
+const (
+	bundleApp        = "Dela.ai"
+	bundleVersion    = 1
+	bundleFile       = "Dela.ai-sync.json"
+	legacyBundleFile = "OpenBar-sync.json"
+)
 
 // syncDelay is how long after a change the sync folder gets it, once for
 // the changes that come together; syncEvery how often it is looked at.
@@ -109,11 +114,11 @@ func (a *application) bundle(saved time.Time) ([]byte, [32]byte, error) {
 // parseBundle reads a bundle, refusing what is not one this version takes.
 func parseBundle(data []byte) (configBundle, settings, error) {
 	var b configBundle
-	if err := json.Unmarshal(data, &b); err != nil || b.App != bundleApp {
-		return b, settings{}, errors.New(lang.T("这不是 OpenBar 的配置文件"))
+	if err := json.Unmarshal(data, &b); err != nil || (b.App != bundleApp && b.App != "OpenBar") {
+		return b, settings{}, errors.New(lang.T("这不是 Dela.ai 的配置文件"))
 	}
 	if b.Version < 1 || b.Version > bundleVersion {
-		return b, settings{}, errors.New(lang.T("这个配置文件来自更新版本的 OpenBar，请先升级"))
+		return b, settings{}, errors.New(lang.T("这个配置文件来自更新版本的 Dela.ai，请先升级"))
 	}
 	if !bytes.HasPrefix(bytes.TrimSpace(b.Settings), []byte("{")) {
 		return b, settings{}, errors.New(lang.T("配置文件里没有设置"))
@@ -182,7 +187,7 @@ func (a *application) exportBundle() {
 	data, _, err := a.bundle(time.Now().UTC())
 	path := ""
 	if err == nil {
-		path, err = a.syncer.saveFile("OpenBar-"+time.Now().Format("20060102")+".json", data)
+		path, err = a.syncer.saveFile("Dela.ai-"+time.Now().Format("20060102")+".json", data)
 	}
 	switch {
 	case err != nil:
@@ -240,12 +245,30 @@ func (a *application) backup() string {
 	if a.file == "" {
 		return ""
 	}
-	path := filepath.Join(filepath.Dir(a.file), "OpenBar-backup.json")
+	path := filepath.Join(filepath.Dir(a.file), "Dela.ai-backup.json")
 	data, _, err := a.bundle(time.Now().UTC())
 	if err != nil || writeAtomic(path, data) != nil {
 		return ""
 	}
 	return path
+}
+
+// syncBundlePath is the bundle in dir: Dela.ai's file when there is one,
+// otherwise the old OpenBar-sync.json, moved over it on the first sync so a
+// folder keeps working. If the move is refused, the old file stays in use.
+func syncBundlePath(dir string) string {
+	newFile := filepath.Join(dir, bundleFile)
+	if _, err := os.Stat(newFile); err == nil {
+		return newFile
+	}
+	oldFile := filepath.Join(dir, legacyBundleFile)
+	if _, err := os.Stat(oldFile); err != nil {
+		return newFile
+	}
+	if err := os.Rename(oldFile, newFile); err == nil {
+		return newFile
+	}
+	return oldFile
 }
 
 // usableDir is why the setup cannot sync through dir, nil when it can.
@@ -271,7 +294,7 @@ func (a *application) chooseSyncDir(dir string) {
 		a.syncer.err = err.Error()
 		return
 	}
-	if data, err := os.ReadFile(filepath.Join(dir, bundleFile)); err == nil {
+	if data, err := os.ReadFile(syncBundlePath(dir)); err == nil {
 		b, s, err := parseBundle(data)
 		if err != nil {
 			a.syncer.err = lang.F("文件夹里的 %s 读不出来：%s", bundleFile, err)
@@ -358,7 +381,7 @@ func (a *application) pushSync() {
 	saveSettings(a.file, a.current()) // not save, which would push again
 }
 
-// watchSync looks at the sync folder every syncEvery while OpenBar runs.
+// watchSync looks at the sync folder every syncEvery while Dela.ai runs.
 func (a *application) watchSync() {
 	a.syncer.watching = true
 	a.updateSyncWatch()
@@ -389,7 +412,7 @@ func (a *application) updateSyncWatch() {
 	go func() {
 		t := time.NewTicker(syncEvery)
 		defer t.Stop()
-		path := filepath.Join(dir, bundleFile)
+		path := syncBundlePath(dir)
 		for {
 			select {
 			case <-folder.stop:
@@ -419,7 +442,7 @@ func (a *application) pullSync() {
 	}
 	a.syncer.reading = true
 	a.spawn(func() {
-		path := filepath.Join(dir, bundleFile)
+		path := syncBundlePath(dir)
 		var data []byte
 		info, err := os.Stat(path)
 		if err == nil && !info.ModTime().Equal(seen) {

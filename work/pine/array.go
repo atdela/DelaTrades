@@ -375,7 +375,7 @@ func cmpF(x, y float64) int {
 }
 
 // The element types an array.new_… can hold: every one but string is kept
-// as numbers, drawings as na since OpenBar draws none.
+// as numbers, drawings as na since Dela.ai draws none.
 var arrayElems = map[string]float64{"float": nan, "int": nan, "bool": 0, "color": nan,
 	"line": nan, "label": nan, "box": nan, "linefill": nan, "table": nan, "polyline": nan, objPoint: nan}
 
@@ -390,7 +390,7 @@ func (c *compiler) arrayCall(name string, recv *cx, x *callX, sc *scope) (cx, er
 	fn := "array." + name
 	if elem, ok := strings.CutPrefix(name, "new_"); ok || name == "from" {
 		if recv != nil {
-			return cx{}, errAt(x.t, "OpenBar 不认识函数 %s", fn)
+			return cx{}, errAt(x.t, "Dela.ai 不认识函数 %s", fn)
 		}
 		params := []string{"size", "initial_value"}
 		def, known := arrayElems[elem]
@@ -401,10 +401,10 @@ func (c *compiler) arrayCall(name string, recv *cx, x *callX, sc *scope) (cx, er
 			params, def, known = []string{"value…"}, nan, true
 		}
 		if elem == "string" {
-			return cx{}, errAt(x.t, "OpenBar 还不支持文字的数组")
+			return cx{}, errAt(x.t, "Dela.ai 还不支持文字的数组")
 		}
 		if !known {
-			return cx{}, errAt(x.t, "OpenBar 不认识函数 %s", fn)
+			return cx{}, errAt(x.t, "Dela.ai 不认识函数 %s", fn)
 		}
 		a, err := c.arrayArgs(x, params, sc)
 		if err != nil {
@@ -443,7 +443,7 @@ func (c *compiler) arrayCall(name string, recv *cx, x *callX, sc *scope) (cx, er
 	}
 	op, ok := arrOps[name]
 	if !ok {
-		return cx{}, errAt(x.t, "OpenBar 不认识函数 %s", fn)
+		return cx{}, errAt(x.t, "Dela.ai 不认识函数 %s", fn)
 	}
 	params := op.params
 	if recv == nil {
@@ -509,7 +509,7 @@ func (c *compiler) arrayArgs(x *callX, params []string, sc *scope) ([]cx, error)
 	}
 	for _, v := range a {
 		if v.k == kStr {
-			return nil, errAt(v.tok, "OpenBar 还不支持文字的数组")
+			return nil, errAt(v.tok, "Dela.ai 还不支持文字的数组")
 		}
 		if given(v) && v.k != kFloat {
 			return nil, errAt(v.tok, "%s 的参数要是数值", x.fn)

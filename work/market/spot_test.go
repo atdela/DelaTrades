@@ -58,7 +58,7 @@ func TestSpotSession(t *testing.T) {
 		{"Biquote:EURUSD", "EURUSD", true, 0, true, time.UTC},
 		{"Biquote:USDCNH", "USDCNH", true, 0, true, time.UTC},
 		{"Biquote:DXY", "DXY", true, 0, true, time.UTC},
-		// Not CFD feeds' markets OpenBar knows: the synthetic commodity
+		// Not CFD feeds' markets Dela.ai knows: the synthetic commodity
 		// tokens, OANDA's LME metals (it has none) and other feeds.
 		{"Biquote:XAUUSDT", "", false, 0, false, nil},
 		{"Biquote:CLUSDT", "", false, 0, false, nil},

@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// biquoteTypes are the kinds of market OpenBar offers from biquote: the forex
+// biquoteTypes are the kinds of market Dela.ai offers from biquote: the forex
 // pairs, the indices and the commodities. Its coins and single stocks are
 // left to the venues that trade them proper.
 var biquoteTypes = map[string]bool{"Forex": true, "Index": true, "Commodity": true}
@@ -40,7 +40,7 @@ func biquoteLevered(name string) bool {
 
 // Biquote reads biquote.io's REST API and follows its SignalR hub: an MT5
 // broker feed's mid prices of forex pairs, gold and the other metals, index,
-// energy and stock CFDs, and coins; OpenBar takes the forex pairs, the indices
+// energy and stock CFDs, and coins; Dela.ai takes the forex pairs, the indices
 // and the commodities that quote, about 180 of them.
 // No key, free, CORS open.
 //
@@ -82,7 +82,7 @@ func (b Biquote) every(defaults time.Duration) time.Duration {
 // biquoteLengths are the bars biquote has; the others are made of these.
 var biquoteLengths = []string{"1m", "5m", "15m", "30m", "1h", "4h", "1d"}
 
-// IsBiquote is whether OpenBar's name for a market is one of biquote's:
+// IsBiquote is whether Dela.ai's name for a market is one of biquote's:
 // "Biquote:XAUUSD", or "BQ:XAUUSD" as earlier builds wrote it.
 func IsBiquote(id string) bool {
 	return strings.HasPrefix(id, biquotePrefix) || strings.HasPrefix(id, biquoteOldPrefix)
@@ -272,7 +272,7 @@ func parseBiquoteLatest(body []byte) []Ticker {
 	return out
 }
 
-// ticker is the market's state as OpenBar reads it: the mid price, and where
+// ticker is the market's state as Dela.ai reads it: the mid price, and where
 // the day began, from the change.
 func (t biquoteTick) ticker() Ticker {
 	price := t.price()
@@ -350,8 +350,8 @@ func BiquoteList(ctx context.Context, c *http.Client) ([]byte, error) {
 	return get(ctx, c, biquoteBase+"/api/symbols?quotedWithinDays=7")
 }
 
-// ParseBiquoteList reads biquote's markets as OpenBar's: "BQ:XAUUSD", gold.
-// Only the kinds OpenBar offers (forex, indices, commodities) that quoted in
+// ParseBiquoteList reads biquote's markets as Dela.ai's: "BQ:XAUUSD", gold.
+// Only the kinds Dela.ai offers (forex, indices, commodities) that quoted in
 // the last week are kept; its coins and single stocks are not, and neither are
 // the Turkish feeds' repeats of the same contract and the levered contracts
 // that quote an index again. The kinds are the venue's own words, by market.

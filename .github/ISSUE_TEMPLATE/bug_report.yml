@@ -1,11 +1,11 @@
 name: Bug Report / 问题反馈
-description: Report a crash, rendering glitch, or market data bug in OpenBar.
+description: Report a crash, rendering glitch, or market data bug in Dela.ai.
 labels: ["bug"]
 body:
   - type: input
     id: version
     attributes:
-      label: OpenBar Version / 版本号
+      label: Dela.ai Version / 版本号
       placeholder: e.g. v0.12.13 (check Settings > About / 设置 › 关于)
     validations:
       required: true

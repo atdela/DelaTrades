@@ -55,7 +55,7 @@ type Decision struct {
 	At     time.Time `json:"at"`
 }
 
-// Chart draws bars as OpenBar does, EMA20 and VWAP on them and the signal's
+// Chart draws bars as Dela.ai does, EMA20 and VWAP on them and the signal's
 // plan; a label is written over the plan, for a chart of how it went.
 type Chart func(bars []market.Bar, s Signal, label, file string) error
 

@@ -24,7 +24,7 @@ const (
 	mexcPage   = 500
 )
 
-// Mexc reads MEXC's spot pairs, by OpenBar's names for them: "MEXC:BTCUSDT".
+// Mexc reads MEXC's spot pairs, by Dela.ai's names for them: "MEXC:BTCUSDT".
 type Mexc struct{ HTTP *http.Client }
 
 // Klines returns up to limit bars opening at or before end, as

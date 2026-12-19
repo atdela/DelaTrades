@@ -25,7 +25,7 @@ const (
 )
 
 // Bitget reads Bitget's spot pairs, Market "spot", or its USDT perpetuals,
-// "USDT-FUTURES", by OpenBar's names: "BITGET:BTCUSDT", "BITGET:BTCUSDT.P".
+// "USDT-FUTURES", by Dela.ai's names: "BITGET:BTCUSDT", "BITGET:BTCUSDT.P".
 type Bitget struct {
 	HTTP   *http.Client
 	Market string // "spot" or "USDT-FUTURES"
@@ -33,7 +33,7 @@ type Bitget struct {
 
 func (b Bitget) perp() bool { return b.Market == "USDT-FUTURES" }
 
-// id is OpenBar's name for Bitget's symbol.
+// id is Dela.ai's name for Bitget's symbol.
 func (b Bitget) id(symbol string) string {
 	if b.perp() {
 		return bitgetPrefix + symbol + ".P"
@@ -41,7 +41,7 @@ func (b Bitget) id(symbol string) string {
 	return bitgetPrefix + symbol
 }
 
-// code is Bitget's symbol for a market OpenBar names id.
+// code is Bitget's symbol for a market Dela.ai names id.
 func (b Bitget) code(id string) string { return Code(id) }
 
 // call asks Bitget's path with q, filling result with the "data" it answers.
@@ -214,7 +214,7 @@ func bitgetGranularity(interval string, perp bool) string {
 	return m[interval]
 }
 
-// bitgetLengths are the intervals OpenBar names that the feed serves
+// bitgetLengths are the intervals Dela.ai names that the feed serves
 // natively; the rest, like 2h, are grouped from them. Both APIs have the same
 // set; only the names they use for them differ (bitgetGranularity).
 func bitgetLengths(perp bool) []string {

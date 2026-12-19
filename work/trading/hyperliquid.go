@@ -166,7 +166,7 @@ func (c *Client) hlSpotMeta(ctx context.Context) (map[string]hlSpotPair, error) 
 	return pairs, nil
 }
 
-// hlWireCoin returns the venue's coin spelling for an OpenBar symbol.
+// hlWireCoin returns the venue's coin spelling for an Dela.ai symbol.
 func (c *Client) hlWireCoin(ctx context.Context, symbol string) string {
 	if c.cfg.Market != Spot {
 		return hlCoin(symbol)
@@ -364,10 +364,10 @@ func (c *Client) hlExchange(ctx context.Context, action any, nonce int64, client
 	return out, nil
 }
 
-// hlCloid maps OpenBar's client ID (e.g. "ob" + 24 hex, 26 chars) onto
+// hlCloid maps Dela.ai's client ID (e.g. "ob" + 24 hex, 26 chars) onto
 // Hyperliquid's 16-byte cloid (0x + 32 hex). It must be deterministic so a
 // later cancel derives the same cloid as the original order. A raw pass-through
-// only worked for IDs that were already exactly 16 bytes, which OpenBar never
+// only worked for IDs that were already exactly 16 bytes, which Dela.ai never
 // generates, so every cancel fell back to an empty order ID and failed.
 func hlCloid(id string) *string {
 	if id == "" {

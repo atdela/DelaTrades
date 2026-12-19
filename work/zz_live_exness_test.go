@@ -24,7 +24,7 @@ func TestZZLiveExnessWatchlist(t *testing.T) {
 	if os.Getenv("ZZ_EXNESS_LIVE") == "" {
 		t.Skip("ZZ_EXNESS_LIVE is not set")
 	}
-	b, err := os.ReadFile("/Users/hd/Library/Application Support/OpenBar/settings.json")
+	b, err := os.ReadFile("/Users/hd/Library/Application Support/Dela.ai/settings.json")
 	if err != nil {
 		t.Skip(err)
 	}

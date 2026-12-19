@@ -13,8 +13,11 @@ import (
 	"candle/market"
 )
 
-// settings are kept between runs in %APPDATA%\OpenBar\settings.json, and on
-// macOS in ~/Library/Application Support/OpenBar/settings.json.
+// settings are kept between runs in %APPDATA%\Dela.ai\settings.json, and on
+// macOS in ~/Library/Application Support/Dela.ai/settings.json.
+// Dela.ai was OpenBar (which was Candle up to 0.6.1); the first launch
+// moves the existing folder, preserving settings, drawings, indicators and
+// window state. If a move cannot be made, the old folder stays in use.
 type settings struct {
 	// Layout is which of TradingView's layouts shows the charts, "" for one
 	// chart. Charts are the layout's charts, in TradingView's order, those a
@@ -181,7 +184,7 @@ type settings struct {
 	ActiveTradingUI  string                     `json:",omitempty"`
 }
 
-// oandaSettings are what OpenBar needs to ask OANDA: the token and the
+// oandaSettings are what Dela.ai needs to ask OANDA: the token and the
 // account it belongs to, and whether that account is the live one.
 type oandaSettings struct {
 	Token   string `json:",omitempty"`
@@ -189,9 +192,9 @@ type oandaSettings struct {
 	Live    bool   `json:",omitempty"`
 }
 
-// exnessSettings is the Exness account OpenBar reads and trades: its account
+// exnessSettings is the Exness account Dela.ai reads and trades: its account
 // ID, API key and Ed25519 private key. The account's own environment (demo
-// or live) is the account; OpenBar has no separate demo host.
+// or live) is the account; Dela.ai has no separate demo host.
 type exnessSettings struct {
 	AccountID string `json:",omitempty"`
 	APIKey    string `json:",omitempty"`
@@ -334,20 +337,23 @@ func settingsPath() string {
 	return filepath.Join(appDir(dir), "settings.json")
 }
 
-// appDir is OpenBar's folder in base. OpenBar was Candle up to 0.6.1: the
-// first time, Candle's folder becomes OpenBar's, with the settings, the
-// drawings, the indicators and the window's place; if it cannot be moved it
-// stays in use, so nothing saved is lost.
+// appDir is Dela.ai's folder in base. Dela.ai was OpenBar, and OpenBar was
+// Candle up to 0.6.1: the first time, the existing folder becomes Dela.ai's,
+// with the settings, drawings, indicators and window's place; if it cannot be
+// moved it stays in use, so nothing saved is lost.
 func appDir(base string) string {
-	dir, old := filepath.Join(base, "OpenBar"), filepath.Join(base, "Candle")
+	dir := filepath.Join(base, "Dela.ai")
 	if _, err := os.Stat(dir); err == nil {
 		return dir
 	}
-	if _, err := os.Stat(old); err != nil {
+	for _, old := range []string{filepath.Join(base, "OpenBar"), filepath.Join(base, "Candle")} {
+		if _, err := os.Stat(old); err != nil {
+			continue
+		}
+		if os.Rename(old, dir) != nil {
+			return old
+		}
 		return dir
-	}
-	if os.Rename(old, dir) != nil {
-		return old
 	}
 	return dir
 }

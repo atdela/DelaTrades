@@ -110,7 +110,7 @@ func (y Yahoo) base() string {
 	return yahooBase
 }
 
-// An Instrument is a market Yahoo serves, as OpenBar names it: "CME:NQ" for a
+// An Instrument is a market Yahoo serves, as Dela.ai names it: "CME:NQ" for a
 // futures contract (the front month, rolled as Yahoo rolls it), "US:AAPL"
 // for a stock or ETF listed in New York, "FX:EURUSD" for a currency pair.
 type Instrument struct {
@@ -142,7 +142,7 @@ type Instrument struct {
 	FX    bool // a currency pair, which Yahoo has with no volume
 }
 
-// The CME contracts OpenBar offers. Yahoo has the micro contracts' own trades
+// The CME contracts Dela.ai offers. Yahoo has the micro contracts' own trades
 // too: MNQ is not NQ's prices under another name.
 var Futures = []Instrument{
 	future("NQ", "纳指 E-mini", "na zhi", 0.25),
@@ -164,7 +164,7 @@ func future(code, name, pinyin string, tick float64) Instrument {
 	return Instrument{ID: "CME:" + code, Code: code, Name: name, Pinyin: pinyin, Ticker: code + "=F", Tick: tick, Future: true, Delay: 10 * time.Minute}
 }
 
-// IsYahoo is whether OpenBar's name for a market is one of Yahoo's: a CME
+// IsYahoo is whether Dela.ai's name for a market is one of Yahoo's: a CME
 // future, a US stock, a Korean, a Japanese or an Indian one, the VIX, the
 // Nikkei 225 or a currency pair.
 func IsYahoo(id string) bool {
@@ -176,7 +176,7 @@ func IsYahoo(id string) bool {
 	return false
 }
 
-// InstrumentOf is the market OpenBar names id.
+// InstrumentOf is the market Dela.ai names id.
 func InstrumentOf(id string) (Instrument, bool) {
 	if code, ok := strings.CutPrefix(id, "US:"); ok && code != "" {
 		// A cent, until Symbols reads the stock's own (a hundredth of one under a dollar).
@@ -219,7 +219,7 @@ var yahooIntervals = map[string]yahooInterval{
 	"1mo": {"1mo", 30 * 86_400_000, 0, 0},
 }
 
-// A barPlan is how OpenBar's bars of a size are made from Yahoo's: from its
+// A barPlan is how Dela.ai's bars of a size are made from Yahoo's: from its
 // bars of src, group of them to one (1: as they are) counting from start,
 // when the session holding a time began, and of them only those keep
 // takes (nil: all).

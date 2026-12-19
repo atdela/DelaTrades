@@ -13,7 +13,7 @@ import (
 
 // The search finds India's shares on the computer as it finds the US ones:
 // the NSE lists every share it trades, about 2,600, in a file of 190 KB
-// published every day. OpenBar keeps it a week, as Nasdaq's.
+// published every day. Dela.ai keeps it a week, as Nasdaq's.
 const nseListURL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 
 // NSEList downloads the NSE's list, for ParseNSEList.
@@ -28,7 +28,7 @@ func NSEList(ctx context.Context, c *http.Client) ([]byte, error) {
 	return body, nil
 }
 
-// ParseNSEList reads the NSE's list into markets as OpenBar names them
+// ParseNSEList reads the NSE's list into markets as Dela.ai names them
 // (NSE:RELIANCE), with the companies' names.
 func ParseNSEList(data []byte) ([]Instrument, error) {
 	if !bytes.HasPrefix(data, []byte("SYMBOL,NAME OF COMPANY,")) {

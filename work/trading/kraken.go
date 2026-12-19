@@ -28,7 +28,7 @@ type krakenAmount struct {
 }
 
 // Kraken only accepts cl_ord_id as a UUID, 32 hex chars, or free ASCII text up
-// to 18 chars. OpenBar's own IDs ("ob" + 24 hex) are 26 chars and Kraken
+// to 18 chars. Dela.ai's own IDs ("ob" + 24 hex) are 26 chars and Kraken
 // answers EGeneral:Invalid arguments, which reads as an unknown write
 // outcome. Encode the hex tail in base62 with a marker prefix: 17 base62
 // digits hold 96 bits, so the original ID survives a round trip and order

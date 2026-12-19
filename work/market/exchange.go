@@ -38,11 +38,11 @@ var (
 )
 
 // An Exchange is a crypto exchange whose spot pairs and USDT perpetuals
-// OpenBar shows. OpenBar names its markets as TradingView does: Prefix,
+// Dela.ai shows. Dela.ai names its markets as TradingView does: Prefix,
 // the exchange's own symbol, and ".P" for a perpetual: "BYBIT:BTCUSDT",
 // "BYBIT:BTCUSDT.P". Binance's have no prefix, as they had before the
 // others came, so the settings, watchlists and drawings keyed by them stay.
-// Spot is nil for an exchange OpenBar follows the perpetuals of only.
+// Spot is nil for an exchange Dela.ai follows the perpetuals of only.
 type Exchange struct {
 	Prefix     string
 	Name       string // as the legend shows it: "Bybit"

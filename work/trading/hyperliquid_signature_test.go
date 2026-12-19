@@ -9,12 +9,12 @@ import (
 )
 
 func TestHyperliquidCloidMapping(t *testing.T) {
-	// OpenBar client IDs are "ob" + 24 hex chars; they must map onto a valid
+	// Dela.ai client IDs are "ob" + 24 hex chars; they must map onto a valid
 	// 16-byte Hyperliquid cloid, deterministically, so cancels can find orders.
 	id := "ob0123456789abcdef01234567"
 	c1 := hlCloid(id)
 	if c1 == nil {
-		t.Fatal("hlCloid returned nil for a normal OpenBar client ID")
+		t.Fatal("hlCloid returned nil for a normal Dela.ai client ID")
 	}
 	if len(*c1) != 34 || !strings.HasPrefix(*c1, "0x") {
 		t.Fatalf("cloid %q is not 0x + 32 hex", *c1)

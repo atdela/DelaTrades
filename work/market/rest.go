@@ -10,9 +10,9 @@ import (
 )
 
 // ErrThrottled is what a throttled request says, and every request to the
-// same host while OpenBar rests from it: asking again before the exchange
+// same host while Dela.ai rests from it: asking again before the exchange
 // lets this address back in is what turns a throttle into a ban.
-var ErrThrottled = errors.New("交易所说这台电脑请求太频繁，OpenBar 先停一会儿再问，免得 IP 被封")
+var ErrThrottled = errors.New("交易所说这台电脑请求太频繁，Dela.ai 先停一会儿再问，免得 IP 被封")
 
 // hostRests is when each host that throttled a client may be asked again
 // through it. The app asks every exchange through one client, so its
@@ -57,7 +57,7 @@ func noteThrottle(c *http.Client, host string, err error) {
 	}
 }
 
-// restingError is what a request to host gets while OpenBar rests from it.
+// restingError is what a request to host gets while Dela.ai rests from it.
 func restingError(host string, d time.Duration) error {
 	return &StatusError{Code: http.StatusTooManyRequests, Text: fmt.Sprintf("%s: resting %s after a throttle", host, d.Round(time.Second)), RetryAfter: d}
 }

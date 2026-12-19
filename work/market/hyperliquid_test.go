@@ -185,7 +185,7 @@ func TestHyperliquidSymbolsTickersFunding(t *testing.T) {
 }
 
 // The watchlist's prices come from each coin's activeAssetCtx push, with
-// the day's open and volume, under OpenBar's name for the coin.
+// the day's open and volume, under Dela.ai's name for the coin.
 func TestHyperliquidWatch(t *testing.T) {
 	subs := make(chan string, 2)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

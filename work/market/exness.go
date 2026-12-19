@@ -75,7 +75,7 @@ var exnessPeriods = map[string]int64{
 	"1w": 604_800_000, "1M": 2_592_000_000, // a month is grouped, not sampled 1:1
 }
 
-// IsExness is whether OpenBar's name for a market is one of Exness's:
+// IsExness is whether Dela.ai's name for a market is one of Exness's:
 // "Exness:EURUSD".
 func IsExness(id string) bool { return strings.HasPrefix(id, exnessPrefix) }
 
@@ -95,7 +95,7 @@ func CanonicalSymbol(id string) string {
 	return ExnessName(code)
 }
 
-// ExnessName is the market's name as OpenBar writes it. It tolerates a code
+// ExnessName is the market's name as Dela.ai writes it. It tolerates a code
 // that already carries the prefix or a stray leading colon, so one symbol is
 // never stored as Exness::XAUUSD.
 func ExnessName(code string) string { return exnessPrefix + normalizeExnessCode(code) }
@@ -107,7 +107,7 @@ func normalizeExnessCode(code string) string {
 	return strings.TrimSpace(code)
 }
 
-// exnessCode is the account's instrument code for an OpenBar name.
+// exnessCode is the account's instrument code for an Dela.ai name.
 func exnessCode(id string) (string, error) {
 	code := normalizeExnessCode(id)
 	if code == "" {
@@ -784,7 +784,7 @@ func exnessTick(digits int) float64 {
 }
 
 // instruments asks for every instrument the account can trade, as the raw
-// {"instruments":[...]} answer OpenBar caches. It is names only: the tick and
+// {"instruments":[...]} answer Dela.ai caches. It is names only: the tick and
 // description of each come from /instruments/{id}/conditions when a chart
 // opens, and Symbols reads them lazily.
 func (e *Exness) instruments(ctx context.Context) ([]byte, error) {
@@ -808,7 +808,7 @@ func IsExnessIndex(code string) bool { return exnessIndex(code) }
 // {"instruments":[...]} answer. It is the exported form of instruments.
 func (e *Exness) Instruments(ctx context.Context) ([]byte, error) { return e.instruments(ctx) }
 
-// ParseExnessList reads an instrument-list answer into OpenBar's markets.
+// ParseExnessList reads an instrument-list answer into Dela.ai's markets.
 // Every code is a forex/CFD pair unless it is one of Exness's index codes;
 // metals are filed with the commodities. The list is names only, so tick is
 // zero until the chart asks for the instrument's condition.

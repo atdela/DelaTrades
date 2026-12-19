@@ -11,11 +11,11 @@ import (
 	"time"
 )
 
-// The bar sizes OpenBar offers, every one on every feed.
+// The bar sizes Dela.ai offers, every one on every feed.
 var allIntervals = []string{"1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "12h", "1d", "1w", "1M"}
 
 // Every exchange asks for every size by its own name for it: Binance's are
-// OpenBar's, Bybit's minutes and letters, MEXC's own; MEXC's 3 minutes, 2
+// Dela.ai's, Bybit's minutes and letters, MEXC's own; MEXC's 3 minutes, 2
 // hours and 12 hours, which it lacks, of its 1 minute, hours and 4 hours.
 func TestExchangesAskForEverySize(t *testing.T) {
 	ctx := context.Background()
