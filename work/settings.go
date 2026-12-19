@@ -9,6 +9,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"candle/market"
 )
 
 // settings are kept between runs in %APPDATA%\OpenBar\settings.json, and on
@@ -123,6 +125,9 @@ type settings struct {
 	// Oanda is the user's OANDA account: its token and account, and whether
 	// it is the live one. Its markets' bars and prices come with them.
 	Oanda oandaSettings `json:",omitempty"`
+	// Exness is the user's Exness account: its ID, API key and private key.
+	// Its markets' bars and prices come with them.
+	Exness exnessSettings `json:",omitempty"`
 	// Notes are the per-symbol trade journal notes: see notes.go.
 	Notes map[string][]chartNote `json:",omitempty"`
 	// LocalAPI enables the loopback-only HTTP JSON bridge (127.0.0.1) for local
@@ -169,6 +174,11 @@ type settings struct {
 	// dialogs. They are stored as "skip" flags so a settings file written by
 	// an older build keeps the old behaviour: every order asks first.
 	OrderConfirm orderConfirmSettings `json:",omitempty"`
+
+	// TradingUIConfigs holds the order-ticket layouts and their defaults;
+	// ActiveTradingUI is the one the 下单 tab applies.
+	TradingUIConfigs map[string]tradingUIConfig `json:",omitempty"`
+	ActiveTradingUI  string                     `json:",omitempty"`
 }
 
 // oandaSettings are what OpenBar needs to ask OANDA: the token and the
@@ -177,6 +187,16 @@ type oandaSettings struct {
 	Token   string `json:",omitempty"`
 	Account string `json:",omitempty"`
 	Live    bool   `json:",omitempty"`
+}
+
+// exnessSettings is the Exness account OpenBar reads and trades: its account
+// ID, API key and Ed25519 private key. The account's own environment (demo
+// or live) is the account; OpenBar has no separate demo host.
+type exnessSettings struct {
+	AccountID string `json:",omitempty"`
+	APIKey    string `json:",omitempty"`
+	Secret    string `json:",omitempty"`
+	Gateway   string `json:",omitempty"`
 }
 
 // orderConfirmSettings: each true skips that action's confirmation and
@@ -300,6 +320,9 @@ func defaultSettings() settings {
 			SizeMode: "percent", SizePct: 0.5,
 			SignalMessage: defaultSignalMessage,
 		},
+		Exness:           exnessSettings{Gateway: market.DefaultExnessGateway},
+		TradingUIConfigs: defaultTradingUIConfigs(),
+		ActiveTradingUI:  "Classic",
 	}
 }
 
@@ -343,6 +366,10 @@ func parseSettings(data []byte) settings {
 	saved.Charts = nil
 	json.Unmarshal(data, &saved)
 	s := saved.settings
+	ensureTradingUIConfigs(&s)
+	if s.Exness.Gateway == "" && (s.Exness.AccountID != "" || s.Exness.APIKey != "") {
+		s.Exness.Gateway = market.DefaultExnessGateway
+	}
 	if len(s.Charts) == 0 {
 		s.Charts = []chartSettings{{Symbol: saved.Symbol, Interval: saved.Interval, Indicators: saved.Indicators}}
 	}

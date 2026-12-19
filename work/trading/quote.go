@@ -12,6 +12,9 @@ import (
 // MarkPrice reads the public Binance perpetual mark used by deferred entry protection.
 // It follows this client's live/demo host and sends no private authentication headers.
 func (c *Client) MarkPrice(ctx context.Context, symbol string) (string, error) {
+	if c.cfg.Exchange == Exness {
+		return c.exnessClient().markPrice(ctx, symbol)
+	}
 	if c.cfg.Exchange != Binance || c.cfg.Market != Perpetual {
 		return "", errors.New("Public mark preflight requires a Binance perpetual account")
 	}

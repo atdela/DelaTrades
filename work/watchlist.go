@@ -33,7 +33,7 @@ var indexSections = map[string]string{"TVC:NI225": "jp", "TVC:SPX": "us", "TVC:I
 // venueSections are the data sources that are no asset class of their own: a
 // market of theirs goes into a section of the source, which shows while one of
 // its markets is watched.
-var venueSections = []watchSection{{"oanda", "Oanda"}, {"bq", "Biquote"}}
+var venueSections = []watchSection{{"oanda", "Oanda"}, {"exness", "Exness"}, {"bq", "Biquote"}}
 
 // sectionOf is the section a market goes in.
 func sectionOf(sym string) string {
@@ -61,6 +61,8 @@ func sectionOf(sym string) string {
 		return "br"
 	case market.IsOanda(sym):
 		return "oanda"
+	case market.IsExness(sym):
+		return "exness"
 	case market.IsBiquote(sym):
 		return "bq"
 	case market.IsPerp(sym):
@@ -135,11 +137,19 @@ func (a *application) deck() *watchDeck {
 func (a *application) watchedSymbols() []string {
 	d := a.deck()
 	if d == nil {
-		return slices.Clone(a.set.Watch)
+		out := make([]string, 0, len(a.set.Watch))
+		for _, s := range a.set.Watch {
+			s = market.CanonicalSymbol(s)
+			if !slices.Contains(out, s) {
+				out = append(out, s)
+			}
+		}
+		return out
 	}
 	var out []string
 	for _, g := range d.Groups {
 		for _, s := range g.Symbols {
+			s = market.CanonicalSymbol(s)
 			if !slices.Contains(out, s) {
 				out = append(out, s)
 			}
@@ -252,13 +262,18 @@ func (a *application) watchRows() []watchRow {
 	}
 	if d := a.deck(); d != nil {
 		for _, g := range d.Groups {
-			add(watchSection{g.Name, g.Name}, slices.Clone(g.Symbols), true)
+			syms := make([]string, 0, len(g.Symbols))
+			for _, s := range g.Symbols {
+				syms = append(syms, market.CanonicalSymbol(s))
+			}
+			add(watchSection{g.Name, g.Name}, syms, true)
 		}
 		return rows
 	}
 	for _, s := range a.sectionOrder() {
 		var syms []string
 		for _, w := range a.set.Watch {
+			w = market.CanonicalSymbol(w)
 			if sectionOf(w) == s.key {
 				syms = append(syms, w)
 			}

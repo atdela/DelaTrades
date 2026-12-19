@@ -104,6 +104,7 @@ func init() {
 		"此合约的每张面值未知，请切换到固定数量手动输入":                           "Contract face value is unknown; switch to a fixed amount and enter it manually",
 		"此品种的下单规格未知，请切换到固定数量手动输入":                           "Order-size rules are unknown for this symbol; switch to a fixed amount and enter it manually",
 		"按百分比估算的数量 %s %s 低于交易所最小下单数量 %s %s，请提高百分比或改用固定数量":   "Percent-sized quantity %s %s is below the exchange minimum %s %s; raise the percentage or use a fixed amount",
+		"按百分比估算的数量 %s %s 高于交易所最大下单数量 %s %s，请减少百分比或改用固定数量": "Percent-sized quantity %s %s is above the exchange maximum %s %s; lower the percentage or use a fixed amount",
 		"按百分比估算的名义金额 %s USDT 低于交易所最低 %s USDT，请提高百分比或改用固定数量": "Percent-sized notional %s USDT is below the exchange minimum %s USDT; raise the percentage or use a fixed amount",
 		"%s 可用 %s × %s × 杠杆 %s ÷ 市价估算为 %s %s":               "%s available %s × %s × leverage %s ÷ market price ≈ %s %s",
 		"%s 可用 %s × %s × 杠杆 %s ÷ 市价估算为 %s %s（约 %s）":         "%s available %s × %s × leverage %s ÷ market price ≈ %s %s (about %s)",

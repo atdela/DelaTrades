@@ -11,10 +11,11 @@ import (
 // Step and MinQty are in the order unit: base coins on Binance and Bitget,
 // contracts on OKX. Face is the base coins per contract (1 on base-unit
 // exchanges). MinNotional is the minimum quote value; on OKX the effective
-// minimum is MinQty*Face*price, computed at order time.
+// minimum is MinQty*Face*price, computed at order time. MaxQty is the
+// exchange maximum in the order unit (zero means no explicit maximum).
 type LotSpec struct {
-	Step, MinQty, MinNotional, Face float64
-	Contracts                       bool
+	Step, MinQty, MinNotional, Face, MaxQty float64
+	Contracts                               bool
 }
 
 // BaseSymbol reduces an exchange symbol to its base coin: BTCUSDT -> BTC,
@@ -142,6 +143,15 @@ var lotSpecs = map[Exchange]map[string]LotSpec{
 		"SOL":  {Step: 0.1, MinQty: 0.1},
 		"XRP":  {Step: 1, MinQty: 1},
 		"DOGE": {Step: 100, MinQty: 100},
+	},
+	// Exness forex/metals: quantity is lots, the contract size is base units
+	// per lot (100 oz for gold, 100000 for EURUSD), and the account's
+	// instrument conditions allow 0.01-200 lots in 0.01 steps. The same
+	// rules were read from /instruments/{code}/conditions.
+	Exness: {
+		"XAUUSD247": {Step: 0.01, MinQty: 0.01, MaxQty: 200, Face: 100},
+		"XAUUSD":    {Step: 0.01, MinQty: 0.01, MaxQty: 200, Face: 100},
+		"EURUSD":    {Step: 0.01, MinQty: 0.01, MaxQty: 200, Face: 100000},
 	},
 }
 
@@ -334,10 +344,13 @@ func PercentAmount(ex Exchange, symbol string, px, free, pct, leverage float64) 
 		return amount, unit, 0, ErrBelowMinQty
 	}
 	notional = q
-	if sp.Contracts {
+	if sp.Face != 1 {
 		notional *= sp.Face
 	}
 	notional *= px
+	if sp.MaxQty > 0 && q > sp.MaxQty {
+		return amount, unit, notional, ErrAboveMaxQty
+	}
 	if notional+1e-9 < sp.MinValue(px) {
 		return amount, unit, notional, ErrBelowNotional
 	}
@@ -350,11 +363,20 @@ func (sp LotSpec) MinValue(price float64) float64 {
 	if sp.Contracts {
 		return sp.MinQty * sp.Face * price
 	}
-	return sp.MinNotional
+	if sp.MinNotional > 0 {
+		return sp.MinNotional
+	}
+	// Exness quotes lots and carries a contract size per lot; a zero
+	// MinNotional still has a real minimum at the current price.
+	if sp.Face != 1 {
+		return sp.MinQty * sp.Face * price
+	}
+	return 0
 }
 
 var (
 	ErrNoSpec        = errors.New("order-size rules unknown for this symbol")
 	ErrBelowMinQty   = errors.New("quantity below exchange minimum")
 	ErrBelowNotional = errors.New("notional below exchange minimum")
+	ErrAboveMaxQty   = errors.New("quantity above exchange maximum")
 )

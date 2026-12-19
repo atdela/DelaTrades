@@ -170,6 +170,8 @@ type realTradingState struct {
 	Orders, History                                                                    []trading.Order
 	BalanceErr, PositionErr, OrderErr, HistoryErr, Message, MappingErr                 string
 	Updated, HistoryAt, LeverageAt                                                     time.Time
+	accountRefreshID                                                                   realIdentity
+	accountRefreshAt                                                                   time.Time
 	Pending                                                                            *realAction // manual order awaiting confirmation
 	AutoPending                                                                        *realAction // strategy order awaiting submission; never shares the manual dialog
 	Editing                                                                            *trading.Position
@@ -204,9 +206,16 @@ func realChartSymbol(cfg trading.Config, chart string) (string, error) {
 	if !ok {
 		return "", errors.New(lang.T("真实交易仅支持加密货币图表"))
 	}
-	perp := market.IsPerp(chart)
+	perp := market.IsPerp(chart) || market.IsExness(chart)
 	if perp != (cfg.Market == trading.Perpetual) {
 		return "", errors.New(lang.T("图表与默认账户的现货或永续类型不一致"))
+	}
+	if market.IsExness(chart) {
+		code := strings.TrimSuffix(strings.TrimPrefix(chart, "Exness:"), ".P")
+		if code == "" || strings.ContainsAny(code, ":/- ") || strings.ToUpper(code) != code {
+			return "", errors.New(lang.T("无法将当前图表转换为交易所交易对"))
+		}
+		return code, nil
 	}
 	native := strings.TrimSuffix(strings.TrimPrefix(chart, ex.Prefix), ".P")
 	quote := ""
@@ -454,6 +463,15 @@ func (a *application) refreshRealTrading(history bool) {
 	}
 	id := s.identity
 	gen := s.gen
+	// The account poll is separate from the 2s market/auto-trade tick: every
+	// 2s /account+snapshot call tripped Exness's AUTH_RATE_LIMIT and blanked
+	// the balance. Refresh this identity's account data at most every 15s;
+	// an explicit refresh or a changed account/symbol still refreshes at once.
+	if !history && id == s.accountRefreshID && time.Since(s.accountRefreshAt) < 15*time.Second {
+		return
+	}
+	s.accountRefreshID = id
+	s.accountRefreshAt = time.Now()
 	client, err := a.tradingClient(id.Config)
 	if err != nil {
 		s.Message = err.Error()
@@ -592,7 +610,7 @@ func (a *application) realCanWrite() bool {
 // Writing/Pending lock still serializes every order, auto or manual.
 func (a *application) realAccountReady() bool {
 	s := &a.realTrade
-	return s.On && !s.Writing && !s.GuardBusy && s.JournalErr == "" && s.BalanceErr == "" && s.PositionErr == "" && s.OrderErr == "" && !s.Updated.IsZero() && time.Since(s.Updated) <= 12*time.Second
+	return s.On && !s.Writing && !s.GuardBusy && s.JournalErr == "" && s.BalanceErr == "" && s.PositionErr == "" && s.OrderErr == "" && !s.Updated.IsZero() && time.Since(s.Updated) <= 20*time.Second
 }
 
 // realEntryPositionSide returns the positionSide the exchange accepts for a

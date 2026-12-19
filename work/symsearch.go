@@ -28,6 +28,14 @@ var oandaSections = []watchSection{
 	{"oanda_commodity", "Oanda 商品"},
 }
 
+// exnessSections are Exness's own: its pairs, its index CFDs and its metals
+// and other CFDs.
+var exnessSections = []watchSection{
+	{"exness_forex", "Exness 外汇"},
+	{"exness_index", "Exness 指数"},
+	{"exness_commodity", "Exness 商品"},
+}
+
 // bqSectionsOf is biquote's kinds as the sections the search files them in.
 func bqSectionsOf(kinds map[string]string) map[string]string {
 	out := make(map[string]string, len(kinds))
@@ -76,7 +84,7 @@ func sectionLabel(key string) string {
 	case "bq":
 		return "Biquote"
 	}
-	for _, list := range [][]watchSection{sections, oandaSections, bqSections} {
+	for _, list := range [][]watchSection{sections, oandaSections, exnessSections, bqSections} {
 		if i := slices.IndexFunc(list, func(s watchSection) bool { return s.key == key }); i >= 0 {
 			return list[i].label
 		}
@@ -93,6 +101,7 @@ var searchVenues = []struct {
 	{option{"MEXC", "MEXC"}, "crypto perp"},
 	{option{"Bitget", "Bitget"}, "crypto perp"},
 	{option{"Hyperliquid", "Hyperliquid"}, "perp"},
+	{option{"Bitstamp", "Bitstamp"}, "crypto perp"},
 	{option{"CME", "CME"}, "futures"},
 	{option{"SHFE", "上期所"}, "futures"},
 	{option{"DCE", "大商所"}, "futures"},
@@ -110,12 +119,16 @@ var searchVenues = []struct {
 	{option{"NSE", "印度国家证券交易所"}, "in"},
 	{option{"BMFBOVESPA", "B3"}, "br"},
 	{option{"Oanda", "Oanda"}, "oanda"},
+	{option{"Exness", "Exness"}, "exness"},
 	{option{"Biquote", "Biquote"}, "bq"},
 }
 
 func symbolExchange(sym string) string {
 	if market.IsOanda(sym) {
 		return "Oanda"
+	}
+	if market.IsExness(sym) {
+		return "Exness"
 	}
 	if market.IsBiquote(sym) {
 		return "Biquote"

@@ -209,6 +209,8 @@ func (a *application) realOrderAmount(side, price string) (string, string) {
 			return "", lang.F("按百分比估算的数量 %s %s 低于交易所最小下单数量 %s %s，请提高百分比或改用固定数量", amount, unit, trading.FormatQty(sp.MinQty, sp.Step), unit)
 		case trading.ErrBelowNotional:
 			return "", lang.F("按百分比估算的名义金额 %s USDT 低于交易所最低 %s USDT，请提高百分比或改用固定数量", a.realMoney(notional), a.realMoney(sp.MinValue(px)))
+		case trading.ErrAboveMaxQty:
+			return "", lang.F("按百分比估算的数量 %s %s 高于交易所最大下单数量 %s %s，请减少百分比或改用固定数量", amount, unit, trading.FormatQty(sp.MaxQty, sp.Step), unit)
 		}
 		return amount, lang.F("%s 可用 %s × %s × 杠杆 %s ÷ 市价估算为 %s %s（约 %s）", lang.T("按"), a.realMoney(free), sizeText(pct), leverageText(lev), amount, unit, a.realMoney(notional))
 	}
@@ -311,19 +313,34 @@ func (a *application) moveRealBar(chart ui.Size, dx, dy float32) {
 	dropAt(&a.set.RealBarX, &a.set.RealBarY, x, y, dx, dy, rw, rh)
 }
 
-func (a *application) realBalance() (float64, float64, float64) {
-	var balance, free, pnl float64
+func (a *application) realBalance() (balance, free, pnl float64) {
 	quote := a.realQuote()
+	exness := a.realTrade.Config.Exchange == trading.Exness
+	var equity float64
 	for _, b := range a.realTrade.Balances {
-		if b.Asset == quote {
+		if b.Asset != quote {
+			continue
+		}
+		if exness {
+			// Exness snapshot Total is account equity (balance + floating PnL),
+			// not the balance. Use Free as the balance and derive the floating
+			// PnL, otherwise adding positions' UnrealizedPnL would count it twice.
+			balance += realValue(b.Free)
+			free += realValue(b.Free)
+			equity += realValue(b.Total)
+		} else {
 			balance += realValue(b.Total)
 			free += realValue(b.Free)
 		}
 	}
+	if exness {
+		pnl = equity - balance
+		return
+	}
 	for _, p := range a.realTrade.Positions {
 		pnl += realValue(p.UnrealizedPnL)
 	}
-	return balance, free, pnl
+	return
 }
 
 // realTradingBar is a single draggable lane floating over the chart. It keeps
@@ -499,8 +516,8 @@ func (a *application) realAccountPill(t *ui.Theme, k palette, compact bool) {
 }
 
 func (a *application) realMoneyShort() string {
-	balance, _, _ := a.realBalance()
-	return formatWholeUSD(balance)
+	balance, _, pnl := a.realBalance()
+	return formatWholeUSD(balance + pnl)
 }
 
 // realSymbolHere reports whether the chart actually shows the account's
@@ -581,6 +598,9 @@ func (a *application) realOrderControls(t *ui.Theme, k palette, compact bool) {
 				}
 			} else {
 				ui.Text(lang.T("尚未读取到杠杆设置，百分比下单暂按默认 10 倍估算")).Style(mygostyle.FontSize(12), mygostyle.TextColor(t.TextMuted), mygostyle.Padding(0, 6))
+			}
+			if s.Config.Exchange == trading.Exness {
+				ui.Text(exnessLotSpecText(s.Symbol)).Style(mygostyle.FontSize(11), mygostyle.TextColor(t.TextMuted), mygostyle.Padding(0, 6, 4, 6))
 			}
 		})
 	})
@@ -1505,11 +1525,36 @@ func (a *application) realStopDialog(t *ui.Theme, k palette) {
 }
 
 func (a *application) realQuote() string {
+	// The account's currency is what the balances are denominated in, not a
+	// guess from the symbol. Exness accounts are USD while their symbols end
+	// in USD; without this the real balance filter looked for USDT and the
+	// equity pill showed 0 even though the balances tab listed the funds.
+	if balances := a.realTrade.Balances; len(balances) > 0 {
+		if q := a.symbolQuote(); q != "" {
+			for _, b := range balances {
+				if strings.TrimSpace(b.Asset) == q {
+					return q
+				}
+			}
+		}
+		for _, b := range balances {
+			if strings.TrimSpace(b.Asset) != "" {
+				return b.Asset
+			}
+		}
+	}
+	return a.symbolQuote()
+}
+
+func (a *application) symbolQuote() string {
 	s := a.realTrade.Symbol
-	for _, quote := range []string{"USDT", "USDC", "FDUSD", "BTC", "ETH", "BNB", "EUR", "TRY"} {
+	for _, quote := range []string{"USDT", "USDC", "FDUSD", "BTC", "ETH", "BNB", "EUR", "TRY", "USD"} {
 		if strings.HasSuffix(strings.TrimSuffix(s, "-SWAP"), quote) {
 			return quote
 		}
+	}
+	if a.realTrade.Config.Exchange == trading.Exness {
+		return "USD"
 	}
 	return "USDT"
 }

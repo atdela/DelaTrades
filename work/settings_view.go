@@ -44,6 +44,7 @@ var settingsPages = []struct {
 	{"数据源", dataIcon, (*application).dataPage, false},
 	{"本地接口", apiIcon, (*application).apiPage, false},
 	{"同步", syncIcon, (*application).syncPage, false},
+	{"交易界面", tradeIcon, (*application).tradingUIPage, false},
 	{"交易", tradeIcon, (*application).tradePage, false},
 	{"关于", aboutIcon, (*application).aboutPage, false},
 }
@@ -55,6 +56,7 @@ func (a *application) openSettings() {
 	defer a.publishUI()
 	a.before, a.editing, a.dialog = a.set.Chart, true, true
 	a.oandaBefore = a.set.Oanda
+	a.exnessBefore = a.set.Exness
 	a.beforeTq = [2]string{a.set.TqUser, a.set.TqPass}
 	a.beforeAPI, a.beforeAPIPort = a.set.LocalAPI, a.set.LocalAPIPort
 	a.apiPortInput = strconv.Itoa(localAPIPort(a.set.LocalAPIPort))
@@ -63,6 +65,8 @@ func (a *application) openSettings() {
 	a.confirmClose, a.confirmStop, a.confirmCancel = !c.SkipClose, !c.SkipStop, !c.SkipCancel
 	a.signalHookBefore, a.signalWebhookBefore, a.signalMessageBefore = a.set.AutoTrade.SignalHook, a.set.AutoTrade.SignalWebhook, a.set.AutoTrade.SignalMessage
 	a.langBefore = a.lang.chosen()
+	a.beforeTradingUIConfigs = cloneTradingUIConfigs(a.set.TradingUIConfigs)
+	a.beforeActiveTradingUI = a.set.ActiveTradingUI
 }
 
 // openSettingsPage opens the settings on the page labeled label.
@@ -104,6 +108,9 @@ func (a *application) closeSettings(keep bool) {
 		if a.set.Oanda != a.oandaBefore {
 			a.applyOanda()
 		}
+		if a.set.Exness != a.exnessBefore {
+			a.applyExness()
+		}
 		a.syncLocalAPI()
 		if [2]string{a.set.TqUser, a.set.TqPass} != a.beforeTq {
 			a.tq.SetLogin(a.set.TqUser, a.set.TqPass)
@@ -119,10 +126,13 @@ func (a *application) closeSettings(keep bool) {
 		}
 		a.set.Chart = a.before
 		a.set.Oanda = a.oandaBefore
+		a.set.Exness = a.exnessBefore
 		a.set.TqUser, a.set.TqPass = a.beforeTq[0], a.beforeTq[1]
 		a.set.LocalAPI, a.set.LocalAPIPort = a.beforeAPI, a.beforeAPIPort
 		a.apiPortInput = strconv.Itoa(localAPIPort(a.set.LocalAPIPort))
 		a.set.AutoTrade.SignalHook, a.set.AutoTrade.SignalWebhook, a.set.AutoTrade.SignalMessage = a.signalHookBefore, a.signalWebhookBefore, a.signalMessageBefore
+		a.set.TradingUIConfigs = cloneTradingUIConfigs(a.beforeTradingUIConfigs)
+		a.set.ActiveTradingUI = a.beforeActiveTradingUI
 		if a.lang.chosen() != a.langBefore {
 			a.lang.choose(a.langBefore)
 		}
@@ -469,6 +479,13 @@ func (a *application) chartPage(t *ui.Theme, k palette) {
 	a.checkRow(&st.Values, "开高低收", nil)
 	a.checkRow(&st.Change, "K线涨跌", nil)
 	a.checkRow(&st.VolumeValue, "成交量", nil)
+	a.checkRow(&st.IndTitles, "指标名称", nil)
+	if st.IndTitles {
+		ui.Row().Style(s.Width(s.Fill), s.MinHeight(34), s.Padding(0, 0, 0, checkW), s.Align(s.Center)).Children(func() {
+			inputsValue := ui.NewSignal(st.IndInputs)
+			ui.Checkbox(inputsValue, lang.T("指标输入")).OnChange(func() { st.IndInputs = inputsValue.Peek() }).Key("check-指标输入")
+		})
+	}
 
 	section(t, "边距")
 	margin := func(name string, v *float64, hi float64, unit string) {
@@ -524,7 +541,7 @@ func (a *application) scalesPage(t *ui.Theme, k palette) {
 	row("时区", func() { a.dropdown("时区", timeZones, st.Zone, func(v string) { st.Zone = v }) })
 	row("一天的起点", func() {
 		a.dropdown("一天的起点", dayStarts(st), st.BreakZone, func(v string) { st.BreakZone = v }).Style(s.Width(300)).
-			Tooltip(lang.T("自选和顶栏里币安交易对的涨跌幅从这个时刻的价格算起（搜索结果是 24 小时）；交易日分隔线也画在这个时刻，只在 1 天以下的周期画。美股、期货、A 股、港股跟昨收比，分隔线按各自的交易时段画，不看这里"))
+			Tooltip(lang.T("自选和顶栏里币安交易对的涨跌幅从这个时刻的价格算起（搜索结果是 24 小时）；交易日分隔线也画在这个时刻，只在 1 天以下的周期画。美股、期货、A 股、港股跟昨收比，分隔线按各自的交易时段画，不看这里；OANDA 和 biquote 的贵金属、指数 CFD、美油和天然气（以及 OANDA 的铜）按纽约 18:00 的交易时段画，布伦特原油（UKOIL、BCOUSD）和 biquote 的 LME 工业金属（铜、铝、锌、铅、镍）按伦敦 01:00 开盘画，货币对按各自日线的开盘时刻画（OANDA 是伦敦 0:00，biquote 是 UTC 0:00）"))
 	})
 	row("日期格式", func() {
 		a.dropdown("日期格式", dateFormats, st.DateFormat, func(v string) { st.DateFormat = v })
@@ -567,6 +584,7 @@ func (a *application) dataPage(t *ui.Theme, k palette) {
 		ui.Link(lang.T("没有账号？到信易科技免费注册"), "https://www.shinnytech.com/register-intro/")
 	})
 	a.oandaSettings(t, k)
+	a.exnessSettings(t, k)
 }
 
 // oandaEnvs are the two accounts OANDA takes: the practice one, and the live.
@@ -597,6 +615,61 @@ func (a *application) oandaSettings(t *ui.Theme, k palette) {
 		ui.Text(lang.T("Token 在 OANDA 后台「管理 API 访问」里生成，只存在这台电脑的设置文件里。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
 		if o.Account != "" && !oandaAccountOK(o.Account) {
 			ui.Text(lang.T("账号是数字和短横线，如 101-001-1234567-001；格式不对时不会读取这个账户的品种。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		}
+	})
+}
+
+// exnessSettings is the Exness account the bars and prices come from: its
+// numeric account, API key and Ed25519 private key. 确认 reads the account's
+// instruments again; there is no separate demo host, the account itself is
+// the demo or live account.
+func (a *application) exnessSettings(t *ui.Theme, k palette) {
+	o := &a.set.Exness
+	section(t, "Exness")
+	sectionNote(t, "Exness 账户的外汇、金属和 CFD，K 线和价格都来自 Exness Trading API；填好账号、API Key 和私钥后确认，搜索里会出现这个账户的全部品种。")
+	row("账号", func() {
+		account := ui.NewSignal(o.AccountID)
+		ui.TextInput(account).OnChange(func() { o.AccountID = account.Peek() }).Key("exness-account").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.FontFeatures("tnum"), s.Background(k.field)).Label(lang.T("账号"))
+	})
+	row("Gateway", func() {
+		gateway := ui.NewSignal(o.Gateway)
+		ui.TextInput(gateway).OnChange(func() { o.Gateway = gateway.Peek() }).Key("exness-gateway").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).Label(lang.T("Gateway"))
+	})
+	row("API Key", func() {
+		key := ui.NewSignal(o.APIKey)
+		ui.TextInput(key).OnChange(func() { o.APIKey = key.Peek() }).Password(true).Key("exness-api-key").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).Label(lang.T("API Key"))
+	})
+	row("Private Key", func() {
+		secret := ui.NewSignal(o.Secret)
+		ui.TextInput(secret).OnChange(func() { o.Secret = secret.Peek() }).Password(true).Key("exness-private-key").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).Label(lang.T("Private Key"))
+	})
+	ui.Column().Style(s.Width(s.Fill), s.Padding(4, 0, 0, 162), s.Gap(6)).Children(func() {
+		ui.Text(lang.T("API Key 和 128 位十六进制私钥（或 Ed25519 PEM）存在这台电脑的设置文件里；账号是 Key Management 里分配的账号。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		if isDefaultExnessGateway(o.Gateway) {
+			ui.Text(lang.T("api.exness.com 是默认 Gateway，也能用这个账号；如果 Key Management 显示另一个 DNS widget 主机，需要时可以改用那个。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		}
+		switch {
+		case a.exnessLoading:
+			ui.Text(lang.T("正在加载 Exness 品种…")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		case a.exnessErr != "":
+			ui.Text(lang.F("Exness 品种加载失败：%s", a.exnessErr)).Style(s.FontSize(12), s.TextColor(k.down))
+		case a.exnessList != nil:
+			ui.Text(lang.F("已加载 %d 个 Exness 品种。", len(a.exnessList))).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		case a.exnessInstrumentsPending():
+			ui.Text(lang.T("Exness 品种还没加载；点「重新加载」重试。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		default:
+			ui.Text(lang.T("填好账号、API Key、私钥和 Gateway 后点「确认」加载品种。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
+		}
+		ui.Button(lang.T("重新加载 Exness 品种")).Key("exness-reload").OnClick(func() {
+			a.applyExnessWith(true)
+			a.publishUI()
+		})
+		if o.AccountID != "" && !exnessAccountOK(o.AccountID) {
+			ui.Text(lang.T("账号应为正的十进制数字；格式不对时不会读取这个账户的品种。")).Style(s.FontSize(12), s.TextColor(t.TextMuted))
 		}
 	})
 }
@@ -775,6 +848,76 @@ func (a *application) tradePage(t *ui.Theme, k palette) {
 				Label(lang.T("信号内容"))
 			ui.Text(lang.F("可用参数：%s", signalPlaceholders)).
 				Style(s.FontSize(10.5), s.TextColor(t.TextMuted), s.MinWidth(0))
+		})
+	})
+
+}
+
+// tradingUIPage edits the order-ticket layouts. The layout controls which
+// optional ticket fields are shown and what side/type/unit/amount/price a
+// fresh 买入/下单 form starts with; the Trading > 下单 tab applies the
+// selected layout.
+func (a *application) tradingUIPage(t *ui.Theme, k palette) {
+	section(t, "交易界面")
+	sectionNote(t, "订单票显示哪些可选字段，以及新下单单的默认方向、类型、数量单位、数量和限价。切换布局只影响 Trading > 下单；这里修改当前选中的布局。")
+	cfg := a.tradingUIConfig()
+	row("布局", func() {
+		a.dropdown("trade-ui-layout", a.tradingUIConfigOptions(), a.set.ActiveTradingUI, func(v string) {
+			a.set.ActiveTradingUI = v
+			a.publishUI()
+		})
+	})
+	save := func() {
+		if a.set.TradingUIConfigs != nil {
+			a.set.TradingUIConfigs[a.set.ActiveTradingUI] = cfg
+		}
+	}
+	a.checkRow(&cfg.ShowQuantityUnit, "显示数量单位", nil, save)
+	a.checkRow(&cfg.ShowOrderSpecs, "显示下单规格", nil, save)
+	a.checkRow(&cfg.ShowMarginFields, "显示保证金/持仓方向", nil, save)
+	a.checkRow(&cfg.ShowNotes, "显示提示说明", nil, save)
+	row("默认方向", func() {
+		a.dropdown("trade-ui-default-side", []option{{"buy", "买入"}, {"sell", "卖出"}}, cfg.DefaultSide, func(v string) {
+			cfg.DefaultSide = v
+			save()
+		})
+	})
+	row("默认类型", func() {
+		a.dropdown("trade-ui-default-kind", []option{{"market", "市价"}, {"limit", "限价"}}, cfg.DefaultKind, func(v string) {
+			cfg.DefaultKind = v
+			save()
+		})
+	})
+	row("默认数量单位", func() {
+		a.dropdown("trade-ui-default-unit", []option{{"lots", "合约手数"}, {"base", "按基础币数量"}, {"quote", "按计价币金额"}}, cfg.DefaultQuantityUnit, func(v string) {
+			cfg.DefaultQuantityUnit = v
+			save()
+		})
+	})
+	row("默认数量", func() {
+		v := ui.NewSignal(cfg.DefaultAmount)
+		ui.TextInput(v).OnChange(func() {
+			cfg.DefaultAmount = v.Peek()
+			save()
+		}).Placeholder("0.01").Key("trade-ui-default-amount").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).
+			Label(lang.T("默认数量"))
+	})
+	row("默认限价", func() {
+		v := ui.NewSignal(cfg.DefaultPrice)
+		ui.TextInput(v).OnChange(func() {
+			cfg.DefaultPrice = v.Peek()
+			save()
+		}).Placeholder("0.00").Key("trade-ui-default-price").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).
+			Label(lang.T("默认限价"))
+	})
+	ui.Row().Style(s.Width(s.Fill), s.Gap(10), s.Align(s.Center)).Children(func() {
+		ui.Text(lang.T("恢复当前布局的内置默认值；自定义的字段显示和默认值会被覆盖。")).
+			Style(s.FontSize(12), s.TextColor(t.TextMuted), s.Grow(1), s.MinWidth(0))
+		ui.Button(lang.T("恢复此布局默认")).OnClick(func() {
+			a.resetTradingUIConfig()
+			a.publishUI()
 		})
 	})
 }

@@ -3,6 +3,8 @@ package main
 import (
 	"cmp"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"maps"
 	"math"
@@ -11,6 +13,7 @@ import (
 	"path/filepath"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -49,6 +52,7 @@ type application struct {
 	tv           market.TVScan    // the market map's boards and logos
 	east         market.Eastmoney // the search by Chinese names
 	oanda        market.Oanda     // OANDA's account: forex, metals and CFDs
+	exness       market.Exness    // Exness's account: forex, metals and CFDs
 	bq           market.Biquote   // biquote.io: forex, metals and CFDs, and coins
 	tq           *market.TqSdk    // China's futures, with a 快期 account
 	postModel    func(func())     // dispatch on the main thread without requesting a window frame
@@ -127,12 +131,22 @@ type application struct {
 	oandaGen     int // grows when the account changes; a load from before it is dropped
 	oandaFailed  time.Time
 	oandaFetch   func(context.Context) ([]byte, error)
-	bqList       []market.Instrument // biquote's markets, quoted in the last week
-	bqByID       map[string]int      // where in bqList each ID is
-	bqKinds      map[string]string   // each of them's section in the search: bq_forex…
-	bqLoading    bool
-	bqFailed     time.Time // when the list last did not come
-	bqFetch      func(context.Context) ([]byte, error)
+	// exnessList are the markets the Exness account has, read with its key;
+	// exnessKinds is the section of the search each is filed under.
+	exnessList    []market.Instrument
+	exnessByID    map[string]int
+	exnessKinds   map[string]string
+	exnessLoading bool
+	exnessGen     int
+	exnessFailed  time.Time
+	exnessErr     string
+	exnessFetch   func(context.Context) ([]byte, error)
+	bqList        []market.Instrument // biquote's markets, quoted in the last week
+	bqByID        map[string]int      // where in bqList each ID is
+	bqKinds       map[string]string   // each of them's section in the search: bq_forex…
+	bqLoading     bool
+	bqFailed      time.Time // when the list last did not come
+	bqFetch       func(context.Context) ([]byte, error)
 	// The search's instrument lists, cached on disk so it works before they
 	// come. The fetchers are fields so it can be tested without a network.
 	allFetch, perpFetch, othersFetch func(context.Context) ([]market.Ticker, error)
@@ -197,6 +211,7 @@ type application struct {
 	indEditing bool
 	indEdit    int64
 	indBefore  indicator
+	indTab     int // the settings dialog's tab: indTabs's place
 	stratOpen  bool
 	stratMenu  bool
 	stratID    int64
@@ -233,14 +248,17 @@ type application struct {
 
 	// The settings dialog: open, and the style and the language as they
 	// were, for 取消, the 快期 account's and local API's too.
-	dialog, editing  bool
-	before           style
-	oandaBefore      oandaSettings // the OANDA account as the settings opened, for 取消
-	beforeTq         [2]string
-	beforeAPI        bool
-	beforeAPIPort    int
-	apiPortInput     string
-	settingsRevision int
+	dialog, editing        bool
+	before                 style
+	oandaBefore            oandaSettings  // the OANDA account as the settings opened, for 取消
+	exnessBefore           exnessSettings // the Exness account as the settings opened, for 取消
+	beforeTq               [2]string
+	beforeAPI              bool
+	beforeAPIPort          int
+	beforeTradingUIConfigs map[string]tradingUIConfig
+	beforeActiveTradingUI  string
+	apiPortInput           string
+	settingsRevision       int
 
 	// The settings dialog's 下单确认 switches are inverted from the stored
 	// skip flags; they are written back only when 确认 keeps the settings.
@@ -335,14 +353,18 @@ type application struct {
 }
 
 func newApplication(set settings, file string, bin market.Binance, post func(func())) *application {
+	if set.Exness.Gateway == "" && (set.Exness.AccountID != "" || set.Exness.APIKey != "") {
+		set.Exness.Gateway = market.DefaultExnessGateway
+	}
 	set.Tabs = tabsOf(set) // settings from before the tabs have the one chart area
 	tq := &market.TqSdk{HTTP: bin.HTTP}
 	tq.SetLogin(set.TqUser, set.TqPass)
 	a := &application{
 		bin: bin, yahoo: market.NewYahoo(bin.HTTP), east: market.Eastmoney{HTTP: bin.HTTP}, tv: market.TVScan{HTTP: bin.HTTP},
-		oanda: market.Oanda{HTTP: bin.HTTP, Token: set.Oanda.Token, Account: set.Oanda.Account, Live: set.Oanda.Live},
-		bq:    market.Biquote{HTTP: bin.HTTP},
-		tq:    tq, post: post, file: file, set: set,
+		oanda:  market.Oanda{HTTP: bin.HTTP, Token: set.Oanda.Token, Account: set.Oanda.Account, Live: set.Oanda.Live},
+		exness: market.Exness{HTTP: bin.HTTP, APIKey: set.Exness.APIKey, Secret: set.Exness.Secret, Account: set.Exness.AccountID, Gateway: set.Exness.Gateway},
+		bq:     market.Biquote{HTTP: bin.HTTP},
+		tq:     tq, post: post, file: file, set: set,
 		usFound: map[string][]market.Instrument{}, usNames: map[string]string{}, dayOpens: map[string]dayOpen{}, ext: map[string]extState{},
 		zhFound: map[string][]market.Instrument{}, zhNames: map[string]string{},
 		us: stockDir{file: "us-symbols.txt", parse: market.ParseUSList,
@@ -377,6 +399,7 @@ func newApplication(set settings, file string, bin market.Binance, post func(fun
 	// the application is built.
 	a.allFetch = func(ctx context.Context) ([]market.Ticker, error) { return a.bin.Tickers(ctx) }
 	a.oandaFetch = func(ctx context.Context) ([]byte, error) { return market.OandaList(ctx, bin.HTTP, a.oanda) }
+	a.exnessFetch = func(ctx context.Context) ([]byte, error) { return a.exness.Instruments(ctx) }
 	a.perpFetch = func(ctx context.Context) ([]market.Ticker, error) {
 		return market.Exchanges[0].Perp(a.bin.HTTP).Tickers(ctx)
 	}
@@ -456,6 +479,7 @@ func (a *application) start() {
 	a.loadExchanges()
 	a.loadStocks()
 	a.loadOanda()
+	a.loadExness(false)
 	a.loadBiquote()
 	a.loadIcons(false)
 	a.spawn(a.syncClock)
@@ -1103,8 +1127,8 @@ func (a *application) foundFor(query string) *foundCache {
 	if !f.done || f.q != q || f.gen != a.searchGen || !slices.Equal(f.watch, watch) {
 		pairs := slices.Concat(a.all, a.perps, a.others)
 		if q == "" {
-			hits := browseHits(pairs, watch, a.oandaList, a.bqList)
-			*f = foundCache{done: true, gen: a.searchGen, watch: slices.Clone(watch), hits: hits, groups: groupHits(hits, a.oandaKinds, a.bqKinds)}
+			hits := browseHits(pairs, watch, a.oandaList, a.exnessList, a.bqList)
+			*f = foundCache{done: true, gen: a.searchGen, watch: slices.Clone(watch), hits: hits, groups: groupHits(hits, a.oandaKinds, a.exnessKinds, a.bqKinds)}
 			return f
 		}
 		local := localMarkets
@@ -1114,8 +1138,8 @@ func (a *application) foundFor(query string) *foundCache {
 		if in, ok := market.B3Share(q); ok { // a B3 ticker: petr4
 			local = slices.Concat(local, []market.Instrument{in})
 		}
-		hits := searchAll(q, pairs, slices.Concat(local, a.oandaList, a.bqList, a.nse.list), a.stocksFor(q), a.zhFound[q], math.MaxInt)
-		*f = foundCache{done: true, q: q, gen: a.searchGen, hits: hits, groups: groupHits(hits, a.oandaKinds, a.bqKinds)}
+		hits := searchAll(q, pairs, slices.Concat(local, a.oandaList, a.exnessList, a.bqList, a.nse.list), a.stocksFor(q), a.zhFound[q], math.MaxInt)
+		*f = foundCache{done: true, q: q, gen: a.searchGen, hits: hits, groups: groupHits(hits, a.oandaKinds, a.exnessKinds, a.bqKinds)}
 	}
 	return f
 }
@@ -1307,6 +1331,165 @@ func (a *application) loadOanda() {
 			a.searchGen++
 		})
 	})
+}
+
+// applyExness takes the settings' account and keys. A list read with the
+// old credentials is dropped: another account has other markets.
+func (a *application) applyExness() { a.applyExnessWith(false) }
+
+// applyExnessWith reloads the list; refresh skips a cached list and the cache
+// file so a bad cache cannot keep the instrument list empty.
+func (a *application) applyExnessWith(refresh bool) {
+	a.exness.APIKey, a.exness.Secret, a.exness.Account = a.set.Exness.APIKey, a.set.Exness.Secret, strings.TrimSpace(a.set.Exness.AccountID)
+	a.exness.Gateway = normalizeExnessGateway(a.set.Exness.Gateway)
+	a.exness.ResetDiscovery()
+	a.exnessList, a.exnessByID, a.exnessKinds = nil, nil, nil
+	a.exnessFailed = time.Time{}
+	a.exnessErr = ""
+	a.exnessGen++
+	a.exnessLoading = false
+	a.searchGen++
+	a.loadExness(refresh)
+	a.watchQuotes()
+}
+
+// exnessAccountOK tells an Exness account ID from anything else: a positive
+// unsigned 64-bit decimal string. It names the cache file and rides in API
+// paths, so nothing else is taken.
+// isDefaultExnessGateway reports the documented default host. It is not
+// account-specific: some accounts work with it, while Key Management may
+// show a different DNS-widget Gateway for the same account.
+func isDefaultExnessGateway(gateway string) bool {
+	gateway = strings.TrimSpace(strings.TrimRight(gateway, "/"))
+	return strings.EqualFold(gateway, "https://api.exness.com") || strings.EqualFold(gateway, "api.exness.com")
+}
+
+func exnessAccountOK(s string) bool {
+	if s == "" {
+		return false
+	}
+	v, err := strconv.ParseUint(s, 10, 64)
+	return err == nil && v > 0 && s == strconv.FormatUint(v, 10)
+}
+
+// exnessInstrumentsPending is true when the account is configured but its
+// instrument list has not loaded or is empty, so the UI can say so instead
+// of looking like Exness has no markets.
+func (a *application) exnessInstrumentsPending() bool {
+	return a.exness.APIKey != "" && a.exness.Secret != "" && exnessAccountOK(a.exness.Account) &&
+		(a.exnessList == nil || len(a.exnessList) == 0) && !a.exnessLoading
+}
+
+// exnessCacheFile includes the gateway so changing the API host cannot
+// reuse a cached instrument list fetched from the old host.
+func exnessCacheFile(dir, account, gateway string) string {
+	sum := sha256.Sum256([]byte(account + "\n" + gateway))
+	return filepath.Join(dir, "exness-symbols-"+account+"-"+hex.EncodeToString(sum[:6])+".json")
+}
+
+// normalizeExnessGateway trims a pasted host and gives a bare host https.
+func normalizeExnessGateway(gateway string) string {
+	gateway = strings.TrimSpace(gateway)
+	gateway = strings.TrimRight(gateway, "/")
+	if gateway != "" && !strings.HasPrefix(gateway, "http://") && !strings.HasPrefix(gateway, "https://") {
+		gateway = "https://" + gateway
+	}
+	return gateway
+}
+
+// loadExness reads the markets the Exness account has from the cache folder
+// or, a day old or missing, from Exness, keeping the old one if it does not
+// answer. With no key, or an account that does not read as one, there is
+// nothing to ask.
+func (a *application) loadExness(force bool) {
+	if !force && (a.exnessList != nil || a.exnessLoading || a.exness.APIKey == "" || a.exness.Secret == "" || !exnessAccountOK(a.exness.Account) || time.Since(a.exnessFailed) < iconRetry) {
+		return
+	}
+	a.exnessLoading = true
+	gen := a.exnessGen
+	file, fetch := "", a.exnessFetch
+	if a.icons.dir != "" {
+		file = exnessCacheFile(a.icons.dir, a.exness.Account, a.exness.Gateway)
+	}
+	a.spawn(func() {
+		var list []market.Instrument
+		var kinds map[string]string
+		var fetchErr error
+		fresh := false
+		if fi, err := os.Stat(file); file != "" && err == nil {
+			if data, err := os.ReadFile(file); err == nil {
+				list, kinds = parseExnessListCache(data)
+				fresh = list != nil && time.Since(fi.ModTime()) < iconListAge
+			}
+		}
+		if !fresh {
+			if force {
+				fresh = false
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+			data, err := fetch(ctx)
+			cancel()
+			if err != nil {
+				fetchErr = err
+			} else if got, err := market.ParseExnessList(data); err != nil {
+				fetchErr = err
+			} else {
+				list, kinds = got, exnessKindsFor(got)
+				if file != "" {
+					writeFile(file, data)
+				}
+			}
+		}
+		byID := make(map[string]int, len(list))
+		for i, in := range list {
+			byID[in.ID] = i
+		}
+		a.post(func() {
+			if gen != a.exnessGen {
+				return
+			}
+			a.exnessLoading = false
+			if list == nil {
+				a.exnessFailed = time.Now()
+				if fetchErr != nil {
+					a.exnessErr = fetchErr.Error()
+				} else {
+					a.exnessErr = lang.T("Exness returned no instrument list.")
+				}
+				return
+			}
+			a.exnessList, a.exnessByID, a.exnessKinds = list, byID, kinds
+			a.exnessErr = ""
+			a.searchGen++
+		})
+	})
+}
+
+// parseExnessListCache reads a cached instrument list; a bad cache means no
+// list, not a crash.
+func parseExnessListCache(data []byte) ([]market.Instrument, map[string]string) {
+	list, err := market.ParseExnessList(data)
+	if err != nil {
+		return nil, nil
+	}
+	return list, exnessKindsFor(list)
+}
+
+// exnessKindsFor files an Exness market in its search section: indices, the
+// rest as forex, with metals among the commodities.
+func exnessKindsFor(list []market.Instrument) map[string]string {
+	kinds := make(map[string]string, len(list))
+	for _, in := range list {
+		switch {
+		case market.IsExness(in.ID) && market.IsExnessIndex(in.Code):
+			kinds[in.ID] = "exness_index"
+		case in.Code == "XAUUSD" || in.Code == "XAGUSD" || in.Code == "XPTUSD" || in.Code == "XPDUSD":
+			kinds[in.ID] = "exness_commodity"
+		default:
+			kinds[in.ID] = "exness_forex"
+		}
+	}
+	return kinds
 }
 
 // loadBiquote reads the markets biquote quotes from the cache folder or, a
@@ -1533,6 +1716,8 @@ func (a *application) feedOf(sym string) market.Feed {
 		return a.tq
 	case market.IsOanda(sym):
 		return a.oanda
+	case market.IsExness(sym):
+		return &a.exness
 	case market.IsBiquote(sym):
 		return a.bq
 	}
@@ -1595,6 +1780,8 @@ func byFeed(names []string) (groups [][]string) {
 			return "cnfuture"
 		case market.IsOanda(n):
 			return "oanda"
+		case market.IsExness(n):
+			return "exness"
 		case market.IsBiquote(n):
 			return "biquote"
 		}
@@ -1612,7 +1799,7 @@ func byFeed(names []string) (groups [][]string) {
 	for _, ex := range market.Exchanges {
 		order = append(order, ex.Name, ex.Name+".P")
 	}
-	for _, s := range append(order, "yahoo", "east", "cnfuture", "oanda", "biquote") {
+	for _, s := range append(order, "yahoo", "east", "cnfuture", "oanda", "exness", "biquote") {
 		if g := by[s]; len(g) > 0 {
 			groups = append(groups, g)
 		}
@@ -1794,6 +1981,7 @@ func (a *application) syncClock() {
 // section, or in a list of the user's own of its first, and opens the
 // section it is in, to show where it went.
 func (a *application) watch(sym string) {
+	sym = market.CanonicalSymbol(sym)
 	sec := sectionOf(sym)
 	d := a.deck()
 	if d != nil {
@@ -1828,7 +2016,8 @@ func (a *application) watch(sym string) {
 
 // unwatch takes sym off the watchlist shown, from every section of it.
 func (a *application) unwatch(sym string) {
-	drop := func(s string) bool { return s == sym }
+	canonical := market.CanonicalSymbol(sym)
+	drop := func(s string) bool { return s == canonical || market.CanonicalSymbol(s) == canonical }
 	if d := a.deck(); d != nil {
 		groups := cloneGroups(d.Groups)
 		for i := range groups {
@@ -1938,6 +2127,9 @@ func (a *application) tick(sym string) float64 {
 	if i, ok := a.oandaByID[sym]; ok && a.oandaList[i].Tick > 0 {
 		return a.oandaList[i].Tick
 	}
+	if i, ok := a.exnessByID[sym]; ok && a.exnessList[i].Tick > 0 {
+		return a.exnessList[i].Tick
+	}
 	if i, ok := a.bqByID[sym]; ok && a.bqList[i].Tick > 0 {
 		return a.bqList[i].Tick // the search knows its markets' steps before they are opened
 	}
@@ -1952,6 +2144,12 @@ func (a *application) after(sym string) string {
 	_, quote := a.names(sym)
 	if market.IsPerp(sym) {
 		return suffix(quote) + " " + a.perpKind(sym)
+	}
+	if market.IsExness(sym) {
+		if i, ok := a.exnessByID[sym]; ok && a.exnessList[i].Name != "" {
+			return " " + lang.T(a.exnessList[i].Name)
+		}
+		return ""
 	}
 	if market.IsOanda(sym) { // what it is, as OANDA names it: "Gold/USD"
 		if s, ok := a.infos[sym]; ok && s.Desc != "" {
@@ -2007,15 +2205,26 @@ func (a *application) delay() time.Duration {
 
 // dayOf is when the day holding a time began, for the day lines: a stock's
 // or a future's session (9:30 or 18:00 the evening before, New York time),
-// a pair's midnight as the settings say.
+// a metal's quoted by OANDA or biquote (18:00 in New York too), a pair's
+// midnight as the settings say.
 func (a *application) dayOf() func(int64) int64 {
 	if a.interval == intradayKey {
 		return a.intradayDayOf() // 分时's day is the one its bars are of
 	}
-	if in, ok := market.InstrumentOf(a.symbol); ok {
+	if in, ok := daySession(a.symbol); ok {
 		return in.SessionStart
 	}
 	return midnights(a.set.Chart.breakLoc())
+}
+
+// daySession is the market's session, for the day lines and 分时: the
+// exchanges OpenBar knows, and the metals, index CFDs and pairs OANDA and
+// biquote quote.
+func daySession(sym string) (market.Instrument, bool) {
+	if in, ok := market.InstrumentOf(sym); ok {
+		return in, true
+	}
+	return market.SpotSession(sym)
 }
 
 // perpKind is what a perpetual is: 永续, or for one on a stock or gold,
@@ -2032,6 +2241,9 @@ func (a *application) perpKind(sym string) string {
 func venue(sym string) string {
 	if market.IsOanda(sym) {
 		return "Oanda"
+	}
+	if market.IsExness(sym) {
+		return "Exness"
 	}
 	if market.IsBiquote(sym) {
 		return "Biquote"
@@ -2063,6 +2275,9 @@ func venue(sym string) string {
 func exchangeTag(sym string) string {
 	if market.IsOanda(sym) {
 		return "Oanda"
+	}
+	if market.IsExness(sym) {
+		return "Exness"
 	}
 	if market.IsBiquote(sym) {
 		return "Biquote"

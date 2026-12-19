@@ -15,6 +15,9 @@ func ProfileID(c Config) string {
 	if c.Exchange == Bitget && mode == "" {
 		mode = "classic"
 	}
+	if c.Exchange == Exness && c.AccountID != "" {
+		return fmt.Sprintf("legacy-exness-%s-%s-%t-%s", c.Market, mode, c.Demo, c.AccountID)
+	}
 	return fmt.Sprintf("legacy-%s-%s-%s-%t", c.Exchange, c.Market, mode, c.Demo)
 }
 

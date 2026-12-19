@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"math/big"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -27,6 +28,7 @@ const (
 	Kraken        Exchange = "kraken"
 	CoinbaseInt   Exchange = "coinbaseint"   // Coinbase International Exchange (Deribit gateway), perpetuals only
 	KrakenFutures Exchange = "krakenfutures" // Kraken Derivatives (Futures), contracts only
+	Exness        Exchange = "exness"
 	Spot          Market   = "spot"
 	Perpetual     Market   = "perpetual"
 )
@@ -37,6 +39,8 @@ type Config struct {
 	Default     bool
 	Exchange    Exchange
 	Market      Market
+	AccountID   string
+	Gateway     string
 	AccountMode string
 	APIKey      string `json:"-"`
 	Secret      string `json:"-"`
@@ -57,6 +61,7 @@ type Order struct {
 	Algo                                                                          bool
 }
 type Position struct {
+	ID                                                                                   string
 	Symbol, Side, Amount, EntryPrice, MarkPrice, UnrealizedPnL, MarginMode, PositionSide string
 	Leverage, LiquidationPrice                                                           string
 }
@@ -196,6 +201,15 @@ func subtractDecimal(a, b string) (string, bool) {
 	return x.Sub(x, y).FloatString(scale), true
 }
 
+func firstNonEmpty(values ...string) string {
+	for _, v := range values {
+		if v != "" {
+			return v
+		}
+	}
+	return ""
+}
+
 func clientID() (string, error) {
 	b := make([]byte, 12)
 	if _, e := rand.Read(b); e != nil {
@@ -218,6 +232,8 @@ func SupportedMarkets(ex Exchange) []Market {
 		return []Market{Spot, Perpetual}
 	case Binance, OKX, Bitget, Bybit, Gate:
 		return []Market{Spot, Perpetual}
+	case Exness:
+		return []Market{Perpetual}
 	default:
 		return nil
 	}
@@ -277,8 +293,16 @@ func (c Config) Validate() error {
 	// Bybit/Gate/Kraken/Coinbase/CoinbaseInt/KrakenFutures use key+secret only.
 	// Hyperliquid is a wallet-signing DEX: APIKey carries the wallet address
 	// and Secret the private key; none of these uses a passphrase.
-	if c.Exchange != Binance && c.Exchange != Bybit && c.Exchange != Gate && c.Exchange != Hyperliquid && c.Exchange != Coinbase && c.Exchange != Kraken && c.Exchange != CoinbaseInt && c.Exchange != KrakenFutures && strings.TrimSpace(c.Passphrase) == "" {
+	if c.Exchange != Exness && c.Exchange != Binance && c.Exchange != Bybit && c.Exchange != Gate && c.Exchange != Hyperliquid && c.Exchange != Coinbase && c.Exchange != Kraken && c.Exchange != CoinbaseInt && c.Exchange != KrakenFutures && strings.TrimSpace(c.Passphrase) == "" {
 		return errors.New("Passphrase is required")
+	}
+	if c.Exchange == Exness {
+		if strings.TrimSpace(c.AccountID) == "" {
+			return errors.New("Exness account ID is required")
+		}
+		if _, err := strconv.ParseUint(strings.TrimSpace(c.AccountID), 10, 64); err != nil {
+			return errors.New("Exness account ID must be a positive integer")
+		}
 	}
 	if c.Exchange == Hyperliquid {
 		if !strings.HasPrefix(strings.TrimSpace(c.APIKey), "0x") || len(strings.TrimSpace(c.APIKey)) != 42 {
@@ -302,6 +326,9 @@ func (c Config) Validate() error {
 	for _, s := range []string{c.APIKey, c.Secret, c.Passphrase} {
 		if (c.Exchange == Coinbase || c.Exchange == CoinbaseInt) && strings.Contains(s, "-----BEGIN") {
 			continue // Coinbase stores a multi-line PEM private key
+		}
+		if c.Exchange == Exness && s == c.Secret && strings.Contains(s, "-----BEGIN") {
+			continue // Exness also accepts a multi-line Ed25519 PEM private key
 		}
 		if strings.ContainsAny(s, "\r\n") {
 			return errors.New("Invalid credential characters")
@@ -353,6 +380,10 @@ func (c *Client) validateSymbol(symbol string) error {
 		if !strings.HasSuffix(native, "USDT") || strings.Count(native, "USDT") != 1 {
 			return errors.New("Use a Gate symbol such as BTC_USDT; perpetuals must settle in USDT")
 		}
+	case Exness:
+		if strings.ContainsAny(symbol, "-_: ") || len(symbol) > 30 {
+			return errors.New("Use an Exness instrument code such as EURUSD")
+		}
 	case Hyperliquid:
 		if c.cfg.Market == Spot {
 			if !strings.HasSuffix(symbol, "USDC") || len(symbol) <= len("USDC") {
@@ -393,6 +424,12 @@ func (c *Client) validateOrder(r OrderRequest) error {
 	}
 	if r.QuantityUnit != "" && r.QuantityUnit != "base" && r.QuantityUnit != "quote" {
 		return errors.New("Quantity unit must be base or quote")
+	}
+	if c.cfg.Exchange == Exness && r.QuantityUnit == "quote" {
+		return errors.New("Exness quantity is in lots, not quote currency")
+	}
+	if c.cfg.Exchange == Exness && r.ReduceOnly {
+		return errors.New("Exness closes through its position endpoint")
 	}
 	quoteSpotBuy := c.cfg.Market == Spot && r.Side == "buy" && (r.Type == "market" || c.cfg.Exchange == Hyperliquid)
 	if r.QuantityUnit == "quote" && c.cfg.Exchange != CoinbaseInt && !quoteSpotBuy {
@@ -446,6 +483,8 @@ func (c *Client) Place(ctx context.Context, r OrderRequest) (Order, error) {
 		return c.coinbaseIntPlace(ctx, r)
 	case KrakenFutures:
 		return c.krakenFuturesPlace(ctx, r)
+	case Exness:
+		return c.exnessClient().place(ctx, r)
 	default:
 		if c.cfg.AccountMode == "unified" {
 			return c.utaPlace(ctx, r)
@@ -487,6 +526,9 @@ func (c *Client) Close(ctx context.Context, p Position) (Order, error) {
 	if e != nil {
 		return Order{}, e
 	}
+	if c.cfg.Exchange == Exness {
+		return c.exnessClient().close(ctx, p)
+	}
 	side := "sell"
 	if p.Side == "short" {
 		side = "buy"
@@ -522,10 +564,25 @@ func (c *Client) ProtectWithClientIDs(ctx context.Context, p Position, stopLoss,
 		return nil, e
 	}
 	if !positive(p.MarkPrice) {
+		if c.cfg.Exchange == Exness {
+			p.MarkPrice, e = c.exnessClient().markPrice(ctx, p.Symbol)
+			if e != nil {
+				return nil, e
+			}
+		}
+	}
+	if !positive(p.MarkPrice) {
 		return nil, errors.New("A current mark price is required to set protection")
 	}
 	if (p.Side == "long" && (stopLoss != "" && compare(stopLoss, p.MarkPrice) >= 0 || takeProfit != "" && compare(takeProfit, p.MarkPrice) <= 0)) || (p.Side == "short" && (stopLoss != "" && compare(stopLoss, p.MarkPrice) <= 0 || takeProfit != "" && compare(takeProfit, p.MarkPrice) >= 0)) {
 		return nil, errors.New("Stop loss and take profit must be on the correct side of the current mark price")
+	}
+	if c.cfg.Exchange == Exness && stopLoss != "" && takeProfit != "" {
+		o, e := c.exnessClient().protectBoth(ctx, p, stopLoss, takeProfit, firstNonEmpty(stopLossID, takeProfitID))
+		if e != nil {
+			return nil, e
+		}
+		return []Order{o}, nil
 	}
 	var orders []Order
 	for _, v := range []struct{ price, kind, id string }{{stopLoss, "stop_loss", stopLossID}, {takeProfit, "take_profit", takeProfitID}} {
@@ -559,6 +616,8 @@ func (c *Client) ProtectWithClientIDs(ctx context.Context, p Position, stopLoss,
 			o, e = c.coinbaseIntProtect(ctx, p, v.price, v.kind, id)
 		case KrakenFutures:
 			o, e = c.krakenFuturesProtect(ctx, p, v.price, v.kind, id)
+		case Exness:
+			o, e = c.exnessClient().protect(ctx, p, v.price, v.kind, id)
 		default:
 			if c.cfg.AccountMode == "unified" {
 				o, e = c.utaProtect(ctx, p, v.price, v.kind, id)

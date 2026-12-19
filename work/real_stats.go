@@ -230,6 +230,11 @@ func computeRealStats(ex trading.Exchange, orders []trading.Order, balance, unre
 		cumulative += tr.PnL
 		st.EquityCurve = append(st.EquityCurve, st.Initial+cumulative)
 	}
+	if last := st.EquityCurve[len(st.EquityCurve)-1]; last != st.Equity {
+		// Keep the current floating PnL on the equity curve, not just the
+		// last closed-trade equity.
+		st.EquityCurve = append(st.EquityCurve, st.Equity)
+	}
 	peak := st.EquityCurve[0]
 	for _, v := range st.EquityCurve {
 		peak = math.Max(peak, v)
