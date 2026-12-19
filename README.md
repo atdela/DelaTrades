@@ -6,10 +6,10 @@
 
 **The Best Open-Source Native TradingView Alternative for Desktop Charting (Windows &amp; macOS)**
 
-**English** · [简体中文](README.zh-CN.md) · [Website](https://trade.dela.ai/) · [中文官网](https://trade.dela.ai/zh.html) · [Download Latest](https://github.com/margbug01/OpenBar/releases/latest) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md) · [Website](https://trade.dela.ai/) · [中文官网](https://trade.dela.ai/zh.html) · [Download Latest](https://github.com/atdela/DelaTrades/releases/latest) · [Changelog](CHANGELOG.md)
 
-[![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-23272e?style=flat-square&logo=windows&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
-[![macOS 12+ Apple Silicon and Intel](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon%20%2B%20Intel-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
+[![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-23272e?style=flat-square&logo=windows&logoColor=white)](https://github.com/atdela/DelaTrades/releases/latest)
+[![macOS 12+ Apple Silicon and Intel](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon%20%2B%20Intel-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/atdela/DelaTrades/releases/latest)
 [![Go 1.27](https://img.shields.io/badge/Go-1.27-23272e?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
 [![UI MyGo](https://img.shields.io/badge/UI-MyGo-15624a?style=flat-square)](https://github.com/egoist/mygo)
 [![License MIT](https://img.shields.io/badge/license-MIT-15624a?style=flat-square)](LICENSE)
@@ -171,9 +171,9 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 ## Download & Quick Start
 
-Download `v0.20.1` from [GitHub Releases](https://github.com/margbug01/OpenBar/releases/latest):
+Download `v0.20.1` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
 
-- **macOS 12+ (Apple Silicon and Intel)**: Download `Dela.ai-0.20.1-macos-universal.dmg` and drag `Dela.ai.app` into **Applications** before opening.
+- **macOS 12+ (Apple Silicon and Intel)**: Download `Dela.ai-v0.20.1-macos-universal.dmg` and drag `Dela.ai.app` into **Applications** before opening.
 - **Windows 10 / 11 (x64)**: Download `Dela.ai-v0.20.1-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `Dela.ai.exe`.
 - **Language & self-updates**: Follows OS locale automatically (English or Simplified Chinese; switchable under **Settings › Canvas › Language**). Checks GitHub on startup and every 12 hours, applying Ed25519-verified binary delta patches via **Settings › About**.
 
@@ -182,8 +182,8 @@ Download `v0.20.1` from [GitHub Releases](https://github.com/margbug01/OpenBar/r
 Requires [Go](https://go.dev/dl/) (Go downloads toolchain 1.27.3 automatically if needed):
 
 ```sh
-git clone https://github.com/margbug01/OpenBar
-cd OpenBar/work
+git clone https://github.com/atdela/DelaTrades
+cd DelaTrades/work
 go test ./...
 
 # Windows (x64)
@@ -327,4 +327,4 @@ Built with [MyGo](https://github.com/egoist/mygo) and [coder/websocket](https://
 
 Dela.ai is an independent project with no affiliation with TradingView, Binance, OKX, Bitget, Bybit, or MEXC.
 
-**More MyGo apps by the same author**: [Mami](https://github.com/margbug01/mami) · [MySpotify](https://github.com/margbug01/MySpotify) · [MyShoes](https://github.com/margbug01/ShoesGUI) · [Dela.ai](https://github.com/margbug01/OpenBar)
+**More MyGo apps by the same author**: [Mami](https://github.com/margbug01/mami) · [MySpotify](https://github.com/margbug01/MySpotify) · [MyShoes](https://github.com/margbug01/ShoesGUI) · [Dela.ai](https://github.com/atdela/DelaTrades)

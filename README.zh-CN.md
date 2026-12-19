@@ -6,10 +6,10 @@
 
 **替代 TradingView 最好的开源原生桌面看图软件（Windows / macOS）**
 
-[English](README.md) · **简体中文** · [中文官网](https://trade.dela.ai/zh.html) · [English Site](https://trade.dela.ai/) · [下载最新版](https://github.com/margbug01/OpenBar/releases/latest) · [更新记录](CHANGELOG.md)
+[English](README.md) · **简体中文** · [中文官网](https://trade.dela.ai/zh.html) · [English Site](https://trade.dela.ai/) · [下载最新版](https://github.com/atdela/DelaTrades/releases/latest) · [更新记录](CHANGELOG.md)
 
-[![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-23272e?style=flat-square&logo=windows&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
-[![macOS 12+ Apple Silicon and Intel](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon%20%2B%20Intel-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
+[![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-23272e?style=flat-square&logo=windows&logoColor=white)](https://github.com/atdela/DelaTrades/releases/latest)
+[![macOS 12+ Apple Silicon and Intel](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon%20%2B%20Intel-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/atdela/DelaTrades/releases/latest)
 [![Go 1.27](https://img.shields.io/badge/Go-1.27-23272e?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
 [![UI MyGo](https://img.shields.io/badge/UI-MyGo-15624a?style=flat-square)](https://github.com/egoist/mygo)
 [![License MIT](https://img.shields.io/badge/license-MIT-15624a?style=flat-square)](LICENSE)
@@ -172,9 +172,9 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 
 ## 下载安装与快速开始
 
-到 [GitHub Releases](https://github.com/margbug01/OpenBar/releases/latest) 下载最新版本（`v0.20.1`）：
+到 [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest) 下载最新版本（`v0.20.1`）：
 
-- **macOS 12 及以上（Apple 芯片与 Intel）**：下载 `Dela.ai-0.20.1-macos-universal.dmg`，将 `Dela.ai.app` 拖进「应用程序」再打开。
+- **macOS 12 及以上（Apple 芯片与 Intel）**：下载 `Dela.ai-v0.20.1-macos-universal.dmg`，将 `Dela.ai.app` 拖进「应用程序」再打开。
 - **Windows 10 / 11（x64）**：下载 `Dela.ai-v0.20.1-windows-x64.zip`，解压到有写入权限的文件夹（如桌面或 `D:\Dela.ai`，勿放 `Program Files` 以免影响自动更新），双击 `Dela.ai.exe` 即可运行。
 - **界面语言与自动更新**：默认随系统语言自动切换简体中文或 English（「设置 › 版面 › 语言」可手动改）。软件启动及每 12 小时自动检查 GitHub 新版，支持在「设置 › 关于」一键校验签名并增量更新重启。
 
@@ -183,8 +183,8 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 需要 [Go](https://go.dev/dl/)（低于 1.27.3 会自动拉取对应工具链）：
 
 ```sh
-git clone https://github.com/margbug01/OpenBar
-cd OpenBar/work
+git clone https://github.com/atdela/DelaTrades
+cd DelaTrades/work
 go test ./...
 
 # Windows (x64)
@@ -422,4 +422,4 @@ GitHub Pages 官网直接从 `main` 分支的 `docs/` 发布（零构建步骤�
 
 Dela.ai 以 [MIT](LICENSE) 协议开源。内置的第三方开源许可文本位于 [`licenses/`](licenses/)。本项目与 TradingView、Binance、OKX、Bitget、Bybit、MEXC 无隶属关系，不构成任何投资建议。
 
-**同作者的其他 MyGo 应用**：[Mami](https://github.com/margbug01/mami) · [MySpotify](https://github.com/margbug01/MySpotify) · [MyShoes](https://github.com/margbug01/ShoesGUI) · [Dela.ai](https://github.com/margbug01/OpenBar)
+**同作者的其他 MyGo 应用**：[Mami](https://github.com/margbug01/mami) · [MySpotify](https://github.com/margbug01/MySpotify) · [MyShoes](https://github.com/margbug01/ShoesGUI) · [Dela.ai](https://github.com/atdela/DelaTrades)
