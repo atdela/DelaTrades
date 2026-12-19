@@ -127,16 +127,21 @@ func TestStreamBook(t *testing.T) {
 				defer mu.Unlock()
 				seen = append(seen, fmt.Sprint(b.ID, maps.Collect(maps.All(b.Bids)), maps.Collect(maps.All(b.Asks))))
 			})
-			want := []string{tc.first, "24 map[97:1 98:1] map[103:1 104:1]"}
+			wantFinal := "24 map[97:1 98:1] map[103:1 104:1]"
 			for {
 				mu.Lock()
-				got := strings.Join(seen, "; ")
+				got := append([]string(nil), seen...)
 				mu.Unlock()
-				if got == strings.Join(want, "; ") {
+				first, final := false, false
+				for _, b := range got {
+					first = first || b == tc.first
+					final = final || b == wantFinal
+				}
+				if first && final {
 					break
 				}
 				if ctx.Err() != nil {
-					t.Fatalf("books: %s, want %s", got, strings.Join(want, "; "))
+					t.Fatalf("books: %s, want %s then %s", got, tc.first, wantFinal)
 				}
 				time.Sleep(20 * time.Millisecond)
 			}

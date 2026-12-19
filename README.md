@@ -9,7 +9,7 @@
 **English** · [简体中文](README.zh-CN.md) · [Website](https://trade.dela.ai/) · [中文官网](https://trade.dela.ai/zh.html) · [Download Latest](https://github.com/margbug01/OpenBar/releases/latest) · [Changelog](CHANGELOG.md)
 
 [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-23272e?style=flat-square&logo=windows&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
-[![macOS 12+ Apple Silicon](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
+[![macOS 12+ Apple Silicon and Intel](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon%20%2B%20Intel-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
 [![Go 1.27](https://img.shields.io/badge/Go-1.27-23272e?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
 [![UI MyGo](https://img.shields.io/badge/UI-MyGo-15624a?style=flat-square)](https://github.com/egoist/mygo)
 [![License MIT](https://img.shields.io/badge/license-MIT-15624a?style=flat-square)](LICENSE)
@@ -19,7 +19,7 @@
 
 </div>
 
-> **Dela.ai** (formerly OpenBar; originally Candle through v0.6.1) is a free, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon). Compiled directly in Go + MyGo with no Electron or WebView shell, no login wall, no subscription, and no exchange API key requirement for public charting, Dela.ai ships 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and `strategy()` backtesting, 17 drawing tools (including Anchored VWAP and risk/reward sizing), multi-symbol percentage compare, all 41 multi-chart layouts, background desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, chart notes, CSV export, and an opt-in loopback HTTP API for local AI agents inside a single lightweight binary (5.5 MB macOS DMG / 7.2 MB Windows ZIP).
+> **Dela.ai** (formerly OpenBar; originally Candle through v0.6.1) is a free, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon and Intel). Compiled directly in Go + MyGo with no Electron or WebView shell, no login wall, no subscription, and no exchange API key requirement for public charting, Dela.ai ships 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and `strategy()` backtesting, 17 drawing tools (including Anchored VWAP and risk/reward sizing), multi-symbol percentage compare, all 41 multi-chart layouts, background desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, chart notes, CSV export, and an opt-in loopback HTTP API for local AI agents inside a single lightweight binary (universal macOS DMG / Windows x64 ZIP).
 
 ## Contents
 
@@ -45,7 +45,7 @@ Most "TradingView alternatives" either wrap a heavy browser tab in Electron, loc
 - **No paywalls on core charting**: All 41 multi-chart layouts (2 to 8 panes), 8 chart types (Candles, Hollow candles, Heikin Ashi, Renko, Bars, Line, Area, Baseline), unlimited simultaneous indicators (38 built-ins including VPVR and strategies), all 12 timeframes (`1m` to `1M`) plus custom intervals (`6m`, `90m`, `2D`…), multi-symbol normalized compare, full-history Bar Replay with paper trading, Pine `strategy()` backtesting, technical screener, live L2 order book, and background desktop price alerts are MIT-licensed and free.
 - **Native desktop speed**: Compiled in Go + MyGo with no Chromium or WebView runtime. In headless benchmarks across 3,000 bars with 28 built-in indicators enabled simultaneously, full recomputation takes ~9 ms and each live tick updates incrementally in ~5 µs.
 - **Pine Script v5/v6 + TradingView controls**: Pan, wheel zoom, crosshair sync, Anchored VWAP, risk/reward position sizing, 5-color watchlist flags, custom watchlists, global <kbd>⌘K</kbd> search, Shift-drag measure ruler, and Object Tree match TradingView controls. You can paste TradingView Pine Script indicators and strategies from the clipboard or run local scripts via the `indicators/` folder.
-- **Small, private, local-first**: 5.5 MB macOS Apple Silicon DMG and 7.2 MB Windows x64 ZIP, no accounts, no exchange API keys, no telemetry, Ed25519-signed delta updates (~1.3 to 1.6 MB per release), and an opt-in `127.0.0.1` loopback HTTP API for local scripts and AI agents.
+- **Small, private, local-first**: universal macOS DMG and Windows x64 ZIP, no accounts, no exchange API keys, no telemetry, Ed25519-signed delta updates (~1.3 to 1.6 MB per release), and an opt-in `127.0.0.1` loopback HTTP API for local scripts and AI agents.
 
 ---
 
@@ -116,9 +116,11 @@ Dela.ai combines **10 global asset classes** in one instant symbol search (<kbd>
 
 ---
 
-### 7. Binance, OKX, and Bitget account trading
+### 7. Binance, OKX, Bitget, and Exness account trading
 
-Open **Tools > Exchange API** to configure an exchange API key and secret. OKX and Bitget also require the API passphrase. Select spot or USDT perpetual and the live or demo environment before saving credentials.
+Open **Tools > Exchange API** to configure an exchange API key and secret. OKX and Bitget also require the API passphrase. For Binance, OKX, and Bitget, select spot or USDT perpetual and the live or demo environment before saving credentials. Exness uses its own account fields below.
+
+Exness uses the same panel with account ID, API key, and the 128-character hex Ed25519 private key (or an unencrypted PKCS#8 PEM). The default gateway is `https://api.exness.com`; if Key Management shows a different DNS-widget host, enter that host in Gateway. Exness is a single multi-symbol account, so its symbols appear as `Exness:EURUSD`, `Exness:XAUUSD`, and similar; quantities are lots, market orders carry no price, and balances are in the account currency. The same trading bar and account panels apply.
 
 Save multiple named API accounts, including multiple keys on one exchange. Select a saved account and click **Use as default trading account**. Chart trading requires an explicit default when several accounts are configured.
 
@@ -128,7 +130,7 @@ Binance perpetual entry protection is submitted separately after fills. Pending 
 
 - Query balances, open orders, recent order history, and perpetual positions.
 - Place market or limit orders, cancel open orders, close a selected perpetual position, and submit position take-profit and stop-loss orders.
-- Enter the exchange's native symbol: `BTCUSDT` on Binance and Bitget, `BTC-USDT` for OKX spot, or `BTC-USDT-SWAP` for OKX perpetuals. OKX perpetual quantities are contracts. Bitget spot market buys use quote-currency quantities when quote sizing is selected.
+- Enter the exchange's native symbol: `BTCUSDT` on Binance and Bitget, `BTC-USDT` for OKX spot, or `BTC-USDT-SWAP` for OKX perpetuals. OKX perpetual quantities are contracts. Bitget spot market buys use quote-currency quantities when quote sizing is selected. For Exness, use the account instrument code after the prefix, such as `Exness:EURUSD` or `Exness:XAUUSD`; quantities are lots.
 - Enable trading for the current session, then review and confirm each trade; **Settings > Trade** can skip confirmation per action. A failed network request can have an unknown execution outcome. Refresh orders before submitting again.
 
 Credentials are stored separately from chart settings in `trading/accounts.json` beside `settings.json`. The directory uses mode `0700` and the file uses `0600` where supported by the operating system. The file contains plaintext credentials and is excluded from Dela.ai's configuration export and sync. Query results refresh on request; they are not a private-account WebSocket feed. The trading symbol is independent of the chart symbol.
@@ -139,7 +141,7 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 | Criterion | Dela.ai (v0.20.1) | TradingView Desktop (Free tier) |
 |---|---|---|
-| **Runtime & package size** | Native Go + MyGo binary (5.5 MB macOS DMG / 7.2 MB Windows ZIP) | Electron / Chromium wrapper with larger footprint |
+| **Runtime & package size** | Native Go + MyGo binary (universal macOS DMG / Windows x64 ZIP) | Electron / Chromium wrapper with larger footprint |
 | **Account & pricing** | MIT open-source, free, no login or API key for charting, no ads | Account required; paid plans unlock core charting limits |
 | **Multi-chart & indicators** | All 41 layouts (up to 8 panes), 38 built-ins, and unlimited indicators locally | Free plan caps charts per tab and indicators per chart |
 | **Chart types, VPVR & compare** | 8 chart types (incl. Heikin Ashi, Renko, Baseline), VPVR (POC/VAH/VAL), Anchored VWAP, multi-symbol % compare | Renko, Volume Profile (VPVR), and extended compare features require paid plans |
@@ -148,7 +150,7 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 | **Screener & L2 Order Book** | Parallel watchlist technical screener (`Alt+S`) and live Binance/Bybit L2 depth (`Alt+D`) | Web screener included; Level 2 DOM requires paid data or broker feed |
 | **Local API, CSV export & notes** | Opt-in `127.0.0.1` HTTP JSON API for local agents, one-click CSV export, per-symbol chart notes (`Alt+N`) | CSV export requires paid plans; no local agent HTTP API |
 | **Market coverage** | 10 public market feeds including China futures, Japan stocks, and Eastmoney + Tencent China/HK failover | Broader global exchanges and paid real-time exchange licenses |
-| **Live broker trading & cloud sync** | Binance, OKX, and Bitget spot/perpetual trading with locally stored API credentials; chart configuration supports folder-based sync | Integrated live brokers and cross-device cloud sync |
+| **Live broker trading & cloud sync** | Binance, OKX, Bitget, and Exness spot/perpetual/CFD trading with locally stored API credentials; chart configuration supports folder-based sync | Integrated live brokers and cross-device cloud sync |
 
 ---
 
@@ -171,7 +173,7 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 Download `v0.20.1` from [GitHub Releases](https://github.com/margbug01/OpenBar/releases/latest):
 
-- **macOS 12+ (Apple Silicon)**: Download `Dela.ai-v0.20.1-macos-arm64.dmg` and drag `Dela.ai.app` into **Applications** before opening.
+- **macOS 12+ (Apple Silicon and Intel)**: Download `Dela.ai-0.20.1-macos-universal.dmg` and drag `Dela.ai.app` into **Applications** before opening.
 - **Windows 10 / 11 (x64)**: Download `Dela.ai-v0.20.1-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `Dela.ai.exe`.
 - **Language & self-updates**: Follows OS locale automatically (English or Simplified Chinese; switchable under **Settings › Canvas › Language**). Checks GitHub on startup and every 12 hours, applying Ed25519-verified binary delta patches via **Settings › About**.
 
@@ -187,7 +189,7 @@ go test ./...
 # Windows (x64)
 go build -trimpath -ldflags="-H windowsgui -s -w" -o ../outputs/Dela.ai.exe .
 
-# macOS (Apple Silicon)
+# macOS (universal)
 go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal -skip-dmg
 ```
 
@@ -255,9 +257,9 @@ Place `.pine` files in `%APPDATA%\Dela.ai\indicators` (Windows) or `~/Library/Ap
 
 ## Known Limitations
 
-- **Trading scope**: The exchange trading window supports Binance, OKX, and Bitget spot and USDT perpetual accounts. Other market feeds remain charting-only. Bar Replay paper trading and Pine backtests remain local simulations.
+- **Trading scope**: The exchange trading window supports Binance, OKX, and Bitget spot and USDT perpetual accounts and Exness forex/metals/CFD accounts. Other market feeds remain charting-only. Bar Replay paper trading and Pine backtests remain local simulations.
 - **Feed delays & caps**: CME futures are 10-min delayed, Korean KOSPI and Tokyo stocks 20-min delayed, Cboe VIX 15-min and the Nikkei 225 30-min delayed. Yahoo's Tokyo minutes start a few minutes after the 9:00 open. Forex comes from Yahoo without volume and covers up to 730 daily bars. China/HK intraday history depth is bounded by Eastmoney (~1.5 months) or Tencent failover windows (320–800 bars / 5 HK trading days).
-- **Platform coverage**: Prebuilt macOS releases target Apple Silicon (arm64) only; Intel Macs are not packaged.
+- **Platform coverage**: Prebuilt macOS releases are universal (arm64 + x86_64); Windows is x64.
 
 ---
 

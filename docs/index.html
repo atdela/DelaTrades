@@ -47,7 +47,7 @@
         "alternateName": ["OpenBar", "Candle"],
         "softwareVersion": "0.20.1",
         "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS 12+ (Apple Silicon)",
+        "operatingSystem": "Windows 10, Windows 11, macOS 12+ (Apple Silicon and Intel)",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -62,13 +62,13 @@
         "sameAs": [
           "https://github.com/margbug01/OpenBar"
         ],
-        "description": "Dela.ai is a free, open-source native desktop alternative to TradingView for Windows and macOS, built with Go and MyGo. It requires no account, subscription, or exchange API key and ships 10 markets, 8 chart types (including Heikin Ashi, Renko, and Baseline), 36 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and strategy() backtesting, 17 drawing tools (including Anchored VWAP), multi-symbol normalized compare, 41 multi-chart layouts, desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, per-symbol notes, CSV export, and an opt-in 127.0.0.1 HTTP JSON API.",
+        "description": "Dela.ai is a free, open-source native desktop alternative to TradingView for Windows and macOS, built with Go and MyGo. Public charting requires no account, subscription, or exchange API key. It ships 10 markets, 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and strategy() backtesting, 17 drawing tools (including Anchored VWAP), multi-symbol normalized compare, 41 multi-chart layouts, desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, per-symbol notes, CSV export, and an opt-in 127.0.0.1 HTTP JSON API.",
         "featureList": [
-          "Native Go + MyGo desktop rendering with zero Electron or WebView shell (5.5 MB macOS DMG, 7.2 MB Windows ZIP)",
+          "Native Go + MyGo desktop rendering with zero Electron or WebView shell (universal macOS DMG, Windows x64 ZIP)",
           "Free open-source TradingView desktop alternative with no paywalls on multi-chart layouts, indicators, backtesting, bar replay, or alerts",
           "10 global market categories: Binance, Bybit, MEXC spot & perpetuals, CME futures, China futures (SHFE, DCE, CZCE, CFFEX, INE, GFEX), 18 forex pairs, US stocks/ETFs, China A-shares & Hong Kong equities (Eastmoney + Tencent failover), Korean KOSPI/VIX, and Japanese stocks/Nikkei 225",
           "8 chart types (Candles, Hollow candles, Heikin Ashi, Renko, Bars, Line, Area, Baseline), 12 timeframes (1m to 1M) plus custom intervals, and multi-symbol normalized percentage compare",
-          "36 built-in indicators and strategies (8 native Go including VPVR with POC/VAH/VAL, plus 28 embedded Pine scripts including SMC, Candlestick Patterns, RSI Divergence, Linear Regression Channel, and 2 strategies)",
+          "38 built-in indicators and strategies (8 native Go including VPVR with POC/VAH/VAL, plus 28 embedded Pine scripts including SMC, Candlestick Patterns, RSI Divergence, Linear Regression Channel, and 2 strategies)",
           "Pine Script v5/v6 indicators and strategy() backtesting engine (Alt+B) with no-lookahead fills, O(1) live-tick snapshots, dual-pane equity/drawdown curves, and local folder hot-reload",
           "17 drawing tools including Anchored VWAP (AVWAP) with standard deviation bands, risk/reward position sizing, transient measure ruler, and Object Tree (Alt+O)",
           "41 multi-chart layouts, custom watchlists, 5-color flags, parallel watchlist technical screener (Alt+S), and live Binance/Bybit L2 order book sidebar (Alt+D)",
@@ -84,7 +84,7 @@
             "name": "Why is Dela.ai considered the best open-source TradingView alternative on desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Dela.ai (formerly OpenBar; originally Candle through v0.6.1) pairs native Go + MyGo performance (5.5 MB macOS DMG, ~9 ms calculation across 28 built-in indicators over 3,000 bars) with the TradingView capabilities traders rely on most: all 41 multi-chart layouts, 8 chart types including Renko and Heikin Ashi, VPVR, 36 built-in indicators and strategies, Pine Script v5/v6 indicators and strategy() backtesting, a watchlist technical screener, live Binance/Bybit L2 depth, all-timeframe Bar Replay with paper trading, and background desktop price alerts, all free under MIT with no account or exchange API key."
+              "text": "Dela.ai (formerly OpenBar; originally Candle through v0.6.1) pairs native Go + MyGo performance (universal macOS DMG, ~9 ms calculation across 28 built-in indicators over 3,000 bars) with the TradingView capabilities traders rely on most: all 41 multi-chart layouts, 8 chart types including Renko and Heikin Ashi, VPVR, 38 built-in indicators and strategies, Pine Script v5/v6 indicators and strategy() backtesting, a watchlist technical screener, live Binance/Bybit L2 depth, all-timeframe Bar Replay with paper trading, and background desktop price alerts, all free under MIT with public charting needing no account or exchange API key."
             }
           },
           {
@@ -92,7 +92,7 @@
             "name": "Does Dela.ai require an account, subscription, or exchange API key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Dela.ai reads public market endpoints only. It requires no registration, charges no subscription fee, sends no telemetry, and never touches exchange API keys or brokerage accounts. Watchlists, drawings, alerts, notes, and preferences stay in a local settings.json file."
+              "text": "No for public charting. Dela.ai reads public market endpoints and needs no registration or subscription fee, sends no telemetry, and keeps watchlists, drawings, alerts, notes, and preferences in a local settings.json file. Live trading for Binance, OKX, Bitget, and Exness uses credentials you enter in Tools > Exchange API; those keys stay local. Bar Replay and Pine backtests are local simulations."
             }
           },
           {
@@ -124,7 +124,7 @@
             "name": "Can I place trades or connect a broker inside Dela.ai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No live brokerage orders. Dela.ai is a market data visualization and technical analysis desktop tool; Bar Replay paper trading and Pine strategy() backtesting run strictly as local offline simulations, and Dela.ai does not connect to brokers or provide investment advice."
+              "text": "Dela.ai supports live trading for Binance, OKX, Bitget, and Exness through Tools > Exchange API using locally stored credentials; Bar Replay paper trading and Pine strategy() backtesting remain local simulations. Dela.ai does not provide investment advice."
             }
           },
           {
@@ -177,14 +177,14 @@
       <div class="wrap">
         <div class="hero-eyebrow">Dela.ai v0.20.1 · Go + MyGo · Windows 10/11 &amp; macOS 12+ · MIT</div>
         <h1 id="main-content" tabindex="-1">Dela.ai <span class="h1-sub">The best open-source native TradingView alternative for desktop charting</span></h1>
-        <p class="lead"><strong>Dela.ai</strong> is a free, open-source native desktop charting app built in Go and MyGo to replace TradingView on Windows and macOS. Get 8 chart types (including Heikin Ashi, Renko, and Baseline), 36 built-in indicators and strategies (including VPVR), Pine Script v5/v6 indicators and <code>strategy()</code> backtesting, 17 drawing tools with Anchored VWAP, multi-symbol compare, all 41 multi-chart layouts, a watchlist screener, live Binance/Bybit L2 depth, desktop price alerts, Bar Replay with paper trading, and an opt-in local agent HTTP API with no Electron shell, no subscription, and no login.</p>
+        <p class="lead"><strong>Dela.ai</strong> is a free, open-source native desktop charting app built in Go and MyGo to replace TradingView on Windows and macOS. Get 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR), Pine Script v5/v6 indicators and <code>strategy()</code> backtesting, 17 drawing tools with Anchored VWAP, multi-symbol compare, all 41 multi-chart layouts, a watchlist screener, live Binance/Bybit L2 depth, desktop price alerts, Bar Replay with paper trading, and an opt-in local agent HTTP API with no Electron shell, no subscription, and no login.</p>
 
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/margbug01/OpenBar/releases/latest">Download latest (v0.20.1)</a>
           <a class="btn btn-secondary" href="https://github.com/margbug01/OpenBar#readme">Documentation &amp; source</a>
         </div>
 
-        <p class="hero-meta">macOS Apple Silicon DMG 5.5 MB · Windows x64 ZIP 7.2 MB · Formerly Candle (v0.6.1 &amp; earlier) · Signed delta updates</p>
+        <p class="hero-meta">macOS universal DMG · Windows x64 ZIP · Formerly Candle (v0.6.1 &amp; earlier) · Signed delta updates</p>
 
         <figure class="hero-figure">
           <img
@@ -208,8 +208,8 @@
             <span class="spec-label">Binance, Bybit, MEXC spot &amp; perps, CME &amp; China futures, forex, US, China A-shares, HK, KR &amp; JP</span>
           </li>
           <li class="spec-card">
-            <span class="spec-value">36 + Pine</span>
-            <span class="spec-label">36 built-in indicators &amp; strategies (VPVR, SMC, Patterns, RSI Div, LinReg) plus Pine v5/v6 strategy() backtesting</span>
+            <span class="spec-value">38 + Pine</span>
+            <span class="spec-label">38 built-in indicators &amp; strategies (VPVR, SMC, Patterns, RSI Div, LinReg) plus Pine v5/v6 strategy() backtesting</span>
           </li>
           <li class="spec-card">
             <span class="spec-value">41 Layouts</span>
@@ -325,7 +325,7 @@
             <p><strong>Resize the watchlist freely</strong> (380px default, dockable on the right, under the chart, or hidden) with 4-column sorting, thousands commas, 22px asset badges, and a collapsible bottom symbol details panel. Organize multiple custom watchlists and sections, filter by 5 color flags, step with <kbd>Space</kbd>/<kbd>↓</kbd>/<kbd>↑</kbd>, and search globally via <kbd>⌘K</kbd>.</p>
           </li>
           <li class="feature-card">
-            <h3>36 built-in indicators, VPVR &amp; Pine Script v5/v6</h3>
+            <h3>38 built-in indicators, VPVR &amp; Pine Script v5/v6</h3>
             <p><strong>8 native Go indicators plus 28 embedded Pine scripts</strong> match TradingView formulas, including Visible Range Volume Profile (VPVR with POC, 70% Value Area VAH/VAL, up/down volume split, and axis labels), Smart Money Concepts (SMC: BOS/CHoCH, FVG, Order Blocks), Candlestick Patterns, RSI Divergence (regular and hidden), and Linear Regression Channel (with R²). Paste Pine v5/v6 scripts or drop <code>.pine</code> files into <code>indicators/</code> for 1.5s hot reload.</p>
           </li>
           <li class="feature-card">
@@ -397,17 +397,17 @@
             <tbody>
               <tr>
                 <th scope="row">Runtime &amp; package size</th>
-                <td>Native Go + MyGo binary (5.5 MB macOS DMG, 7.2 MB Windows ZIP)</td>
+                <td>Native Go + MyGo binary (universal macOS DMG, Windows x64 ZIP)</td>
                 <td>Electron / Chromium desktop wrapper with larger memory footprint</td>
               </tr>
               <tr>
                 <th scope="row">Account &amp; cost</th>
-                <td>MIT open-source, free, no login, no API key, no ads</td>
+                <td>MIT open-source, free, no login or API key for public charting, no ads</td>
                 <td>Account required; paid tiers unlock core charting limits</td>
               </tr>
               <tr>
                 <th scope="row">Multi-chart &amp; indicator caps</th>
-                <td>All 41 layouts (up to 8 charts), 36 built-ins, and unlimited indicators locally</td>
+                <td>All 41 layouts (up to 8 charts), 38 built-ins, and unlimited indicators locally</td>
                 <td>Free plan caps charts per tab and indicators per chart</td>
               </tr>
               <tr>
@@ -442,7 +442,7 @@
               </tr>
               <tr>
                 <th scope="row">Live broker execution &amp; cloud sync</th>
-                <td>No live broker orders or cloud sync; all state stays local (replay paper trading and backtests are simulated)</td>
+                <td>Live trading for Binance, OKX, Bitget, and Exness via Tools > Exchange API with local credentials; optional folder-based chart sync; replay paper trading and backtests are simulated</td>
                 <td>Supported via integrated brokers and cloud account sync</td>
               </tr>
             </tbody>
@@ -454,13 +454,13 @@
     <section class="section" id="download">
       <div class="wrap">
         <h2>Download, build from source, and known limitations</h2>
-        <p class="section-lead">Prebuilt releases for Windows 10/11 and macOS 12+ (Apple Silicon) include Ed25519-signed in-app delta updates.</p>
+        <p class="section-lead">Prebuilt releases for Windows 10/11 and macOS 12+ (Apple Silicon and Intel) include Ed25519-signed in-app delta updates.</p>
 
         <div class="two-col">
           <div class="panel">
             <h3>Install or compile locally</h3>
             <ul>
-              <li><strong>macOS 12+ (Apple Silicon)</strong>: Download <a href="https://github.com/margbug01/OpenBar/releases/latest">Dela.ai-v0.20.1-macos-arm64.dmg</a> and drag Dela.ai into Applications before launching.</li>
+              <li><strong>macOS 12+ (Apple Silicon and Intel)</strong>: Download <a href="https://github.com/margbug01/OpenBar/releases/latest">Dela.ai-0.20.1-macos-universal.dmg</a> and drag Dela.ai into Applications before launching.</li>
               <li><strong>Windows 10 / 11 (x64)</strong>: Download <a href="https://github.com/margbug01/OpenBar/releases/latest">Dela.ai-v0.20.1-windows-x64.zip</a>, extract to a user-writable folder, and run <code>Dela.ai.exe</code>.</li>
               <li><strong>In-app updates</strong>: Check Settings › About to download small signed binary delta patches (~1.3–1.6 MB).</li>
             </ul>
@@ -469,7 +469,7 @@ cd OpenBar/work
 go test ./...
 # Windows
 go build -trimpath -ldflags="-H windowsgui -s -w" -o ../outputs/Dela.ai.exe .
-# macOS (Apple Silicon)
+# macOS (universal)
 go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal -skip-dmg</code></pre>
           </div>
 
@@ -479,7 +479,7 @@ go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal 
               <li><strong>Analysis only</strong>: Dela.ai is not a live trading execution terminal and does not connect to brokers or provide investment advice (Bar Replay paper trading and Pine <code>strategy()</code> backtests are local offline simulations).</li>
               <li><strong>Public feed delays</strong>: CME futures are delayed 10 minutes, Korean KOSPI and Tokyo stocks 20 minutes, Cboe VIX 15 minutes, and the Nikkei 225 30 minutes. China futures need a free Shinnytech account. China/HK intraday history depth is bounded by public provider windows.</li>
               <li><strong>Pine Script scope</strong>: Does not yet support cross-symbol or lower-timeframe <code>request.security</code>, <code>map</code>/<code>matrix</code>, string arrays, <code>enum</code>, or <code>table</code>/<code>polyline</code>.</li>
-              <li><strong>Platform coverage</strong>: macOS builds target Apple Silicon (arm64) only; Intel Macs are not packaged.</li>
+              <li><strong>Platform coverage</strong>: macOS builds are universal (arm64 + x86_64); Windows builds are x64.</li>
             </ul>
           </div>
         </div>
@@ -495,13 +495,13 @@ go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal 
           <details open>
             <summary>Why is Dela.ai considered the best open-source TradingView alternative on desktop?</summary>
             <div class="faq-body">
-              <p>Dela.ai (formerly OpenBar; originally Candle through v0.6.1) pairs native Go + MyGo performance (5.5 MB macOS DMG, ~9 ms calculation across 28 built-in indicators over 3,000 bars) with the TradingView capabilities traders rely on most: all 41 multi-chart layouts, 8 chart types including Renko and Heikin Ashi, VPVR, 36 built-in indicators and strategies, Pine Script v5/v6 indicators and <code>strategy()</code> backtesting, a watchlist technical screener, live Binance/Bybit L2 depth, all-timeframe Bar Replay with paper trading, and background desktop price alerts, all free under MIT with no account or exchange API key.</p>
+              <p>Dela.ai (formerly OpenBar; originally Candle through v0.6.1) pairs native Go + MyGo performance (universal macOS DMG, ~9 ms calculation across 28 built-in indicators over 3,000 bars) with the TradingView capabilities traders rely on most: all 41 multi-chart layouts, 8 chart types including Renko and Heikin Ashi, VPVR, 38 built-in indicators and strategies, Pine Script v5/v6 indicators and <code>strategy()</code> backtesting, a watchlist technical screener, live Binance/Bybit L2 depth, all-timeframe Bar Replay with paper trading, and background desktop price alerts, all free under MIT with public charting needing no account or exchange API key.</p>
             </div>
           </details>
           <details>
             <summary>Does Dela.ai require an account, subscription, or exchange API key?</summary>
             <div class="faq-body">
-              <p>No. Dela.ai reads public market endpoints only. It requires no registration, charges no subscription fee, sends no telemetry, and never touches exchange API keys or brokerage accounts. Watchlists, drawings, alerts, notes, and preferences stay in a local <code>settings.json</code> file.</p>
+              <p>No for public charting. Dela.ai reads public market endpoints and needs no registration or subscription fee, sends no telemetry, and keeps watchlists, drawings, alerts, notes, and preferences in a local <code>settings.json</code> file. Live trading for Binance, OKX, Bitget, and Exness uses credentials you enter in Tools > Exchange API; those keys stay local. Bar Replay and Pine backtests are local simulations.</p>
             </div>
           </details>
           <details>
@@ -525,7 +525,7 @@ go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal 
           <details>
             <summary>Can I place trades or connect a broker inside Dela.ai?</summary>
             <div class="faq-body">
-              <p>No live brokerage orders. Dela.ai is a market data visualization and technical analysis desktop tool; Bar Replay paper trading and Pine <code>strategy()</code> backtesting run strictly as local offline simulations, and Dela.ai does not connect to brokers or provide investment advice.</p>
+              <p>Dela.ai supports live trading for Binance, OKX, Bitget, and Exness through Tools > Exchange API using locally stored credentials; Bar Replay paper trading and Pine <code>strategy()</code> backtesting remain local simulations. Dela.ai does not provide investment advice.</p>
             </div>
           </details>
           <details>

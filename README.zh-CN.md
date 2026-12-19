@@ -9,7 +9,7 @@
 [English](README.md) · **简体中文** · [中文官网](https://trade.dela.ai/zh.html) · [English Site](https://trade.dela.ai/) · [下载最新版](https://github.com/margbug01/OpenBar/releases/latest) · [更新记录](CHANGELOG.md)
 
 [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-23272e?style=flat-square&logo=windows&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
-[![macOS 12+ Apple Silicon](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
+[![macOS 12+ Apple Silicon and Intel](https://img.shields.io/badge/macOS-12%2B%20Apple%20Silicon%20%2B%20Intel-23272e?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/OpenBar/releases/latest)
 [![Go 1.27](https://img.shields.io/badge/Go-1.27-23272e?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
 [![UI MyGo](https://img.shields.io/badge/UI-MyGo-15624a?style=flat-square)](https://github.com/egoist/mygo)
 [![License MIT](https://img.shields.io/badge/license-MIT-15624a?style=flat-square)](LICENSE)
@@ -19,7 +19,7 @@
 
 </div>
 
-> **Dela.ai**（0.20.1 改名；OpenBar 0.6.1 及以前曾叫 Candle）是面向 Windows 10/11 与 macOS 12+（Apple 芯片）的开源原生桌面看图软件，采用 Go + MyGo 直接编译。无需 Electron / WebView 网页壳、免登录账号、免付费订阅，公开行情免交易所 API Key，在单个轻量安装包（macOS DMG 5.5 MB / Windows ZIP 7.2 MB）里提供 8 种图表类型（含平均 K 线、砖形图与基线图）、38 个内置指标与策略（含 VPVR、SMC、K 线形态、RSI 背离与线性回归通道）、Pine Script v5/v6 指标与 `strategy()` 策略回测、17 种画线工具（含锚定 VWAP 与盈亏比）、多品种百分比对比叠加、41 种多图布局、后台桌面价格警报、支持模拟下单的 K 线回放、自选技术扫描器、加密货币实时 L2 盘口深度、交易笔记、一键导出 CSV 与按需开启的本机 AI/Agent HTTP 接口。
+> **Dela.ai**（0.20.1 改名；OpenBar 0.6.1 及以前曾叫 Candle）是面向 Windows 10/11 与 macOS 12+（Apple 芯片与 Intel）的开源原生桌面看图软件，采用 Go + MyGo 直接编译。无需 Electron / WebView 网页壳、免登录账号、免付费订阅，公开行情免交易所 API Key，在单个轻量安装包（macOS 通用安装包 / Windows x64 ZIP）里提供 8 种图表类型（含平均 K 线、砖形图与基线图）、38 个内置指标与策略（含 VPVR、SMC、K 线形态、RSI 背离与线性回归通道）、Pine Script v5/v6 指标与 `strategy()` 策略回测、17 种画线工具（含锚定 VWAP 与盈亏比）、多品种百分比对比叠加、41 种多图布局、后台桌面价格警报、支持模拟下单的 K 线回放、自选技术扫描器、加密货币实时 L2 盘口深度、交易笔记、一键导出 CSV 与按需开启的本机 AI/Agent HTTP 接口。
 
 ## 目录
 
@@ -45,7 +45,7 @@
 - **核心看图能力零付费墙**：41 种多图布局（2–8 图）、8 种图表类型（K 线、空心 K 线、平均 K 线、砖形图、美国线、折线、面积、基线）、无限同屏指标（38 个内置指标与策略，含 VPVR）、12 个完整周期（`1m` 到 `1M`）外加任意自定义周期（`6m`、`90m`、`2D`…）、多品种百分比对比叠加、带模拟下单的 K 线回放、Pine `strategy()` 回测、技术扫描器、实时 L2 盘口深度与后台桌面价格警报全部按 MIT 协议开源免费。
 - **真正原生编译的速度**：Go + MyGo 直接渲染，无浏览器内存占用。离屏基准测试中，3000 根 K 线同时开启 28 个内置指标，全量计算约 9 毫秒，实时行情推送增量重算约 5 微秒。
 - **TradingView 操作习惯 + Pine Script v5/v6**：平移缩放、多图十字线同步、锚定 VWAP、多空盈亏比算仓、五色彩旗自选、自定义清单、<kbd>⌘K</kbd> 全局搜索、Shift 拖拽测量尺与对象树对标 TradingView，并支持从剪贴板直接导入 TradingView 的 Pine Script 指标与策略。
-- **轻量、安静、数据完全本地**：macOS DMG 5.5 MB，Windows ZIP 7.2 MB，免账号、免交易所 API Key、无遥测，支持 Ed25519 签名校验的二进制增量更新（每次升级约 1.3–1.6 MB），并内置按需开启的 `127.0.0.1` 本机回环 HTTP 接口供本地脚本与 AI 助手调用。
+- **轻量、安静、数据完全本地**：macOS 通用安装包，Windows x64 ZIP，免账号、免交易所 API Key、无遥测，支持 Ed25519 签名校验的二进制增量更新（每次升级约 1.3–1.6 MB），并内置按需开启的 `127.0.0.1` 本机回环 HTTP 接口供本地脚本与 AI 助手调用。
 
 ---
 
@@ -117,9 +117,11 @@ Dela.ai 在同一个全局搜索框（<kbd>⌘K</kbd> 或直接打字）和自�
 
 ---
 
-### 7. Binance、OKX、Bitget 账户查询与交易
+### 7. Binance、OKX、Bitget、Exness 账户查询与交易
 
-打开 **工具 › 交易所 API**，填写交易所 API Key 和 Secret。OKX、Bitget 还需要 API Passphrase。保存前选择现货或 USDT 永续，以及实盘或模拟环境。
+打开 **工具 › 交易所 API**，填写交易所 API Key 和 Secret。OKX、Bitget 还需要 API Passphrase。Binance、OKX、Bitget 保存前选择现货或 USDT 永续，以及实盘或模拟环境；Exness 用下面的账户字段。
+
+Exness 使用同一面板，但需要账户 ID、API Key 和 128 位十六进制 Ed25519 私钥（或未加密 PKCS#8 PEM）。默认 Gateway 是 `https://api.exness.com`；如果 Key Management 显示其他 DNS-widget 主机，把该主机填入 Gateway。Exness 是单一多品种账户，品种显示为 `Exness:EURUSD`、`Exness:XAUUSD` 等，数量用合约手数（lots），市价单不带价格，余额按账户币种显示。同样的交易栏和账户面板可用。
 
 可以为同一交易所保存多个命名 API 账户。选中已保存的账户，点击 **设为默认交易账户**。配置多个账户时，图表交易只使用明确选中的默认账户。
 
@@ -129,7 +131,7 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 
 - 查询余额、当前委托、近期历史订单与永续持仓。
 - 下市价单或限价单、撤单、平掉选定的永续持仓，并提交持仓止盈止损单。
-- 填写交易所原生交易对代码。Binance、Bitget 使用 `BTCUSDT`，OKX 现货使用 `BTC-USDT`，永续使用 `BTC-USDT-SWAP`。OKX 永续数量单位是张；Bitget 现货市价买入选择计价币数量时按计价币金额下单。
+- 填写交易所原生交易对代码。Binance、Bitget 使用 `BTCUSDT`，OKX 现货使用 `BTC-USDT`，永续使用 `BTC-USDT-SWAP`。OKX 永续数量单位是张；Bitget 现货市价买入选择计价币数量时按计价币金额下单。Exness 使用账户品种代码（带 `Exness:` 前缀），例如 `Exness:EURUSD`、`Exness:XAUUSD`；数量用合约手数。
 - 先启用本次会话交易，再核对并确认每笔操作；可在 **设置 › 交易** 按操作关闭确认。网络请求失败时成交状态可能未知，应先刷新订单再决定是否重下。
 
 密钥单独保存在 `settings.json` 同目录下的 `trading/accounts.json`。支持 POSIX 权限的系统上，目录权限为 `0700`，文件权限为 `0600`。该文件明文存储密钥，不参与 Dela.ai 的配置导出与同步。账户数据按需刷新，未接入私有账户 WebSocket。交易窗口的交易对独立于图表品种。
@@ -140,7 +142,7 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 
 | 对比维度 | Dela.ai（v0.20.1） | TradingView 桌面版（免费档） |
 |---|---|---|
-| **底层架构与体积** | Go + MyGo 原生编译（DMG 5.5 MB / ZIP 7.2 MB） | Electron / Chromium 封装，体积与内存占用较大 |
+| **底层架构与体积** | Go + MyGo 原生编译（macOS 通用安装包 / Windows x64 ZIP） | Electron / Chromium 封装，体积与内存占用较大 |
 | **账号与订阅费用** | MIT 开源免费，看图免登录、免 API Key、无广告 | 需注册账号，多项核心功能需按月付费订阅 |
 | **多图布局与同屏指标** | 41 种布局（最多 8 图）、38 个内置项与指标数无付费限制 | 免费档限制单图与同屏指标数量 |
 | **图表类型、VPVR 与对比** | 8 种图表（含平均 K 线、砖形图、基线）、VPVR（POC/VAH/VAL）、锚定 VWAP 与多品种百分比对比 | 砖形图、成交量分布（VPVR）等高级功能需付费档位 |
@@ -149,7 +151,7 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 | **技术扫描器与 L2 盘口** | 自选并行技术扫描器（`Alt+S`）与 Binance/Bybit 实时 L2 深度（`Alt+D`） | 网页版带扫描器；Level 2 深度需付费行情或券商接入 |
 | **本地接口、CSV 导出与笔记** | 按需开启的 `127.0.0.1` Agent HTTP 接口、一键 CSV 导出与交易笔记（`Alt+N`） | 导出 CSV 需付费档位；无本地 Agent HTTP 接口 |
 | **多市场与 A 股/港股稳定性** | 10 类市场，含国内期货与日股，A 股/港股支持东财+腾讯双源自动兜底 | 全球交易所更全，支持购买交易所官方实时数据 |
-| **实盘下单与云端同步** | 支持 Binance、OKX、Bitget 现货及永续交易，API 密钥保存在本机；图表配置支持通过同步文件夹跨设备同步 | 支持券商直连实盘下单与多设备云端同步 |
+| **实盘下单与云端同步** | 支持 Binance、OKX、Bitget 现货及永续、Exness 外汇/金属/CFD 交易，API 密钥保存在本机；图表配置支持通过同步文件夹跨设备同步 | 支持券商直连实盘下单与多设备云端同步 |
 
 ---
 
@@ -172,7 +174,7 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 
 到 [GitHub Releases](https://github.com/margbug01/OpenBar/releases/latest) 下载最新版本（`v0.20.1`）：
 
-- **macOS 12 及以上（Apple 芯片）**：下载 `Dela.ai-v0.20.1-macos-arm64.dmg`，将 `Dela.ai.app` 拖进「应用程序」再打开。
+- **macOS 12 及以上（Apple 芯片与 Intel）**：下载 `Dela.ai-0.20.1-macos-universal.dmg`，将 `Dela.ai.app` 拖进「应用程序」再打开。
 - **Windows 10 / 11（x64）**：下载 `Dela.ai-v0.20.1-windows-x64.zip`，解压到有写入权限的文件夹（如桌面或 `D:\Dela.ai`，勿放 `Program Files` 以免影响自动更新），双击 `Dela.ai.exe` 即可运行。
 - **界面语言与自动更新**：默认随系统语言自动切换简体中文或 English（「设置 › 版面 › 语言」可手动改）。软件启动及每 12 小时自动检查 GitHub 新版，支持在「设置 › 关于」一键校验签名并增量更新重启。
 
@@ -188,7 +190,7 @@ go test ./...
 # Windows (x64)
 go build -trimpath -ldflags="-H windowsgui -s -w" -o ../outputs/Dela.ai.exe .
 
-# macOS (Apple Silicon)
+# macOS (universal)
 go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal -skip-dmg
 ```
 
@@ -264,10 +266,10 @@ VWAP、`timeframe.change("D")` 等按交易日计算的规则：加密货币按 
 
 ## 已知边界与限制
 
-- **交易范围**：交易窗口支持 Binance、OKX、Bitget 现货及 USDT 永续账户，其余行情源仅用于看图。K 线回放模拟下单与 Pine 策略回测仍为本地模拟。
+- **交易范围**：交易窗口支持 Binance、OKX、Bitget 现货及 USDT 永续账户，也支持 Exness 外汇/金属/CFD 账户；其余行情源仅用于看图。K 线回放模拟下单与 Pine 策略回测仍为本地模拟。
 - **部分市场覆盖与延迟**：未接入北交所、韩国 KOSDAQ、币安交割/币本位合约以及 Bybit/MEXC 的 USDC 永续；CME 期货晚 10 分钟、韩股与日股晚 20 分钟、VIX 晚 15 分钟、日经 225 晚 30 分钟，Yahoo 的日股分钟线从 9:00 开盘后几分钟才开始；外汇来自 Yahoo 公开源，无成交量，周日开盘头几小时缺失，日线最多回看 730 天。
 - **A 股 / 港股分钟历史上限**：东方财富分钟线约 1.5 个月（1m 仅当日）；触发腾讯兜底时 5m/15m 最多 320 根、1h 最多 400 根、1m 最多 800 根、港股分钟线最多 5 个交易日。
-- **平台范围**：macOS 预编译包当前仅支持 Apple Silicon（arm64），未打包 Intel x64。
+- **平台范围**：macOS 预编译包为通用（arm64 + x86_64），Windows 为 x64。
 
 ---
 
