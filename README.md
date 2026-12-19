@@ -19,7 +19,7 @@
 
 </div>
 
-> **Dela.ai** (formerly OpenBar; originally Candle through v0.6.1) is a free, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon and Intel). Compiled directly in Go + MyGo with no Electron or WebView shell, no login wall, no subscription, and no exchange API key requirement for public charting, Dela.ai ships 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and `strategy()` backtesting, 17 drawing tools (including Anchored VWAP and risk/reward sizing), multi-symbol percentage compare, all 41 multi-chart layouts, background desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, chart notes, CSV export, and an opt-in loopback HTTP API for local AI agents inside a single lightweight binary (universal macOS DMG / Windows x64 ZIP).
+> **Dela.ai** (formerly OpenBar; originally Candle through v0.6.1) is a free, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon and Intel). Compiled directly in Go + MyGo with no Electron or WebView shell, no login wall, no subscription, and no exchange API key requirement for public charting, Dela.ai ships 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and `strategy()` backtesting, 17 drawing tools (including Anchored VWAP and risk/reward sizing), multi-symbol percentage compare, all 41 multi-chart layouts, background desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, chart notes, CSV export, and an opt-in loopback HTTP API for local AI agents inside a single lightweight binary (universal macOS DMG / Windows x64 and x86 ZIPs).
 
 ## Contents
 
@@ -45,7 +45,7 @@ Most "TradingView alternatives" either wrap a heavy browser tab in Electron, loc
 - **No paywalls on core charting**: All 41 multi-chart layouts (2 to 8 panes), 8 chart types (Candles, Hollow candles, Heikin Ashi, Renko, Bars, Line, Area, Baseline), unlimited simultaneous indicators (38 built-ins including VPVR and strategies), all 12 timeframes (`1m` to `1M`) plus custom intervals (`6m`, `90m`, `2D`…), multi-symbol normalized compare, full-history Bar Replay with paper trading, Pine `strategy()` backtesting, technical screener, live L2 order book, and background desktop price alerts are MIT-licensed and free.
 - **Native desktop speed**: Compiled in Go + MyGo with no Chromium or WebView runtime. In headless benchmarks across 3,000 bars with 28 built-in indicators enabled simultaneously, full recomputation takes ~9 ms and each live tick updates incrementally in ~5 µs.
 - **Pine Script v5/v6 + TradingView controls**: Pan, wheel zoom, crosshair sync, Anchored VWAP, risk/reward position sizing, 5-color watchlist flags, custom watchlists, global <kbd>⌘K</kbd> search, Shift-drag measure ruler, and Object Tree match TradingView controls. You can paste TradingView Pine Script indicators and strategies from the clipboard or run local scripts via the `indicators/` folder.
-- **Small, private, local-first**: universal macOS DMG and Windows x64 ZIP, no accounts, no exchange API keys, no telemetry, Ed25519-signed delta updates (~1.3 to 1.6 MB per release), and an opt-in `127.0.0.1` loopback HTTP API for local scripts and AI agents.
+- **Small, private, local-first**: universal macOS DMG and Windows x64/x86 ZIPs, no accounts, no exchange API keys, no telemetry, Ed25519-signed delta updates (~1.3 to 1.6 MB per release), and an opt-in `127.0.0.1` loopback HTTP API for local scripts and AI agents.
 
 ---
 
@@ -139,9 +139,9 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 ## Dela.ai vs. TradingView Desktop
 
-| Criterion | Dela.ai (v0.20.1) | TradingView Desktop (Free tier) |
+| Criterion | Dela.ai (v0.20.2) | TradingView Desktop (Free tier) |
 |---|---|---|
-| **Runtime & package size** | Native Go + MyGo binary (universal macOS DMG / Windows x64 ZIP) | Electron / Chromium wrapper with larger footprint |
+| **Runtime & package size** | Native Go + MyGo binary (universal macOS DMG / Windows x64 and x86 ZIPs) | Electron / Chromium wrapper with larger footprint |
 | **Account & pricing** | MIT open-source, free, no login or API key for charting, no ads | Account required; paid plans unlock core charting limits |
 | **Multi-chart & indicators** | All 41 layouts (up to 8 panes), 38 built-ins, and unlimited indicators locally | Free plan caps charts per tab and indicators per chart |
 | **Chart types, VPVR & compare** | 8 chart types (incl. Heikin Ashi, Renko, Baseline), VPVR (POC/VAH/VAL), Anchored VWAP, multi-symbol % compare | Renko, Volume Profile (VPVR), and extended compare features require paid plans |
@@ -171,10 +171,11 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 ## Download & Quick Start
 
-Download `v0.20.1` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
+Download `v0.20.2` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
 
-- **macOS 12+ (Apple Silicon and Intel)**: Download `Dela.ai-v0.20.1-macos-universal.dmg` and drag `Dela.ai.app` into **Applications** before opening.
-- **Windows 10 / 11 (x64)**: Download `Dela.ai-v0.20.1-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `Dela.ai.exe`.
+- **macOS 12+ (Apple Silicon and Intel)**: Download `Dela.ai-v0.20.2-macos-universal.dmg` and drag `Dela.ai.app` into **Applications** before opening.
+- **Windows 10 / 11 (x64)**: Download `Dela.ai-v0.20.2-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `Dela.ai.exe`.
+- **Windows 10 / 11 (x86, 32-bit)**: Download `Dela.ai-v0.20.2-windows-x86.zip`, extract to a user-writable folder, and launch `Dela.ai.exe`.
 - **Language & self-updates**: Follows OS locale automatically (English or Simplified Chinese; switchable under **Settings › Canvas › Language**). Checks GitHub on startup and every 12 hours, applying Ed25519-verified binary delta patches via **Settings › About**.
 
 ### Build from Source
@@ -259,7 +260,7 @@ Place `.pine` files in `%APPDATA%\Dela.ai\indicators` (Windows) or `~/Library/Ap
 
 - **Trading scope**: The exchange trading window supports Binance, OKX, and Bitget spot and USDT perpetual accounts and Exness forex/metals/CFD accounts. Other market feeds remain charting-only. Bar Replay paper trading and Pine backtests remain local simulations.
 - **Feed delays & caps**: CME futures are 10-min delayed, Korean KOSPI and Tokyo stocks 20-min delayed, Cboe VIX 15-min and the Nikkei 225 30-min delayed. Yahoo's Tokyo minutes start a few minutes after the 9:00 open. Forex comes from Yahoo without volume and covers up to 730 daily bars. China/HK intraday history depth is bounded by Eastmoney (~1.5 months) or Tencent failover windows (320–800 bars / 5 HK trading days).
-- **Platform coverage**: Prebuilt macOS releases are universal (arm64 + x86_64); Windows is x64.
+- **Platform coverage**: Prebuilt macOS releases are universal 64-bit (arm64 + x86_64); Windows is x64 and x86 (32-bit). 32-bit macOS is not offered because macOS 12+ does not support 32-bit apps.
 
 ---
 

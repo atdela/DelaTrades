@@ -45,7 +45,7 @@
         "@id": "https://trade.dela.ai/#app",
         "name": "Dela.ai",
         "alternateName": ["OpenBar", "Candle"],
-        "softwareVersion": "0.20.1",
+        "softwareVersion": "0.20.2",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Windows 10, Windows 11, macOS 12+ (Apple Silicon and Intel)",
         "isAccessibleForFree": true,
@@ -64,7 +64,7 @@
         ],
         "description": "Dela.ai is a free, open-source native desktop alternative to TradingView for Windows and macOS, built with Go and MyGo. Public charting requires no account, subscription, or exchange API key. It ships 10 markets, 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and strategy() backtesting, 17 drawing tools (including Anchored VWAP), multi-symbol normalized compare, 41 multi-chart layouts, desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, per-symbol notes, CSV export, and an opt-in 127.0.0.1 HTTP JSON API.",
         "featureList": [
-          "Native Go + MyGo desktop rendering with zero Electron or WebView shell (universal macOS DMG, Windows x64 ZIP)",
+          "Native Go + MyGo desktop rendering with zero Electron or WebView shell (universal macOS DMG, Windows x64 and x86 ZIPs)",
           "Free open-source TradingView desktop alternative with no paywalls on multi-chart layouts, indicators, backtesting, bar replay, or alerts",
           "10 global market categories: Binance, Bybit, MEXC spot & perpetuals, CME futures, China futures (SHFE, DCE, CZCE, CFFEX, INE, GFEX), 18 forex pairs, US stocks/ETFs, China A-shares & Hong Kong equities (Eastmoney + Tencent failover), Korean KOSPI/VIX, and Japanese stocks/Nikkei 225",
           "8 chart types (Candles, Hollow candles, Heikin Ashi, Renko, Bars, Line, Area, Baseline), 12 timeframes (1m to 1M) plus custom intervals, and multi-symbol normalized percentage compare",
@@ -175,16 +175,16 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="hero-eyebrow">Dela.ai v0.20.1 · Go + MyGo · Windows 10/11 &amp; macOS 12+ · MIT</div>
+        <div class="hero-eyebrow">Dela.ai v0.20.2 · Go + MyGo · Windows 10/11 &amp; macOS 12+ · MIT</div>
         <h1 id="main-content" tabindex="-1">Dela.ai <span class="h1-sub">The best open-source native TradingView alternative for desktop charting</span></h1>
         <p class="lead"><strong>Dela.ai</strong> is a free, open-source native desktop charting app built in Go and MyGo to replace TradingView on Windows and macOS. Get 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR), Pine Script v5/v6 indicators and <code>strategy()</code> backtesting, 17 drawing tools with Anchored VWAP, multi-symbol compare, all 41 multi-chart layouts, a watchlist screener, live Binance/Bybit L2 depth, desktop price alerts, Bar Replay with paper trading, and an opt-in local agent HTTP API with no Electron shell, no subscription, and no login.</p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/atdela/DelaTrades/releases/latest">Download latest (v0.20.1)</a>
+          <a class="btn btn-primary" href="https://github.com/atdela/DelaTrades/releases/latest">Download latest (v0.20.2)</a>
           <a class="btn btn-secondary" href="https://github.com/atdela/DelaTrades#readme">Documentation &amp; source</a>
         </div>
 
-        <p class="hero-meta">macOS universal DMG · Windows x64 ZIP · Formerly Candle (v0.6.1 &amp; earlier) · Signed delta updates</p>
+        <p class="hero-meta">macOS universal DMG · Windows x64/x86 ZIPs · Formerly Candle (v0.6.1 &amp; earlier) · Signed delta updates</p>
 
         <figure class="hero-figure">
           <img
@@ -234,7 +234,7 @@
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="markets-caption">
           <table style="--col-2:'Symbol format:';--col-3:'Data source:';--col-4:'Latency & notes:';">
-            <caption id="markets-caption">Markets, ticker syntax, public feeds, and latency characteristics in Dela.ai v0.20.1</caption>
+            <caption id="markets-caption">Markets, ticker syntax, public feeds, and latency characteristics in Dela.ai v0.20.2</caption>
             <thead>
               <tr>
                 <th scope="col">Market</th>
@@ -385,19 +385,19 @@
         <p class="section-lead">Dela.ai replaces TradingView's paid charting workflow with a faster local native app, while staying transparent about what it intentionally leaves out.</p>
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-caption">
-          <table style="--col-2:'Dela.ai (v0.20.1):';--col-3:'TradingView Desktop (Free tier):';">
-            <caption id="compare-caption">Factual comparison of Dela.ai v0.20.1 and TradingView Free Desktop</caption>
+          <table style="--col-2:'Dela.ai (v0.20.2):';--col-3:'TradingView Desktop (Free tier):';">
+            <caption id="compare-caption">Factual comparison of Dela.ai v0.20.2 and TradingView Free Desktop</caption>
             <thead>
               <tr>
                 <th scope="col">Criterion</th>
-                <th scope="col">Dela.ai (v0.20.1)</th>
+                <th scope="col">Dela.ai (v0.20.2)</th>
                 <th scope="col">TradingView Desktop (Free)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Runtime &amp; package size</th>
-                <td>Native Go + MyGo binary (universal macOS DMG, Windows x64 ZIP)</td>
+                <td>Native Go + MyGo binary (universal macOS DMG, Windows x64 and x86 ZIPs)</td>
                 <td>Electron / Chromium desktop wrapper with larger memory footprint</td>
               </tr>
               <tr>
@@ -460,8 +460,9 @@
           <div class="panel">
             <h3>Install or compile locally</h3>
             <ul>
-              <li><strong>macOS 12+ (Apple Silicon and Intel)</strong>: Download <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.1-macos-universal.dmg</a> and drag Dela.ai into Applications before launching.</li>
-              <li><strong>Windows 10 / 11 (x64)</strong>: Download <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.1-windows-x64.zip</a>, extract to a user-writable folder, and run <code>Dela.ai.exe</code>.</li>
+              <li><strong>macOS 12+ (Apple Silicon and Intel)</strong>: Download <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.2-macos-universal.dmg</a> and drag Dela.ai into Applications before launching.</li>
+              <li><strong>Windows 10 / 11 (x64)</strong>: Download <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.2-windows-x64.zip</a>, extract to a user-writable folder, and run <code>Dela.ai.exe</code>.</li>
+              <li><strong>Windows 10 / 11 (x86, 32-bit)</strong>: Download <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.2-windows-x86.zip</a>, extract to a user-writable folder, and run <code>Dela.ai.exe</code>.</li>
               <li><strong>In-app updates</strong>: Check Settings › About to download small signed binary delta patches (~1.3–1.6 MB).</li>
             </ul>
             <pre role="region" aria-label="Build Dela.ai from source commands" tabindex="0"><code>git clone https://github.com/atdela/DelaTrades
@@ -479,7 +480,7 @@ go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal 
               <li><strong>Analysis only</strong>: Dela.ai is not a live trading execution terminal and does not connect to brokers or provide investment advice (Bar Replay paper trading and Pine <code>strategy()</code> backtests are local offline simulations).</li>
               <li><strong>Public feed delays</strong>: CME futures are delayed 10 minutes, Korean KOSPI and Tokyo stocks 20 minutes, Cboe VIX 15 minutes, and the Nikkei 225 30 minutes. China futures need a free Shinnytech account. China/HK intraday history depth is bounded by public provider windows.</li>
               <li><strong>Pine Script scope</strong>: Does not yet support cross-symbol or lower-timeframe <code>request.security</code>, <code>map</code>/<code>matrix</code>, string arrays, <code>enum</code>, or <code>table</code>/<code>polyline</code>.</li>
-              <li><strong>Platform coverage</strong>: macOS builds are universal (arm64 + x86_64); Windows builds are x64.</li>
+              <li><strong>Platform coverage</strong>: macOS builds are universal 64-bit (arm64 + x86_64); Windows builds are x64 and x86 (32-bit). 32-bit macOS is not offered because macOS 12+ does not support 32-bit apps.</li>
             </ul>
           </div>
         </div>

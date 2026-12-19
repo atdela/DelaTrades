@@ -21,7 +21,7 @@ import (
 // of go build, or a copy where it cannot write (still in the disk image), can
 // only point to the releases page.
 
-const releasesPage = "https://github.com/margbug01/OpenBar/releases"
+const releasesPage = "https://github.com/atdela/DelaTrades/releases"
 
 type updateStage int
 

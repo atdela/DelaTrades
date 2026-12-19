@@ -1,13 +1,16 @@
 {
   "name": "Dela.ai",
   "identifier": "dev.margbug.candle",
-  "version": "0.20.1",
+  "version": "0.20.2",
   "out": "../outputs",
   "icon": "assets/icon-macos.png",
-  "resources": ["../LICENSE", "../licenses"],
+  "resources": [
+    "../LICENSE",
+    "../licenses"
+  ],
   "updates": {
-    "publicKey": "a02RsNUjs3R+Dutl5itxgaAErsY9JDRnij90mtMWObI=",
-    "github": "margbug01/OpenBar",
+    "publicKey": "d923nhC+SP2agvpg1l1tdqoaMoyZhzoA7Zd6w+N5vBM=",
+    "github": "atdela/DelaTrades",
     "changelog": "../CHANGELOG.md"
   }
 }

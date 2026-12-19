@@ -42,11 +42,12 @@ import (
 )
 
 const (
-	mygoCLIVersion   = "v1.0.0-beta.11"
+	mygoCLIVersion   = "v0.11.1"
 	winresVersion    = "v0.3.3"
 	defaultKeyRel    = "Library/Application Support/mygo/update-keys/Candle/mygo-update.key"
-	defaultRepo      = "margbug01/OpenBar"
-	defaultPlatforms = "darwin/arm64,windows/amd64"
+	newKeyRel        = ".config/mygo/update-keys/mygo-update.key"
+	defaultRepo      = "atdela/DelaTrades"
+	defaultPlatforms = "darwin/universal,windows/amd64,windows/386"
 )
 
 type mygoConfig struct {
@@ -384,9 +385,9 @@ func regenWinRes(ver string) error {
 // Release assets into <out>/release/.
 func cmdBuild(args []string) error {
 	fs := flag.NewFlagSet("build", flag.ExitOnError)
-	platformsFlag := fs.String("platform", defaultPlatforms, "comma-separated platforms (darwin/arm64,windows/amd64)")
+	platformsFlag := fs.String("platform", defaultPlatforms, "comma-separated platforms (darwin/universal,windows/amd64,windows/386)")
 	outFlag := fs.String("out", "outputs", "output base directory")
-	keyFlag := fs.String("key", "", "path to mygo-update.key (falls back to MYGO_UPDATER_PRIVATE_KEY or default macOS key path)")
+	keyFlag := fs.String("key", "", "path to mygo-update.key (falls back to MYGO_UPDATER_PRIVATE_KEY or default key paths)")
 	allowUnsigned := fs.Bool("allow-unsigned", false, "allow building without updater signing key (for PR previews)")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -509,8 +510,12 @@ func cmdBuild(args []string) error {
 			switch r.target {
 			case "darwin/arm64":
 				stageErrs[i] = stageDarwin(r.dir, stageDir, ver)
+			case "darwin/universal":
+				stageErrs[i] = stageDarwinUniversal(r.dir, stageDir, ver)
 			case "windows/amd64":
 				stageErrs[i] = stageWindows(r.dir, stageDir, ver)
+			case "windows/386":
+				stageErrs[i] = stageWindows386(r.dir, stageDir, ver)
 			}
 		}(i, r)
 	}
@@ -593,6 +598,64 @@ func stageWindows(srcDir, stageDir, ver string) error {
 		}
 	}
 	zipPath := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-windows-x64.zip", ver))
+	return buildWindowsZip(srcDir, zipPath)
+}
+
+// stageDarwinUniversal packages the universal DMG plus the updater archive,
+// manifest, and install.sh under the Dela.ai-v<ver>-macos-universal name.
+func stageDarwinUniversal(srcDir, stageDir, ver string) error {
+	entries, err := os.ReadDir(srcDir)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		if e.IsDir() {
+			continue
+		}
+		name := e.Name()
+		src := filepath.Join(srcDir, name)
+		switch {
+		case strings.HasSuffix(name, ".dmg"):
+			dst := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-macos-universal.dmg", ver))
+			if err := copyFile(src, dst); err != nil {
+				return err
+			}
+		case strings.HasSuffix(name, ".tar.gz"),
+			strings.HasSuffix(name, ".delta"),
+			strings.HasPrefix(name, "update-") && strings.HasSuffix(name, ".json"),
+			name == "install.sh":
+			if err := copyFile(src, filepath.Join(stageDir, name)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// stageWindows386 packages the 32-bit Windows exe, update archive, manifest,
+// and a windows-x86 ZIP built by the same helper as the amd64 asset.
+func stageWindows386(srcDir, stageDir, ver string) error {
+	entries, err := os.ReadDir(srcDir)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		if e.IsDir() {
+			continue
+		}
+		name := e.Name()
+		src := filepath.Join(srcDir, name)
+		switch {
+		case name == "Dela.ai.exe",
+			strings.HasSuffix(name, ".tar.gz"),
+			strings.HasSuffix(name, ".delta"),
+			strings.HasPrefix(name, "update-") && strings.HasSuffix(name, ".json"):
+			if err := copyFile(src, filepath.Join(stageDir, name)); err != nil {
+				return err
+			}
+		}
+	}
+	zipPath := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-windows-x86.zip", ver))
 	return buildWindowsZip(srcDir, zipPath)
 }
 
@@ -1041,6 +1104,10 @@ func resolveSigningKey(flagPath string) (string, error) {
 		return "", nil
 	}
 	p := filepath.Join(home, defaultKeyRel)
+	if b, err := os.ReadFile(p); err == nil {
+		return strings.TrimSpace(string(b)), nil
+	}
+	p = filepath.Join(home, newKeyRel)
 	if b, err := os.ReadFile(p); err == nil {
 		return strings.TrimSpace(string(b)), nil
 	}

@@ -45,7 +45,7 @@
         "@id": "https://trade.dela.ai/#app",
         "name": "Dela.ai",
         "alternateName": ["OpenBar", "Candle"],
-        "softwareVersion": "0.20.1",
+        "softwareVersion": "0.20.2",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Windows 10, Windows 11, macOS 12+ (Apple Silicon and Intel)",
         "isAccessibleForFree": true,
@@ -64,7 +64,7 @@
         ],
         "description": "Dela.ai 是面向 Windows 与 macOS 的免费开源原生桌面看图软件，采用 Go 与 MyGo 直接编译，公开看图无需登录、订阅与交易所 API Key，覆盖 10 大类全球市场，提供 8 种图表类型（含平均 K 线、砖形图与基线）、38 个内置指标与策略（含 VPVR、SMC、K 线形态、RSI 背离与线性回归通道）、Pine Script v5/v6 指标与 strategy() 策略回测、17 种画线工具（含锚定 VWAP）、多品种对比叠加、41 种多图布局、桌面价格警报、带模拟下单的 K 线回放、自选技术扫描器、实时 L2 盘口深度、交易笔记、一键导出 CSV 与按需开启的 127.0.0.1 本机 HTTP JSON 接口。",
         "featureList": [
-          "Go + MyGo 原生桌面渲染（无 Electron / WebView 壳，macOS universal / Windows x64）",
+          "Go + MyGo 原生桌面渲染（无 Electron / WebView 壳，macOS universal / Windows x64/x86）",
           "替代 TradingView 桌面付费墙：41 种多图布局、多指标、策略回测、全周期回放与桌面警报全部开源免费",
           "10 类全球市场行情：Binance、Bybit、MEXC 现货与永续，CME 期货，国内期货（上期所、大商所、郑商所、中金所、上期能源、广期所），18 组外汇，美股/ETF，A 股/港股（东方财富与腾讯自动兜底），韩股与日股",
           "8 种图表类型（K 线、空心 K 线、平均 K 线、砖形图、美国线、折线、面积、基线）、12 个固定周期加任意自定义周期，以及多品种归一化百分比对比叠加",
@@ -175,16 +175,16 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="hero-eyebrow">Dela.ai v0.20.1 · Go + MyGo · Windows 10/11 &amp; macOS 12+ · MIT</div>
+        <div class="hero-eyebrow">Dela.ai v0.20.2 · Go + MyGo · Windows 10/11 &amp; macOS 12+ · MIT</div>
         <h1 id="main-content" tabindex="-1">Dela.ai <span class="h1-sub">替代 TradingView 最好的开源原生桌面看图软件</span></h1>
         <p class="lead"><strong>Dela.ai</strong> 是一款用 Go 与 MyGo 编写的免费开源原生桌面看图软件，在 Windows 与 macOS 上替代 TradingView。无 Electron 网页壳、免注册账号、免订阅付费；公开看图无需交易所 API Key，直接提供 8 种图表类型（含平均 K 线、砖形图与基线）、38 个内置指标与策略（含 VPVR）、Pine Script v5/v6 指标与 <code>strategy()</code> 回测、17 种画线与锚定 VWAP、多品种对比、41 种多图布局、技术扫描器、实时 L2 盘口深度、桌面价格警报、带模拟下单的 K 线回放，以及按需开启的本机 AI/Agent HTTP 接口。</p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/atdela/DelaTrades/releases/latest">下载最新版（v0.20.1）</a>
+          <a class="btn btn-primary" href="https://github.com/atdela/DelaTrades/releases/latest">下载最新版（v0.20.2）</a>
           <a class="btn btn-secondary" href="https://github.com/atdela/DelaTrades/blob/main/README.zh-CN.md">查看中文文档与源码</a>
         </div>
 
-        <p class="hero-meta">macOS universal DMG · Windows x64 ZIP · 原名 Candle（0.6.1 及以前）· 支持应用内签名增量更新</p>
+        <p class="hero-meta">macOS universal DMG · Windows x64/x86 ZIPs · 原名 Candle（0.6.1 及以前）· 支持应用内签名增量更新</p>
 
         <figure class="hero-figure">
           <img
@@ -234,7 +234,7 @@
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="markets-caption">
           <table style="--col-2:'示例写法：';--col-3:'行情来源：';--col-4:'延迟与特性：';">
-            <caption id="markets-caption">Dela.ai v0.20.1 支持的市场分类、代码格式、公开数据源与延迟说明</caption>
+            <caption id="markets-caption">Dela.ai v0.20.2 支持的市场分类、代码格式、公开数据源与延迟说明</caption>
             <thead>
               <tr>
                 <th scope="col">市场分类</th>
@@ -386,18 +386,18 @@
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-caption">
           <table style="--col-2:'Dela.ai（开源原生）：';--col-3:'TradingView 桌面版（免费档）：';">
-            <caption id="compare-caption">Dela.ai v0.20.1 与 TradingView 免费桌面版的核心能力与边界对比</caption>
+            <caption id="compare-caption">Dela.ai v0.20.2 与 TradingView 免费桌面版的核心能力与边界对比</caption>
             <thead>
               <tr>
                 <th scope="col">对比维度</th>
-                <th scope="col">Dela.ai（v0.20.1）</th>
+                <th scope="col">Dela.ai（v0.20.2）</th>
                 <th scope="col">TradingView 免费版</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">客户端架构与体积</th>
-                <td>Go + MyGo 原生编译，macOS universal DMG / Windows x64 ZIP</td>
+                <td>Go + MyGo 原生编译，macOS universal DMG / Windows x64/x86 ZIPs</td>
                 <td>Electron / Chromium 桌面封装，安装包与内存占用较大</td>
               </tr>
               <tr>
@@ -460,8 +460,9 @@
           <div class="panel">
             <h3>快速获取与源码编译</h3>
             <ul>
-              <li><strong>macOS 12+（Apple 芯片与 Intel）</strong>：下载 <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.1-macos-universal.dmg</a>，将 Dela.ai 拖入「应用程序」再打开。</li>
-              <li><strong>Windows 10 / 11（x64）</strong>：下载 <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.1-windows-x64.zip</a>，解压到拥有写入权限的文件夹后运行 <code>Dela.ai.exe</code>。</li>
+              <li><strong>macOS 12+（Apple 芯片与 Intel）</strong>：下载 <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.2-macos-universal.dmg</a>，将 Dela.ai 拖入「应用程序」再打开。</li>
+              <li><strong>Windows 10 / 11（x64）</strong>：下载 <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.2-windows-x64.zip</a>，解压到拥有写入权限的文件夹后运行 <code>Dela.ai.exe</code>。</li>
+              <li><strong>Windows 10 / 11（x86，32 位）</strong>：下载 <a href="https://github.com/atdela/DelaTrades/releases/latest">Dela.ai-v0.20.2-windows-x86.zip</a>，解压到拥有写入权限的文件夹后运行 <code>Dela.ai.exe</code>。</li>
               <li><strong>应用内更新</strong>：启动后在「设置 › 关于」即可检查更新并自动下载增量补丁（仅约 1.3–1.6 MB）。</li>
             </ul>
             <pre role="region" aria-label="从源码编译 Dela.ai 命令" tabindex="0"><code>git clone https://github.com/atdela/DelaTrades
@@ -479,7 +480,7 @@ go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal 
               <li><strong>实盘交易</strong>：通过「工具 › 交易所 API」对 Binance、OKX、Bitget、Exness 进行实盘下单，API 密钥保存在本机；K 线回放模拟下单与 Pine <code>strategy()</code> 回测仍为本地模拟，不构成投资建议。</li>
               <li><strong>行情延迟说明</strong>：CME 期货晚 10 分钟、韩股与日股晚 20 分钟、VIX 晚 15 分钟、日经 225 晚 30 分钟；国内期货需要免费快期账号；A 股/港股分钟线历史长度受公开源上限约束（东财约 1.5 个月，腾讯兜底时约 320–800 根）。</li>
               <li><strong>Pine Script 范围</strong>：暂不支持跨品种或比图表更小周期的 <code>request.security</code>、<code>map</code>/<code>matrix</code>、字符串数组、<code>enum</code> 以及 <code>table</code>/<code>polyline</code>。</li>
-              <li><strong>平台支持</strong>：macOS 当前提供通用（arm64 + x86_64）构建，Windows 为 x64；中国大陆访问币安永续、Bybit、MEXC 与 Yahoo 需开启系统代理。</li>
+              <li><strong>平台支持</strong>：macOS 当前提供 64 位通用（arm64 + x86_64）构建，Windows 为 x64 与 x86（32 位）；32 位 macOS 不提供（macOS 12+ 不支持 32 位应用）。中国大陆访问币安永续、Bybit、MEXC 与 Yahoo 需开启系统代理。</li>
             </ul>
           </div>
         </div>

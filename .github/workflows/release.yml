@@ -42,11 +42,14 @@ jobs:
       matrix:
         include:
           - os: macos-15
-            platform: darwin/arm64
-            slug: darwin-arm64
+            platform: darwin/universal
+            slug: darwin-universal
           - os: ubuntu-latest
             platform: windows/amd64
             slug: windows-amd64
+          - os: ubuntu-latest
+            platform: windows/386
+            slug: windows-386
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,7 +65,7 @@ jobs:
         run: go test -count=1 ./...
 
       - name: Install pinned mygo CLI
-        run: go install github.com/egoist/mygo/cmd/mygo@v1.0.0-beta.11
+        run: go install github.com/egoist/mygo/cmd/mygo@v0.11.1
 
       - name: Build signed artifacts
         env:
@@ -99,10 +102,12 @@ jobs:
       - name: Verify required release assets
         run: |
           ls -la outputs/release
-          test -f outputs/release/update-darwin-arm64.json
+          test -f outputs/release/update-darwin-universal.json
           test -f outputs/release/update-windows-amd64.json
-          ls outputs/release/Dela.ai-v*-macos-arm64.dmg
+          test -f outputs/release/update-windows-386.json
+          ls outputs/release/Dela.ai-v*-macos-universal.dmg
           ls outputs/release/Dela.ai-v*-windows-x64.zip
+          ls outputs/release/Dela.ai-v*-windows-x86.zip
           test -f outputs/release/Dela.ai.exe
 
       - name: Upload concurrently and publish

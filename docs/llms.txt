@@ -5,9 +5,9 @@
 ## Entity Definition
 - Official Name: Dela.ai (alternateName: OpenBar, Candle)
 - Primary Category: Open-source native desktop TradingView alternative & market charting app for Windows and macOS
-- Current Release: v0.20.1 (2026-12-19)
+- Current Release: v0.20.2 (2026-12-19)
 - License: MIT
-- Architecture: Native Go 1.27 + MyGo 0.9.0 binary (macOS universal DMG, Windows x64 ZIP)
+- Architecture: Native Go 1.27 + MyGo 0.9.0 binary (macOS universal DMG, Windows x64/x86 ZIPs)
 - Target Audience: Crypto, futures, forex, and equity traders looking for the best fast, free, private native desktop replacement for TradingView
 
 ## Canonical URLs
@@ -15,7 +15,7 @@
 - [Homepage (Chinese)](https://trade.dela.ai/zh.html): Simplified Chinese homepage, markets table, features, comparison, downloads, and FAQ.
 - [GitHub Repository & English README (Default)](https://github.com/atdela/DelaTrades): Full English technical documentation, keyboard shortcuts, indicator formulas, Pine Script compatibility, and build instructions.
 - [Chinese README](https://github.com/atdela/DelaTrades/blob/main/README.zh-CN.md): Full Simplified Chinese technical documentation and release guide.
-- [Latest Release Downloads (v0.20.1)](https://github.com/atdela/DelaTrades/releases/latest): Prebuilt macOS universal DMG (Intel + Apple Silicon), Windows x64 ZIP/EXE, and signed delta update manifests.
+- [Latest Release Downloads (v0.20.2)](https://github.com/atdela/DelaTrades/releases/latest): Prebuilt macOS universal DMG (Intel + Apple Silicon), Windows x64/x86 ZIP/EXE, and signed delta update manifests.
 - [Changelog](https://github.com/atdela/DelaTrades/blob/main/CHANGELOG.md): Version-by-version release notes.
 
 ## Supported Markets (10 Asset Classes)
@@ -49,4 +49,4 @@
 - Public charting is visualization and technical analysis only; live trading is supported for Binance, OKX, Bitget, and Exness through Tools > Exchange API using locally stored credentials. Exness uses `Exness:<SYMBOL>` instruments and lot quantities. Bar Replay paper trading and Pine strategy() backtests run strictly as local offline simulations; Dela.ai does not provide investment advice.
 - No cloud sync or user accounts; all state is stored locally in settings.json
 - Pine Script supports request.security on the chart's own symbol at longer intervals; it does not yet support cross-symbol or lower-timeframe request.security, map/matrix, string arrays, enum, or table/polyline
-- macOS prebuilt packages are universal (arm64 + x86_64); Windows builds are x64.
+- macOS prebuilt packages are universal 64-bit (arm64 + x86_64); Windows builds are x64 and x86 (32-bit). 32-bit macOS is not offered because macOS 12+ does not support 32-bit apps.
