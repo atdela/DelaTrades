@@ -2,6 +2,10 @@
 
 应用里「设置 › 关于」显示的更新说明来自这里对应版本的一节；发版前先写好，`mygo build` 找不到这一节会停下。
 
+## 0.20.5
+
+- Fixed monthly (1M) Exness history requests returning HTTP 500: the one-request window is capped at 400 months, so scrolling back through monthly history no longer errors and all available months load.
+
 ## 0.20.4
 
 - Fixed Exness charts not loading older history. Session-based symbols such as XAUUSD trade fewer bars per day than the page size, so the first page looked short and was treated as the start of the data. The first page now asks a wider candle window and keeps the newest bars, and a short older page is no longer treated as the start. Intraday days are assembled from short pages instead of being dropped as incomplete.

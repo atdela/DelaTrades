@@ -5,7 +5,7 @@
 ## Entity Definition
 - Official Name: Dela.ai (alternateName: DelaTrader, OpenBar, Candle)
 - Primary Category: Open-source native desktop TradingView alternative & market charting app for Windows and macOS
-- Current Release: v0.20.4 (2026-12-22)
+- Current Release: v0.20.5 (2026-12-22)
 - License: MIT
 - Architecture: Native Go 1.27 + MyGo 0.9.0 binary (macOS universal DMG, Windows x64/x86 ZIPs)
 - Target Audience: Crypto, futures, forex, and equity traders looking for the best fast, free, private native desktop replacement for TradingView
@@ -15,7 +15,7 @@
 - [Homepage (Chinese)](https://trade.dela.ai/zh.html): Simplified Chinese homepage, markets table, features, comparison, downloads, and FAQ.
 - [GitHub Repository & English README (Default)](https://github.com/atdela/DelaTrades): Full English technical documentation, keyboard shortcuts, indicator formulas, Pine Script compatibility, and build instructions.
 - [Chinese README](https://github.com/atdela/DelaTrades/blob/main/README.zh-CN.md): Full Simplified Chinese technical documentation and release guide.
-- [Latest Release Downloads (v0.20.4)](https://github.com/atdela/DelaTrades/releases/latest): Prebuilt macOS universal DMG (Intel + Apple Silicon), Windows x64/x86 ZIP/EXE, and signed delta update manifests.
+- [Latest Release Downloads (v0.20.5)](https://github.com/atdela/DelaTrades/releases/latest): Prebuilt macOS universal DMG (Intel + Apple Silicon), Windows x64/x86 ZIP/EXE, and signed delta update manifests.
 - [Changelog](https://github.com/atdela/DelaTrades/blob/main/CHANGELOG.md): Version-by-version release notes.
 
 ## Supported Markets (10 Asset Classes)
