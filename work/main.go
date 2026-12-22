@@ -98,7 +98,7 @@ func main() {
 		return paths[0], nil
 	}
 	// English for those who read no Chinese; Traditional Chinese readers
-	// get Dela.ai's Simplified, and MyGo's own controls in Traditional.
+	// get DelaTrader's Simplified, and MyGo's own controls in Traditional.
 	mygo.App.SetLanguages("en", "zh-Hans", "zh-Hant")
 	a.lang = language{chosen: mygo.App.ChosenLocale, choose: mygo.App.SetLocale}
 	mygo.App.OnLocaleChanged(func(tag string) {
@@ -117,7 +117,7 @@ func main() {
 		lang.Set(mygo.App.Locale())
 		a.setMenu()
 		win = mygo.NewWindow(mygo.WindowOptions{
-			Title: "Dela.ai", Width: 1320, Height: 820, MinWidth: 960, MinHeight: 560, StateKey: "main",
+			Title: "DelaTrader", Width: 1320, Height: 820, MinWidth: 960, MinHeight: 560, StateKey: "main",
 			TitleBarStyle: mygo.TitleBarHidden, TitleBarHeight: tabBarHeight,
 			TrafficLightPosition: &mygo.Point{X: 13, Y: trafficLightY},
 			Content:              ui.View(a.render),

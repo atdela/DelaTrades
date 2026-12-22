@@ -190,7 +190,7 @@ func (a *application) fireAlert(al priceAlert, close float64, barT int64, script
 		if msg != "" {
 			body += "\n" + msg
 		}
-		a.notifyDesktop(lang.T("Dela.ai 价格警报"), body)
+		a.notifyDesktop(lang.T("DelaTrader 价格警报"), body)
 	}
 	if al.Webhook != "" {
 		id, hook, body, client := al.ID, al.Webhook, cmp.Or(msg, text), a.webhookHTTP
@@ -1380,5 +1380,5 @@ func alertTag(p *ui.Painter, x, yy float32, text ui.Span, k palette) {
 func (a *application) microAlert(sym, text string) {
 	text = a.tickerName(sym) + " · " + text
 	a.notify(text, "")
-	a.notifyDesktop(lang.T("Dela.ai 订单流警报"), text)
+	a.notifyDesktop(lang.T("DelaTrader 订单流警报"), text)
 }

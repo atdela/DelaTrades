@@ -61,7 +61,7 @@ func TestLabelsRunAgain(t *testing.T) {
 	}
 }
 
-// The Pivots High Low Dela.ai ships labels each pivot with its price.
+// The Pivots High Low DelaTrader ships labels each pivot with its price.
 func TestPivotsLabels(t *testing.T) {
 	src, err := os.ReadFile("../indicators/pivots.pine")
 	if err != nil {
@@ -239,7 +239,7 @@ func TestDrawingIdiomsCompileClean(t *testing.T) {
 		}
 	}
 	// A method of the script's own given arguments it does not take says so,
-	// not that Dela.ai lacks line.stretch.
+	// not that DelaTrader lacks line.stretch.
 	_, err := Compile("//@version=6\nindicator(\"x\", overlay = true)\nmethod stretch(line this, int bars) =>\n    this.set_x2(bar_index + bars)\nvar ln = line.new(0, 1, 1, 1)\nln.stretch(5, 6)\nplot(close)")
 	if err == nil || !strings.Contains(err.Error(), "方法 stretch 的参数") {
 		t.Fatalf("method given too many arguments: %v", err)

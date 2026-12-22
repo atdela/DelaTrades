@@ -105,10 +105,10 @@ jobs:
           test -f outputs/release/update-darwin-universal.json
           test -f outputs/release/update-windows-amd64.json
           test -f outputs/release/update-windows-386.json
-          ls outputs/release/Dela.ai-v*-macos-universal.dmg
-          ls outputs/release/Dela.ai-v*-windows-x64.zip
-          ls outputs/release/Dela.ai-v*-windows-x86.zip
-          test -f outputs/release/Dela.ai.exe
+          ls outputs/release/DelaTrader-v*-macos-universal.dmg
+          ls outputs/release/DelaTrader-v*-windows-x64.zip
+          ls outputs/release/DelaTrader-v*-windows-x86.zip
+          test -f outputs/release/DelaTrader.exe
 
       - name: Upload concurrently and publish
         env:

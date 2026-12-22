@@ -15,7 +15,7 @@ import (
 	"candle/lang"
 )
 
-// A bundle is Dela.ai's setup in one JSON file, for another machine to
+// A bundle is DelaTrader's setup in one JSON file, for another machine to
 // take: the settings, with the watchlists, workspaces, indicator templates,
 // drawings, alerts and notes they hold, and the user's own Pine scripts.
 // What is this machine's alone stays out (machineOwn). The settings export
@@ -31,7 +31,7 @@ type configBundle struct {
 }
 
 const (
-	bundleApp        = "Dela.ai"
+	bundleApp        = "DelaTrader"
 	bundleVersion    = 1
 	bundleFile       = "Dela.ai-sync.json"
 	legacyBundleFile = "OpenBar-sync.json"
@@ -114,11 +114,11 @@ func (a *application) bundle(saved time.Time) ([]byte, [32]byte, error) {
 // parseBundle reads a bundle, refusing what is not one this version takes.
 func parseBundle(data []byte) (configBundle, settings, error) {
 	var b configBundle
-	if err := json.Unmarshal(data, &b); err != nil || (b.App != bundleApp && b.App != "OpenBar") {
-		return b, settings{}, errors.New(lang.T("这不是 Dela.ai 的配置文件"))
+	if err := json.Unmarshal(data, &b); err != nil || (b.App != bundleApp && b.App != "OpenBar" && b.App != "Dela.ai") {
+		return b, settings{}, errors.New(lang.T("这不是 DelaTrader 的配置文件"))
 	}
 	if b.Version < 1 || b.Version > bundleVersion {
-		return b, settings{}, errors.New(lang.T("这个配置文件来自更新版本的 Dela.ai，请先升级"))
+		return b, settings{}, errors.New(lang.T("这个配置文件来自更新版本的 DelaTrader，请先升级"))
 	}
 	if !bytes.HasPrefix(bytes.TrimSpace(b.Settings), []byte("{")) {
 		return b, settings{}, errors.New(lang.T("配置文件里没有设置"))
@@ -253,7 +253,7 @@ func (a *application) backup() string {
 	return path
 }
 
-// syncBundlePath is the bundle in dir: Dela.ai's file when there is one,
+// syncBundlePath is the bundle in dir: the Dela.ai-sync.json file when there is one,
 // otherwise the old OpenBar-sync.json, moved over it on the first sync so a
 // folder keeps working. If the move is refused, the old file stays in use.
 func syncBundlePath(dir string) string {
@@ -381,7 +381,7 @@ func (a *application) pushSync() {
 	saveSettings(a.file, a.current()) // not save, which would push again
 }
 
-// watchSync looks at the sync folder every syncEvery while Dela.ai runs.
+// watchSync looks at the sync folder every syncEvery while DelaTrader runs.
 func (a *application) watchSync() {
 	a.syncer.watching = true
 	a.updateSyncWatch()

@@ -16,7 +16,7 @@ import (
 
 // Multi-symbol compare and overlay: plots one or more symbols on top of the
 // main chart, normalized to the first visible bar so percentage performance
-// can be compared directly across any of Dela.ai's asset classes.
+// can be compared directly across any of DelaTrader's asset classes.
 
 var compareColors = []string{"#ff9800", "#ab47bc", "#00bcd4", "#ec407a", "#66bb6a", "#ffca28"}
 

@@ -239,7 +239,7 @@ type application struct {
 	ptTimes     map[string]*string
 
 	// The user's scripts: the folder they are in (beside the settings
-	// unless set), the words on the chart about them, those Dela.ai saved
+	// unless set), the words on the chart about them, those DelaTrader saved
 	// itself, and the editor.
 	indDir  string
 	notices []notice
@@ -2218,7 +2218,7 @@ func (a *application) dayOf() func(int64) int64 {
 }
 
 // daySession is the market's session, for the day lines and 分时: the
-// exchanges Dela.ai knows, and the metals, index CFDs and pairs OANDA and
+// exchanges DelaTrader knows, and the metals, index CFDs and pairs OANDA and
 // biquote quote.
 func daySession(sym string) (market.Instrument, bool) {
 	if in, ok := market.InstrumentOf(sym); ok {

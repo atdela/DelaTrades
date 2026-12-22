@@ -2,6 +2,11 @@
 
 应用里「设置 › 关于」显示的更新说明来自这里对应版本的一节；发版前先写好，`mygo build` 找不到这一节会停下。
 
+## 0.20.3
+
+- Renamed the app, executable, macOS bundle and Windows release assets to DelaTrader (`DelaTrader.app` / `DelaTrader` on macOS, `DelaTrader.exe` on Windows). `CFBundleIdentifier` remains `dev.margbug.candle`; settings/data remain in the `Dela.ai` folder so existing settings and history are preserved. `Dela.ai` / `trade.dela.ai` remains the brand, site and domain.
+- 0.20.2 users can update directly to 0.20.3; the update key is unchanged, so auto-update continues.
+
 ## 0.20.2
 
 - 自动更新仓库切换到 `atdela/DelaTrades`，更新清单与安装包使用新的 Ed25519 签名密钥；此版本建立 32 位 Windows（x86）构建，macOS 保持 64 位通用（arm64 + x86_64）。32 位 macOS 不再提供：macOS 12+ 不支持 32 位应用，Go 也不再构建 darwin/386。

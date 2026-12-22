@@ -58,7 +58,7 @@ func (c *compiler) typeRef(typ string, t token) (r ref, str bool, err error) {
 	if elem, ok := strings.CutPrefix(typ, "array<"); ok {
 		elem = strings.TrimSuffix(elem, ">")
 		if elem == "string" {
-			return ref{}, false, errAt(t, "Dela.ai 还不支持文字的数组")
+			return ref{}, false, errAt(t, "DelaTrader 还不支持文字的数组")
 		}
 		if _, _, err := c.typeRef(elem, t); err != nil {
 			return ref{}, false, err
@@ -161,7 +161,7 @@ func (c *compiler) field(recv cx, name string, t token) (cx, error) {
 	if recv.k != kFloat || recv.arr || u == nil {
 		get := pointFields[name]
 		if get == nil || recv.k != kFloat || recv.arr || recv.obj != "" && recv.obj != objPoint {
-			return naX, nil // a field of a table, or of what Dela.ai skips
+			return naX, nil // a field of a table, or of what DelaTrader skips
 		}
 		id := recv.f
 		return numX(func(m *Machine) float64 {
@@ -210,7 +210,7 @@ func (c *compiler) assignField(st *assignS, head, path string, sc *scope) (func(
 	}
 	u := c.types[recv.obj]
 	if u == nil || recv.k != kFloat || recv.arr {
-		return nil, errAt(st.t, "Dela.ai 只能给自定义类型（type）的字段赋值")
+		return nil, errAt(st.t, "DelaTrader 只能给自定义类型（type）的字段赋值")
 	}
 	f := u.field(name)
 	if f == nil {
@@ -290,7 +290,7 @@ func (c *compiler) udtCall(u *udt, name string, recv *cx, x *callX, sc *scope) (
 			return m.addInst(o)
 		}), nil
 	}
-	return cx{}, errAt(x.t, "Dela.ai 不认识函数 %s", u.name+"."+name)
+	return cx{}, errAt(x.t, "DelaTrader 不认识函数 %s", u.name+"."+name)
 }
 
 func (c *compiler) udtNew(u *udt, x *callX, sc *scope) (cx, error) {
@@ -328,7 +328,7 @@ func (c *compiler) udtNew(u *udt, x *callX, sc *scope) (cx, error) {
 
 // userMethod is the script's method name to call on recv: of those of
 // that name, the first whose first parameter takes recv, by the type
-// Dela.ai followed it to be, else loosely, and which the call's arguments
+// DelaTrader followed it to be, else loosely, and which the call's arguments
 // fit, so that a method fill(array<float> a, …) of four more parameters
 // leaves a.fill(x) the built-in one.
 func (c *compiler) userMethod(name string, recv cx, x *callX) *funcS {
@@ -343,7 +343,7 @@ func (c *compiler) userMethod(name string, recv cx, x *callX) *funcS {
 }
 
 // takes reports whether a parameter of the type typ takes v: loosely, an
-// array or an object Dela.ai did not follow the type of fits any.
+// array or an object DelaTrader did not follow the type of fits any.
 func (c *compiler) takes(typ string, v cx, loose bool) bool {
 	r, str, err := c.typeRef(typ, token{})
 	switch {

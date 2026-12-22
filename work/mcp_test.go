@@ -106,7 +106,7 @@ func TestMCP(t *testing.T) {
 
 	init := c.call("initialize", map[string]any{"protocolVersion": "2025-06-18", "capabilities": map[string]any{},
 		"clientInfo": map[string]any{"name": "openbar-test", "version": "1"}})
-	if init["protocolVersion"] != "2025-06-18" || init["serverInfo"].(map[string]any)["name"] != "dela-ai" || init["capabilities"].(map[string]any)["tools"] == nil {
+	if init["protocolVersion"] != "2025-06-18" || init["serverInfo"].(map[string]any)["name"] != "delatrader" || init["capabilities"].(map[string]any)["tools"] == nil {
 		t.Fatalf("initialize: %v", init)
 	}
 	c.version = "2025-06-18"
@@ -279,14 +279,14 @@ func TestMCPLive(t *testing.T) {
 	}
 }
 
-// Settings › 本地 AI / API shows how to add Dela.ai to Claude Code, the
+// Settings › 本地 AI / API shows how to add DelaTrader to Claude Code, the
 // port as set, and copies it.
 func TestMCPSettingsPage(t *testing.T) {
 	a := testApp()
 	tt := newTester(a, true)
 	click(t, tt, "工具")
 	click(t, tt, "本地 AI / API")
-	if !tt.HasText("claude mcp add --transport http dela-ai http://127.0.0.1:19836/mcp") || !tt.HasText("工具："+mcpToolNames()) {
+	if !tt.HasText("claude mcp add --transport http delatrader http://127.0.0.1:19836/mcp") || !tt.HasText("工具："+mcpToolNames()) {
 		t.Fatalf("no MCP command: %v", tt.Texts())
 	}
 	shot(t, tt, "mcp-settings")

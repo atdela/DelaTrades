@@ -12,9 +12,9 @@ import (
 // executable: LICENSE, licenses, Candle.exe (the shim for 0.6.1's users) and
 // .mygo-files, the list of them. An update installs every entry of the
 // Windows build into the folder of the executable, and those who keep a lone
-// Dela.ai.exe on the desktop got them all there, again after each update.
+// DelaTrader.exe on the desktop got them all there, again after each update.
 // Hidden, they still ship and the updater still replaces and removes them.
-// Dela.ai was OpenBar; the only file left visible is the running exe.
+// DelaTrader was OpenBar; the only file left visible is the running exe.
 func hideAppFiles() {
 	exe, err := os.Executable()
 	if err != nil {

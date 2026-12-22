@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Command release automates Dela.ai's version bump, parallel cross-platform
+// Command release automates DelaTrader's version bump, parallel cross-platform
 // build, packaging, and concurrent GitHub Release upload.
 //
 // Install once for instant startup:
@@ -97,7 +97,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Print(`Dela.ai fast release tool
+	fmt.Print(`DelaTrader fast release tool
 
 Commands:
   setup       Pre-install mygo, go-winres, and dela-ai-release into GOBIN
@@ -359,15 +359,15 @@ func regenWinRes(ver string) error {
 		defer wg.Done()
 		errs[0] = runWinRes("work", []string{
 			"simply", "--arch", "amd64", "--icon", "assets/icon.png", "--manifest", "gui",
-			"--product-name", "Dela.ai", "--file-description", "Dela.ai K 线图",
-			"--product-version", ver, "--file-version", ver, "--original-filename", "Dela.ai.exe",
+			"--product-name", "DelaTrader", "--file-description", "DelaTrader K 线图",
+			"--product-version", ver, "--file-version", ver, "--original-filename", "DelaTrader.exe",
 		})
 	}()
 	go func() {
 		defer wg.Done()
 		errs[1] = runWinRes("work/cmd/candleshim", []string{
 			"simply", "--arch", "amd64", "--icon", "../../assets/icon.png", "--manifest", "gui",
-			"--product-name", "Dela.ai", "--file-description", "Dela.ai（原 OpenBar / Candle）",
+			"--product-name", "DelaTrader", "--file-description", "DelaTrader（原 OpenBar / Candle）",
 			"--product-version", ver, "--file-version", ver, "--original-filename", "Candle.exe",
 		})
 	}()
@@ -561,7 +561,7 @@ func stageDarwin(srcDir, stageDir, ver string) error {
 		src := filepath.Join(srcDir, name)
 		switch {
 		case strings.HasSuffix(name, ".dmg"):
-			dst := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-macos-arm64.dmg", ver))
+			dst := filepath.Join(stageDir, fmt.Sprintf("DelaTrader-v%s-macos-arm64.dmg", ver))
 			if err := copyFile(src, dst); err != nil {
 				return err
 			}
@@ -588,7 +588,7 @@ func stageWindows(srcDir, stageDir, ver string) error {
 		name := e.Name()
 		src := filepath.Join(srcDir, name)
 		switch {
-		case name == "Dela.ai.exe",
+		case name == "DelaTrader.exe",
 			strings.HasSuffix(name, ".tar.gz"),
 			strings.HasSuffix(name, ".delta"),
 			strings.HasPrefix(name, "update-") && strings.HasSuffix(name, ".json"):
@@ -597,12 +597,12 @@ func stageWindows(srcDir, stageDir, ver string) error {
 			}
 		}
 	}
-	zipPath := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-windows-x64.zip", ver))
+	zipPath := filepath.Join(stageDir, fmt.Sprintf("DelaTrader-v%s-windows-x64.zip", ver))
 	return buildWindowsZip(srcDir, zipPath)
 }
 
 // stageDarwinUniversal packages the universal DMG plus the updater archive,
-// manifest, and install.sh under the Dela.ai-v<ver>-macos-universal name.
+// manifest, and install.sh under the DelaTrader-v<ver>-macos-universal name.
 func stageDarwinUniversal(srcDir, stageDir, ver string) error {
 	entries, err := os.ReadDir(srcDir)
 	if err != nil {
@@ -616,7 +616,7 @@ func stageDarwinUniversal(srcDir, stageDir, ver string) error {
 		src := filepath.Join(srcDir, name)
 		switch {
 		case strings.HasSuffix(name, ".dmg"):
-			dst := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-macos-universal.dmg", ver))
+			dst := filepath.Join(stageDir, fmt.Sprintf("DelaTrader-v%s-macos-universal.dmg", ver))
 			if err := copyFile(src, dst); err != nil {
 				return err
 			}
@@ -646,7 +646,7 @@ func stageWindows386(srcDir, stageDir, ver string) error {
 		name := e.Name()
 		src := filepath.Join(srcDir, name)
 		switch {
-		case name == "Dela.ai.exe",
+		case name == "DelaTrader.exe",
 			strings.HasSuffix(name, ".tar.gz"),
 			strings.HasSuffix(name, ".delta"),
 			strings.HasPrefix(name, "update-") && strings.HasSuffix(name, ".json"):
@@ -655,11 +655,11 @@ func stageWindows386(srcDir, stageDir, ver string) error {
 			}
 		}
 	}
-	zipPath := filepath.Join(stageDir, fmt.Sprintf("Dela.ai-v%s-windows-x86.zip", ver))
+	zipPath := filepath.Join(stageDir, fmt.Sprintf("DelaTrader-v%s-windows-x86.zip", ver))
 	return buildWindowsZip(srcDir, zipPath)
 }
 
-// buildWindowsZip puts Dela.ai.exe, LICENSE, and licenses/ under Dela.ai/
+// buildWindowsZip puts DelaTrader.exe, LICENSE, and licenses/ under DelaTrader/
 // without Candle.exe or .mygo-files.
 func buildWindowsZip(srcDir, zipPath string) error {
 	f, err := os.Create(zipPath)
@@ -695,8 +695,8 @@ func buildWindowsZip(srcDir, zipPath string) error {
 		return err
 	}
 
-	for _, top := range []string{"Dela.ai.exe", "LICENSE"} {
-		if err := addFile(filepath.Join(srcDir, top), filepath.Join("Dela.ai", top)); err != nil {
+	for _, top := range []string{"DelaTrader.exe", "LICENSE"} {
+		if err := addFile(filepath.Join(srcDir, top), filepath.Join("DelaTrader", top)); err != nil {
 			zw.Close()
 			f.Close()
 			return err
@@ -711,7 +711,7 @@ func buildWindowsZip(srcDir, zipPath string) error {
 		if err != nil {
 			return err
 		}
-		return addFile(p, filepath.Join("Dela.ai", rel))
+		return addFile(p, filepath.Join("DelaTrader", rel))
 	}); err != nil {
 		zw.Close()
 		f.Close()

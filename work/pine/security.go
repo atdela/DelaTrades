@@ -67,7 +67,7 @@ func (c *compiler) security(x *callX, sc *scope) (cx, error) {
 		return cx{}, err
 	}
 	if symV.k != kStr || symV.konst && symV.ks != "" && !strings.HasPrefix(symV.ks, "__ha__:") {
-		return cx{}, errAt(sym.at(), "Dela.ai 拿不到别的品种的数据（request.security 只支持 syminfo.tickerid）")
+		return cx{}, errAt(sym.at(), "DelaTrader 拿不到别的品种的数据（request.security 只支持 syminfo.tickerid）")
 	}
 	tfv, err := c.expr(tfX, sc)
 	if err != nil {
@@ -227,7 +227,7 @@ func (c *compiler) outerName(t token) (cx, bool, error) {
 			return out, true, err
 		}
 	}
-	return cx{}, true, errAt(t, "request.security 里的 %s 是按图表的 K 线算的，Dela.ai 还不能把它搬到别的周期上算", t.text)
+	return cx{}, true, errAt(t, "request.security 里的 %s 是按图表的 K 线算的，DelaTrader 还不能把它搬到别的周期上算", t.text)
 }
 
 // secValue is value j of call on the bar m is on.
@@ -265,7 +265,7 @@ func (m *Machine) secRun(call *secCall, r *secRun, rawTF, rawSym string) *secRun
 	heikin := strings.HasPrefix(rawSym, "__ha__:")
 	sym := strings.TrimPrefix(rawSym, "__ha__:")
 	if sym != "" && sym != m.env.Ticker {
-		panic(&RunError{Bar: m.i, Msg: lang.T("Dela.ai 拿不到别的品种的数据（request.security 只支持 syminfo.tickerid）")})
+		panic(&RunError{Bar: m.i, Msg: lang.T("DelaTrader 拿不到别的品种的数据（request.security 只支持 syminfo.tickerid）")})
 	}
 	bars := m.bars
 	from, dirty := 0, 0

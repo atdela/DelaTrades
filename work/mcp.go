@@ -21,16 +21,16 @@ import (
 	"candle/market"
 )
 
-// Dela.ai as an MCP server (Model Context Protocol), on the local API: the
+// DelaTrader as an MCP server (Model Context Protocol), on the local API: the
 // Streamable HTTP transport's least, POST /mcp of one JSON-RPC message (or
 // a batch, as 2025-03-26 has them) answered in JSON, with no sessions and
 // no stream of the server's own (GET answers 405, as the transport allows).
 // An AI assistant on this machine reads the charts through the tools of
 // mcpTools: in Claude Code,
 //
-//	claude mcp add --transport http dela-ai http://127.0.0.1:19836/mcp
+//	claude mcp add --transport http delatrader http://127.0.0.1:19836/mcp
 
-// mcpVersions are the protocol versions Dela.ai speaks, the newest first:
+// mcpVersions are the protocol versions DelaTrader speaks, the newest first:
 // it answers a client asking for one with it, and any other with the
 // newest, as the protocol's negotiation has it.
 var mcpVersions = []string{"2025-06-18", "2025-03-26", "2024-11-05"}
@@ -59,7 +59,7 @@ func mcpObject(props map[string]any, req ...string) map[string]any {
 	return s
 }
 
-var mcpSymbolArg = map[string]any{"type": "string", "description": "Dela.ai's name of a Binance USDⓈ-M perpetual, as BTCUSDT.P; the active chart's market when left out"}
+var mcpSymbolArg = map[string]any{"type": "string", "description": "DelaTrader's name of a Binance USDⓈ-M perpetual, as BTCUSDT.P; the active chart's market when left out"}
 
 var mcpTools = []mcpTool{
 	{
@@ -102,7 +102,7 @@ var mcpTools = []mcpTool{
 	},
 	{
 		Name:        "liquidations",
-		Description: "A Binance USDⓈ-M perpetual's liquidations heard since Dela.ai began following them, which it does while a chart of it has the 爆仓 (LIQ) pane or a large-liquidation alert watches it. Binance sends at most one a second for a market, so this is a sample, not every one. With the longs' and shorts' totals over the last minutes and the pace (quiet, active, cascade) in 15s, 1m and 5m buckets.",
+		Description: "A Binance USDⓈ-M perpetual's liquidations heard since DelaTrader began following them, which it does while a chart of it has the 爆仓 (LIQ) pane or a large-liquidation alert watches it. Binance sends at most one a second for a market, so this is a sample, not every one. With the longs' and shorts' totals over the last minutes and the pace (quiet, active, cascade) in 15s, 1m and 5m buckets.",
 		Schema: mcpObject(map[string]any{"symbol": mcpSymbolArg,
 			"minutes": map[string]any{"type": "integer", "minimum": 1, "maximum": 1440, "default": 60, "description": "the totals' window"},
 			"limit":   map[string]any{"type": "integer", "minimum": 0, "maximum": 500, "default": 50, "description": "how many of the newest to list"}}),
@@ -229,8 +229,8 @@ func (a *application) mcpMessage(ctx context.Context, raw json.RawMessage) *rpcR
 		rep.Result = map[string]any{
 			"protocolVersion": version,
 			"capabilities":    map[string]any{"tools": map[string]any{"listChanged": false}},
-			"serverInfo":      map[string]any{"name": "dela-ai", "title": "Dela.ai", "version": cmp.Or(mygo.App.Version(), "dev")},
-			"instructions": "Dela.ai is a desktop charting app. Its tools read the active chart (state, bars, footprint) " +
+			"serverInfo":      map[string]any{"name": "delatrader", "title": "DelaTrader", "version": cmp.Or(mygo.App.Version(), "dev")},
+			"instructions": "DelaTrader is a desktop charting app. Its tools read the active chart (state, bars, footprint) " +
 				"and a Binance perpetual's derivatives (open interest, funding, basis, liquidations, estimated liquidation levels) and Deribit options' gamma exposure.",
 		}
 	case "ping":
@@ -491,7 +491,7 @@ func mcpLiquidations(ctx context.Context, a *application, raw json.RawMessage) (
 		}
 		f := a.liqs[sym]
 		if f == nil {
-			fail = fmt.Errorf("Dela.ai is not following %s's liquidations: add 订单流 › 爆仓 (LIQ) to a chart of it, or a 大额爆仓 alert on it", sym)
+			fail = fmt.Errorf("DelaTrader is not following %s's liquidations: add 订单流 › 爆仓 (LIQ) to a chart of it, or a 大额爆仓 alert on it", sym)
 			return
 		}
 		now := time.Now().UnixMilli()

@@ -37,7 +37,7 @@ type derivSource interface {
 }
 
 // binancePerp is whether sym is a Binance USDⓈ-M perpetual, whose
-// derivatives data Dela.ai reads.
+// derivatives data DelaTrader reads.
 func binancePerp(sym string) bool {
 	ex, ok := market.ExchangeOf(sym)
 	return ok && ex.Prefix == "" && market.IsPerp(sym) && !market.IsYahoo(sym) && !market.IsEastmoney(sym)

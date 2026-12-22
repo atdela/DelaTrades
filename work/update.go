@@ -13,7 +13,7 @@ import (
 	"candle/lang"
 )
 
-// Dela.ai updates itself with MyGo's signed updates. mygo build signs each
+// DelaTrader updates itself with MyGo's signed updates. mygo build signs each
 // platform's archive and manifest with the release key, and they go up with
 // the GitHub release; work/mygo.json names the repository and holds the
 // public key. The app reads its platform's manifest in the latest release,
@@ -247,7 +247,7 @@ func (a *application) openAbout() {
 // aboutPage is the version and updating.
 func (a *application) aboutPage(t *ui.Theme, k palette) {
 	u := &a.upd
-	section(t, "Dela.ai")
+	section(t, "DelaTrader")
 	infoRow(t, lang.F("版本 %s", appVersion()), lang.T("照着 TradingView 做的 K 线图，行情来自 Binance、Bybit、MEXC、Bitget、Hyperliquid、Bitstamp、Yahoo，以及 Yahoo 不可用时的新浪 / Naver / Cboe 备用源。和 TradingView、Binance、Bybit、MEXC、Bitget、Hyperliquid、Bitstamp、Yahoo 都没有关系，也不构成任何投资建议"), func() {
 		ui.Link("Website", "https://trade.dela.ai")
 		ui.Link("GitHub", "https://github.com/margbug01/OpenBar")
@@ -267,7 +267,7 @@ func (a *application) aboutPage(t *ui.Theme, k palette) {
 				ui.Link(lang.T("打开下载页"), releasesPage)
 			})
 		case u.stage == updateAvailable:
-			infoRow(t, lang.F("有新版本 %s", u.found.Version), lang.F("当前 %s，更新时 Dela.ai 会重新打开一下", appVersion()), func() {
+			infoRow(t, lang.F("有新版本 %s", u.found.Version), lang.F("当前 %s，更新时 DelaTrader 会重新打开一下", appVersion()), func() {
 				ui.PrimaryButton(lang.T("更新并重启")).Key("install-update").Style(s.MinWidth(96)).OnClick(func() {
 					a.installUpdate()
 				})
@@ -284,7 +284,7 @@ func (a *application) aboutPage(t *ui.Theme, k palette) {
 				ui.ProgressBar(u.progress).Style(s.Width(160))
 			})
 		case u.stage == updateReady:
-			infoRow(t, lang.F("%s 已经装好", u.found.Version), lang.T("重新打开 Dela.ai 后生效"), func() {
+			infoRow(t, lang.F("%s 已经装好", u.found.Version), lang.T("重新打开 DelaTrader 后生效"), func() {
 				ui.PrimaryButton(lang.T("立即重启")).Key("restart-update").Style(s.MinWidth(96)).OnClick(func() {
 					a.restartForUpdate()
 				})
@@ -350,7 +350,7 @@ func (a *application) updateBadge(t *ui.Theme, k palette) {
 		return
 	}
 	text := lang.F("新版本 %s", u.found.Version)
-	b := ui.ButtonBase().Key("update-badge").Style(s.Height(26), s.Padding(0, 10), s.NoShrink(true), s.Align(s.Center), s.Justify(s.Center), s.Radius(13), s.Cursor(s.CursorPointer), s.Background(k.chosen)).Label(text).Tooltip(lang.T("打开设置 › 关于，更新 Dela.ai"))
+	b := ui.ButtonBase().Key("update-badge").Style(s.Height(26), s.Padding(0, 10), s.NoShrink(true), s.Align(s.Center), s.Justify(s.Center), s.Radius(13), s.Cursor(s.CursorPointer), s.Background(k.chosen)).Label(text).Tooltip(lang.T("打开设置 › 关于，更新 DelaTrader"))
 	b.Style(s.Hover(s.Background(k.hover)))
 	b.Children(func() {
 		ui.Text(text).Style(s.FontSize(12), s.FontWeight(500), s.TextColor(k.accent), s.SingleLine(true))

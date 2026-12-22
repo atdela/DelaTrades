@@ -841,7 +841,7 @@ func init() {
 	}
 }
 
-// skipped are the namespaces whose constants only what Dela.ai skips takes.
+// skipped are the namespaces whose constants only what DelaTrader skips takes.
 var skipped = map[string]bool{}
 
 func (c *compiler) volumeIndex(sign float64) cx {

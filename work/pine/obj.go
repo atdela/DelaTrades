@@ -10,7 +10,7 @@ import (
 // and tables, table.go) and the
 // chart points that place them. A variable holding one holds its id, na
 // once deleted. The ids of all of them come from one count, so an id tells
-// what it is: l.delete() on a variable whose kind Dela.ai did not follow,
+// what it is: l.delete() on a variable whose kind DelaTrader did not follow,
 // as one taken from an array<line>, finds its object all the same.
 //
 // A script keeps max_labels_count labels, max_lines_count lines and
@@ -674,7 +674,7 @@ func (o objArgs) text(p string) func(m *Machine) string {
 }
 
 // textParams are those that take text; the rest take numbers, but those
-// whose text Dela.ai has no use for.
+// whose text DelaTrader has no use for.
 var textParams = map[string]bool{"text": true, "tooltip": true}
 var anyParams = map[string]bool{"text_font_family": true, "text_formatting": true, "force_overlay": true, "text_wrap": true}
 
@@ -717,7 +717,7 @@ var objMethods = map[string]map[string]objMethod{}
 
 var drawingKinds = []string{objLabel, objLine, objBox, objLineFill, objPolyline, objTable}
 
-// objIgnored are the functions that change nothing Dela.ai draws.
+// objIgnored are the functions that change nothing DelaTrader draws.
 var objIgnored = map[string]bool{
 	"label.set_tooltip": true, "label.set_textalign": true, "label.set_text_font_family": true, "label.set_text_formatting": true,
 	"line.set_tooltip": true, "box.set_tooltip": true,
@@ -726,7 +726,7 @@ var objIgnored = map[string]bool{
 }
 
 // objCall compiles kind.name with the arguments raw, or the method name of
-// recv: of the kind given, or, "" for one Dela.ai did not follow, of
+// recv: of the kind given, or, "" for one DelaTrader did not follow, of
 // whichever kind the object turns out to be.
 func (c *compiler) objCall(kind, name string, recv *cx, raw []argv, t token) (cx, error) {
 	kinds := []string{kind}
@@ -747,7 +747,7 @@ func (c *compiler) objCall(kind, name string, recv *cx, raw []argv, t token) (cx
 		meth, ok := objMethods[k][name]
 		if !ok {
 			if !objIgnored[fn] {
-				c.warn(t, "Dela.ai 还不支持 %s，会被跳过", fn)
+				c.warn(t, "DelaTrader 还不支持 %s，会被跳过", fn)
 			}
 			return naX, nil
 		}
@@ -792,7 +792,7 @@ func (c *compiler) objCall(kind, name string, recv *cx, raw []argv, t token) (cx
 		}
 		o := objArgs{params, a}
 		if !o.fits() {
-			c.warn(t, "Dela.ai 画不了这个 %s（参数的写法还不支持），会被跳过", fn)
+			c.warn(t, "DelaTrader 画不了这个 %s（参数的写法还不支持），会被跳过", fn)
 			return naX, nil
 		}
 		built = append(built, meth.build(c, o, pts))
@@ -1261,7 +1261,7 @@ func (c *compiler) pointCall(name string, raw []argv, t token) (cx, error) {
 	params := map[string][]string{"new": {"time", "index", "price"}, "now": {"price"}, "from_index": {"index", "price"},
 		"from_time": {"time", "price"}, "copy": {"id"}}[name]
 	if params == nil {
-		c.warn(t, "Dela.ai 还不支持 %s，会被跳过", "chart.point."+name)
+		c.warn(t, "DelaTrader 还不支持 %s，会被跳过", "chart.point."+name)
 		return naX, nil
 	}
 	a, err := bindArgs("chart.point."+name, t, raw, params)
@@ -1297,7 +1297,7 @@ var pointFields = map[string]func(point) float64{
 
 // enums are the constants that TradingView has as text, as size.small and
 // line.style_dashed: by name, that text, TradingView's own, and the number
-// Dela.ai draws by. Text, a script can keep one in a string, a field or an
+// DelaTrader draws by. Text, a script can keep one in a string, a field or an
 // input's options; the parameters of enumParams read it back as its number.
 var enums = map[string]enum{
 	"size.auto": {"auto", 0}, "size.tiny": {"tiny", 1}, "size.small": {"small", 2}, "size.normal": {"normal", 3},

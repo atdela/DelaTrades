@@ -19,11 +19,11 @@ import (
 )
 
 // The user's own indicators: Pine scripts in the indicators folder beside
-// the settings. Dela.ai looks at the folder every second and a half; what
+// the settings. DelaTrader looks at the folder every second and a half; what
 // is new there while it runs goes onto the chart, so that an agent writing
 // a script there puts it before the user; what changes is worked out
-// again. The folder's README tells an agent what Dela.ai runs, and
-// _status.json, which Dela.ai keeps, whether each script does.
+// again. The folder's README tells an agent what DelaTrader runs, and
+// _status.json, which DelaTrader keeps, whether each script does.
 
 // customs are the scripts in the folder, by key ("pine:" and the file's
 // name), as last read.
@@ -154,7 +154,7 @@ func (a *application) watchScripts() {
 	}()
 }
 
-// takeScripts makes the files read the scripts Dela.ai knows. New ones, read
+// takeScripts makes the files read the scripts DelaTrader knows. New ones, read
 // after the first time, go onto the chart, a few at a time.
 func (a *application) takeScripts(files map[string]scriptFile, first bool) {
 	next := map[string]*indKind{}

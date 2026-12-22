@@ -53,7 +53,7 @@ type Error struct {
 func (e *Error) Error() string { return e.Msg }
 
 // errAt is the problem format says, written in Chinese, in the language
-// Dela.ai shows.
+// DelaTrader shows.
 func errAt(t token, format string, args ...any) *Error {
 	return &Error{Start: t.start, End: t.end, Msg: lang.F(format, args...)}
 }

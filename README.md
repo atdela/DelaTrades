@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="work/assets/icon.png" width="128" height="128" alt="Dela.ai app icon">
+<img src="work/assets/icon.png" width="128" height="128" alt="DelaTrader app icon">
 
-# Dela.ai
+# DelaTrader
 
 **The Best Open-Source Native TradingView Alternative for Desktop Charting (Windows &amp; macOS)**
 
@@ -15,18 +15,18 @@
 [![License MIT](https://img.shields.io/badge/license-MIT-15624a?style=flat-square)](LICENSE)
 [![Listed on Awesome MyGo](https://awesomemygo.dev/badge.svg)](https://awesomemygo.dev/apps/candle)
 
-<img src="docs/screenshots/en/hero.webp" width="900" alt="Dela.ai v0.10.0 light and dark desktop interface showing BTC/USDT candlesticks, MA, Volume, MACD, alerts, bar replay, and watchlist">
+<img src="docs/screenshots/en/hero.webp" width="900" alt="DelaTrader v0.10.0 light and dark desktop interface showing BTC/USDT candlesticks, MA, Volume, MACD, alerts, bar replay, and watchlist">
 
 </div>
 
-> **Dela.ai** (formerly OpenBar; originally Candle through v0.6.1) is a free, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon and Intel). Compiled directly in Go + MyGo with no Electron or WebView shell, no login wall, no subscription, and no exchange API key requirement for public charting, Dela.ai ships 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and `strategy()` backtesting, 17 drawing tools (including Anchored VWAP and risk/reward sizing), multi-symbol percentage compare, all 41 multi-chart layouts, background desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, chart notes, CSV export, and an opt-in loopback HTTP API for local AI agents inside a single lightweight binary (universal macOS DMG / Windows x64 and x86 ZIPs).
+> **DelaTrader** (the Dela.ai app; formerly OpenBar; originally Candle through v0.6.1) is a free, open-source native desktop alternative to TradingView for Windows 10/11 and macOS 12+ (Apple Silicon and Intel). Compiled directly in Go + MyGo with no Electron or WebView shell, no login wall, no subscription, and no exchange API key requirement for public charting, DelaTrader ships 8 chart types (including Heikin Ashi, Renko, and Baseline), 38 built-in indicators and strategies (including VPVR, SMC, Candlestick Patterns, RSI Divergence, and Linear Regression Channel), Pine Script v5/v6 indicators and `strategy()` backtesting, 17 drawing tools (including Anchored VWAP and risk/reward sizing), multi-symbol percentage compare, all 41 multi-chart layouts, background desktop price alerts, Bar Replay with paper trading, a watchlist technical screener, live crypto L2 order book depth, chart notes, CSV export, and an opt-in loopback HTTP API for local AI agents inside a single lightweight binary (universal macOS DMG / Windows x64 and x86 ZIPs).
 
 ## Contents
 
-- [Why Dela.ai Is the Best Desktop TradingView Alternative](#why-dela-ai-is-the-best-desktop-tradingview-alternative)
+- [Why DelaTrader Is the Best Desktop TradingView Alternative](#why-dela-ai-is-the-best-desktop-tradingview-alternative)
 - [Supported Markets & Data Feeds](#supported-markets--data-feeds)
 - [Core Capabilities](#core-capabilities)
-- [Dela.ai vs. TradingView Desktop](#dela-ai-vs-tradingview-desktop)
+- [DelaTrader vs. TradingView Desktop](#dela-ai-vs-tradingview-desktop)
 - [Screenshots](#screenshots)
 - [Download & Quick Start](#download--quick-start)
 - [Keyboard Shortcuts & Controls](#keyboard-shortcuts--controls)
@@ -38,9 +38,9 @@
 
 ---
 
-## Why Dela.ai Is the Best Desktop TradingView Alternative
+## Why DelaTrader Is the Best Desktop TradingView Alternative
 
-Most "TradingView alternatives" either wrap a heavy browser tab in Electron, lock basic features (multi-chart layouts, >2 indicators, intraday bar replay, multiple alerts) behind monthly subscriptions, or drop Pine Script compatibility altogether. **Dela.ai** solves all three directly at the native desktop level:
+Most "TradingView alternatives" either wrap a heavy browser tab in Electron, lock basic features (multi-chart layouts, >2 indicators, intraday bar replay, multiple alerts) behind monthly subscriptions, or drop Pine Script compatibility altogether. **DelaTrader** solves all three directly at the native desktop level:
 
 - **No paywalls on core charting**: All 41 multi-chart layouts (2 to 8 panes), 8 chart types (Candles, Hollow candles, Heikin Ashi, Renko, Bars, Line, Area, Baseline), unlimited simultaneous indicators (38 built-ins including VPVR and strategies), all 12 timeframes (`1m` to `1M`) plus custom intervals (`6m`, `90m`, `2D`…), multi-symbol normalized compare, full-history Bar Replay with paper trading, Pine `strategy()` backtesting, technical screener, live L2 order book, and background desktop price alerts are MIT-licensed and free.
 - **Native desktop speed**: Compiled in Go + MyGo with no Chromium or WebView runtime. In headless benchmarks across 3,000 bars with 28 built-in indicators enabled simultaneously, full recomputation takes ~9 ms and each live tick updates incrementally in ~5 µs.
@@ -51,7 +51,7 @@ Most "TradingView alternatives" either wrap a heavy browser tab in Electron, loc
 
 ## Supported Markets & Data Feeds
 
-Dela.ai combines **10 global asset classes** in one instant symbol search (<kbd>⌘K</kbd> or start typing anywhere on the chart) and one customizable watchlist:
+DelaTrader combines **10 global asset classes** in one instant symbol search (<kbd>⌘K</kbd> or start typing anywhere on the chart) and one customizable watchlist:
 
 | Market | Example symbols | Public data source | Latency & behavior |
 |---|---|---|---|
@@ -69,10 +69,10 @@ Dela.ai combines **10 global asset classes** in one instant symbol search (<kbd>
 <details>
 <summary>Expand data source notes, proxy handling, and local storage paths</summary>
 
-- **System proxy support**: Dela.ai automatically picks up OS system proxy settings (Windows Network Proxy / macOS System Settings › Proxy) and `HTTPS_PROXY` / `HTTP_PROXY` environment variables without restarting.
+- **System proxy support**: DelaTrader automatically picks up OS system proxy settings (Windows Network Proxy / macOS System Settings › Proxy) and `HTTPS_PROXY` / `HTTP_PROXY` environment variables without restarting.
 - **US stocks & logos**: Full Nasdaq ticker list refreshes weekly from `www.nasdaqtrader.com` into local cache; company icons load once from Financial Modeling Prep public logos; crypto icons cache locally from Binance public assets.
-- **China & HK dual-source failover**: Eastmoney `push2` (quotes) and `push2his` (K-lines) use independent host-level cooldown gates. Whenever Eastmoney rejects connections or enters cooldown, Dela.ai transparently switches to Tencent (`web.ifzq.gtimg.cn` / `ifzq.gtimg.cn` / `qt.gtimg.cn`) for K-lines, live polling, quotes, and symbol metadata, and switches back once Eastmoney recovers.
-- **China futures**: Dela.ai logs in to Shinnytech's market data with your free [Shinnytech account](https://www.shinnytech.com/register-intro/) (Settings › Data source), as their TqSdk does. `SHFE:au` follows the main contract as it rolls over (`KQ.m@SHFE.au`); `SHFE:au2606` is that month. The account is kept in `settings.json` as typed.
+- **China & HK dual-source failover**: Eastmoney `push2` (quotes) and `push2his` (K-lines) use independent host-level cooldown gates. Whenever Eastmoney rejects connections or enters cooldown, DelaTrader transparently switches to Tencent (`web.ifzq.gtimg.cn` / `ifzq.gtimg.cn` / `qt.gtimg.cn`) for K-lines, live polling, quotes, and symbol metadata, and switches back once Eastmoney recovers.
+- **China futures**: DelaTrader logs in to Shinnytech's market data with your free [Shinnytech account](https://www.shinnytech.com/register-intro/) (Settings › Data source), as their TqSdk does. `SHFE:au` follows the main contract as it rolls over (`KQ.m@SHFE.au`); `SHFE:au2606` is that month. The account is kept in `settings.json` as typed.
 - **Local storage paths**:
   - Settings, watchlists, drawings, alerts, layouts: Windows `%APPDATA%\Dela.ai\settings.json`, macOS `~/Library/Application Support/Dela.ai/settings.json`.
   - Icon & symbol cache: Windows `%LOCALAPPDATA%\Dela.ai`, macOS `~/Library/Caches/Dela.ai`.
@@ -133,13 +133,13 @@ Binance perpetual entry protection is submitted separately after fills. Pending 
 - Enter the exchange's native symbol: `BTCUSDT` on Binance and Bitget, `BTC-USDT` for OKX spot, or `BTC-USDT-SWAP` for OKX perpetuals. OKX perpetual quantities are contracts. Bitget spot market buys use quote-currency quantities when quote sizing is selected. For Exness, use the account instrument code after the prefix, such as `Exness:EURUSD` or `Exness:XAUUSD`; quantities are lots.
 - Enable trading for the current session, then review and confirm each trade; **Settings > Trade** can skip confirmation per action. A failed network request can have an unknown execution outcome. Refresh orders before submitting again.
 
-Credentials are stored separately from chart settings in `trading/accounts.json` beside `settings.json`. The directory uses mode `0700` and the file uses `0600` where supported by the operating system. The file contains plaintext credentials and is excluded from Dela.ai's configuration export and sync. Query results refresh on request; they are not a private-account WebSocket feed. The trading symbol is independent of the chart symbol.
+Credentials are stored separately from chart settings in `trading/accounts.json` beside `settings.json`. The directory uses mode `0700` and the file uses `0600` where supported by the operating system. The file contains plaintext credentials and is excluded from DelaTrader's configuration export and sync. Query results refresh on request; they are not a private-account WebSocket feed. The trading symbol is independent of the chart symbol.
 
 The exchange validates tick size, quantity precision, minimum notional, permissions, and account mode. Configure API read/trade permissions on the exchange. Use separate demo credentials for the demo environment. For Bitget, select Classic Account v2 or Unified Trading Account v3 to match the API key’s account. TP/SL submissions are separate exchange orders; inspect their results and cancel any remaining protection orders when appropriate.
 
-## Dela.ai vs. TradingView Desktop
+## DelaTrader vs. TradingView Desktop
 
-| Criterion | Dela.ai (v0.20.2) | TradingView Desktop (Free tier) |
+| Criterion | DelaTrader (v0.20.3) | TradingView Desktop (Free tier) |
 |---|---|---|
 | **Runtime & package size** | Native Go + MyGo binary (universal macOS DMG / Windows x64 and x86 ZIPs) | Electron / Chromium wrapper with larger footprint |
 | **Account & pricing** | MIT open-source, free, no login or API key for charting, no ads | Account required; paid plans unlock core charting limits |
@@ -158,12 +158,12 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/en/indicators-dark.webp" alt="Dela.ai dark mode: Bollinger Bands, RSI, and KDJ multi-pane indicators"></td>
-    <td width="50%"><img src="docs/screenshots/en/drawings-light.webp" alt="Dela.ai light mode: trend ray, support line, and long risk/reward position sizing"></td>
+    <td width="50%"><img src="docs/screenshots/en/indicators-dark.webp" alt="DelaTrader dark mode: Bollinger Bands, RSI, and KDJ multi-pane indicators"></td>
+    <td width="50%"><img src="docs/screenshots/en/drawings-light.webp" alt="DelaTrader light mode: trend ray, support line, and long risk/reward position sizing"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/en/settings-light.webp" alt="Dela.ai Scales and chart settings dialog"></td>
-    <td width="50%"><img src="docs/screenshots/en/indicators-list-dark.webp" alt="Dela.ai Indicators search, Pine Script import, and templates"></td>
+    <td width="50%"><img src="docs/screenshots/en/settings-light.webp" alt="DelaTrader Scales and chart settings dialog"></td>
+    <td width="50%"><img src="docs/screenshots/en/indicators-list-dark.webp" alt="DelaTrader Indicators search, Pine Script import, and templates"></td>
   </tr>
 </table>
 
@@ -171,11 +171,11 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 ## Download & Quick Start
 
-Download `v0.20.2` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
+Download `v0.20.3` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
 
-- **macOS 12+ (Apple Silicon and Intel)**: Download `Dela.ai-v0.20.2-macos-universal.dmg` and drag `Dela.ai.app` into **Applications** before opening.
-- **Windows 10 / 11 (x64)**: Download `Dela.ai-v0.20.2-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `Dela.ai.exe`.
-- **Windows 10 / 11 (x86, 32-bit)**: Download `Dela.ai-v0.20.2-windows-x86.zip`, extract to a user-writable folder, and launch `Dela.ai.exe`.
+- **macOS 12+ (Apple Silicon and Intel)**: Download `DelaTrader-v0.20.3-macos-universal.dmg` and drag `DelaTrader.app` into **Applications** before opening.
+- **Windows 10 / 11 (x64)**: Download `DelaTrader-v0.20.3-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `DelaTrader.exe`.
+- **Windows 10 / 11 (x86, 32-bit)**: Download `DelaTrader-v0.20.3-windows-x86.zip`, extract to a user-writable folder, and launch `DelaTrader.exe`.
 - **Language & self-updates**: Follows OS locale automatically (English or Simplified Chinese; switchable under **Settings › Canvas › Language**). Checks GitHub on startup and every 12 hours, applying Ed25519-verified binary delta patches via **Settings › About**.
 
 ### Build from Source
@@ -188,7 +188,7 @@ cd DelaTrades/work
 go test ./...
 
 # Windows (x64)
-go build -trimpath -ldflags="-H windowsgui -s -w" -o ../outputs/Dela.ai.exe .
+go build -trimpath -ldflags="-H windowsgui -s -w" -o ../outputs/DelaTrader.exe .
 
 # macOS (universal)
 go run github.com/egoist/mygo/cmd/mygo@v0.11.1 build -platform darwin/universal -skip-dmg
@@ -249,7 +249,7 @@ The remaining 30 built-ins (27 indicators and 3 strategies) are written in Pine 
 
 ### Custom Pine Script Folder & Scope
 
-Place `.pine` files in `%APPDATA%\Dela.ai\indicators` (Windows) or `~/Library/Application Support/Dela.ai/indicators` (macOS). Dela.ai watches the directory every 1.5s, writes parse/runtime diagnostics into `_status.json`, and ships an agent-friendly `README.md` inside the folder.
+Place `.pine` files in `%APPDATA%\Dela.ai\indicators` (Windows) or `~/Library/Application Support/Dela.ai/indicators` (macOS). DelaTrader watches the directory every 1.5s, writes parse/runtime diagnostics into `_status.json`, and ships an agent-friendly `README.md` inside the folder.
 
 - **Supported**: `indicator`/`study`, `strategy()` (`strategy.entry`, `strategy.close`, `strategy.close_all`, `strategy.exit`, `strategy.cancel`, `strategy.cancel_all`, sizing/commission/slippage/pyramiding with per-entry-ID lots, `strategy.*` metrics), `input.*`, `var`, `:=`, `if`/`for`/`while`/`switch`, user functions, user-defined types (`type`) and methods (`method`), `x[n]`, `ta.*`, `math.*`, `color.*`, `plot`, `hline`, `fill`, `bgcolor`, `plotshape`, `plotchar`, `plotarrow`, `array.*`, `label`, `line`, `box` (`new`, `delete`, `copy`, `get_*`, `set_*`, styles, extend, arrows, `max_*_count`), `linefill`, `chart.point`, and `request.security` on the chart's own symbol at longer intervals (lookahead, gaps and tuples included).
 - **Not yet supported**: `request.security` on other symbols or shorter intervals, `map`/`matrix`, string arrays, `enum`; `table` and `polyline` are skipped with a notice.
@@ -269,21 +269,21 @@ Place `.pine` files in `%APPDATA%\Dela.ai\indicators` (Windows) or `~/Library/Ap
 <details>
 <summary><b>Why do macOS Gatekeeper or Windows SmartScreen warn on first run?</b></summary>
 
-Dela.ai is an MIT-licensed personal project without commercial code-signing certificates. On macOS, drag `Dela.ai.app` into **Applications**, open **System Settings › Privacy & Security**, and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/Dela.ai.app`). On Windows, click **More info** then **Run anyway**.
+DelaTrader is an MIT-licensed personal project without commercial code-signing certificates. On macOS, drag `DelaTrader.app` into **Applications**, open **System Settings › Privacy & Security**, and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/DelaTrader.app`). On Windows, click **More info** then **Run anyway**.
 
 </details>
 
 <details>
 <summary><b>Why aren't candles loading behind a restricted network?</b></summary>
 
-Verify your browser can reach `https://data-api.binance.vision/api/v3/ping`. If blocked, enable your proxy's **System Proxy** and retry; Dela.ai reloads OS proxy settings automatically (PAC scripts are not supported; SOCKS proxy is macOS-only).
+Verify your browser can reach `https://data-api.binance.vision/api/v3/ping`. If blocked, enable your proxy's **System Proxy** and retry; DelaTrader reloads OS proxy settings automatically (PAC scripts are not supported; SOCKS proxy is macOS-only).
 
 </details>
 
 <details>
 <summary><b>"Too many requests" or "Too many visits" when switching symbols: will the exchange ban my IP?</b></summary>
 
-Switching a symbol sends 2–3 REST requests (symbol info, candles, and funding for a perpetual) and one WebSocket, far under the exchanges' limits (Binance 6000 weight a minute per IP, Bybit 600 requests per 5 seconds per IP). Once an exchange says too many (HTTP 429/418, Bybit's 10006, 10018 or 403 access too frequent), Dela.ai stops asking that exchange for as long as it asks, a minute at least and ten after Bybit's 403, and says so on the chart, so retries never turn a throttle into a ban. Bybit's Too many visits can also come from Bybit being busy as a whole rather than from this computer; it clears by itself.
+Switching a symbol sends 2–3 REST requests (symbol info, candles, and funding for a perpetual) and one WebSocket, far under the exchanges' limits (Binance 6000 weight a minute per IP, Bybit 600 requests per 5 seconds per IP). Once an exchange says too many (HTTP 429/418, Bybit's 10006, 10018 or 403 access too frequent), DelaTrader stops asking that exchange for as long as it asks, a minute at least and ten after Bybit's 403, and says so on the chart, so retries never turn a throttle into a ban. Bybit's Too many visits can also come from Bybit being busy as a whole rather than from this computer; it clears by itself.
 
 </details>
 
@@ -326,6 +326,6 @@ From the longest bar size the exchange has that divides them: Binance's 6 minute
 
 Built with [MyGo](https://github.com/egoist/mygo) and [coder/websocket](https://github.com/coder/websocket), using public market endpoints from Binance, Bybit, MEXC, Yahoo Finance, Eastmoney, and Tencent. Released under the [MIT License](LICENSE); third-party license notices are bundled in [`licenses/`](licenses/).
 
-Dela.ai is an independent project with no affiliation with TradingView, Binance, OKX, Bitget, Bybit, or MEXC.
+DelaTrader is an independent project with no affiliation with TradingView, Binance, OKX, Bitget, Bybit, or MEXC.
 
-**More MyGo apps by the same author**: [Mami](https://github.com/margbug01/mami) · [MySpotify](https://github.com/margbug01/MySpotify) · [MyShoes](https://github.com/margbug01/ShoesGUI) · [Dela.ai](https://github.com/atdela/DelaTrades)
+**More MyGo apps by the same author**: [Mami](https://github.com/margbug01/mami) · [MySpotify](https://github.com/margbug01/MySpotify) · [MyShoes](https://github.com/margbug01/ShoesGUI) · [DelaTrader](https://github.com/atdela/DelaTrades)

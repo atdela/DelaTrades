@@ -1,23 +1,23 @@
 package main
 
 // readmeEn is the indicators folder's README in English.
-const readmeEn = `# Dela.ai custom indicators
+const readmeEn = `# DelaTrader custom indicators
 
-The .pine files in this folder are Dela.ai's custom indicators, written in TradingView's Pine Script (most of v5 and v6; some of v4 runs too).
+The .pine files in this folder are DelaTrader's custom indicators, written in TradingView's Pine Script (most of v5 and v6; some of v4 runs too).
 
-- While Dela.ai is open it looks at this folder every 1.5 seconds. **A file newly put here is added to the chart on its own**; one already on the chart is worked out again as soon as its file changes.
+- While DelaTrader is open it looks at this folder every 1.5 seconds. **A file newly put here is added to the chart on its own**; one already on the chart is worked out again as soon as its file changes.
 - Indicators › Custom on the top bar makes new ones, imports one from the clipboard, edits and deletes them, and adds this folder's to the chart.
 - A mistake breaks nothing: the chart says which line is wrong, and the editor marks it.
 
 ## For agents
 
-When the user asks you to write an indicator for Dela.ai:
+When the user asks you to write an indicator for DelaTrader:
 
-1. One indicator to a file, in this folder, named .pine, in UTF-8. **The file's name is the indicator's identity in Dela.ai**: renaming it makes it another indicator (the one on the chart then reads "script file not found"). The name shown is indicator()'s first argument.
+1. One indicator to a file, in this folder, named .pine, in UTF-8. **The file's name is the indicator's identity in DelaTrader**: renaming it makes it another indicator (the one on the chart then reads "script file not found"). The name shown is indicator()'s first argument.
 2. Start with //@version=6, and have one line indicator("Name", overlay = true or false): overlay = true draws over the bars, false in a pane of its own under them.
-3. When done, wait 2 seconds and read _status.json in the same folder: one entry a file; when ok is false, error says which line and what is wrong; fix it and look again. warnings are what Dela.ai skips (label or line methods it does not support yet, say).
+3. When done, wait 2 seconds and read _status.json in the same folder: one entry a file; when ok is false, error says which line and what is wrong; fix it and look again. warnings are what DelaTrader skips (label or line methods it does not support yet, say).
 4. To change an indicator, change its file; for a new one, make a new file, and do not rename others' files.
-5. Write nothing outside this folder, and leave Dela.ai's settings alone.
+5. Write nothing outside this folder, and leave DelaTrader's settings alone.
 
 ## What works
 

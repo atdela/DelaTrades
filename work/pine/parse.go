@@ -304,9 +304,9 @@ func describe(t token) string {
 }
 
 var unsupportedWords = map[string]string{
-	"import": "Dela.ai 不支持 import 别的库",
-	"export": "Dela.ai 不支持 export（库）",
-	"enum":   "Dela.ai 不支持 enum",
+	"import": "DelaTrader 不支持 import 别的库",
+	"export": "DelaTrader 不支持 export（库）",
+	"enum":   "DelaTrader 不支持 enum",
 }
 
 // stmt parses a statement, from the parser's place in its line.
@@ -644,7 +644,7 @@ func (p *parser) typeDef(level int) (stmt, error) {
 		} else {
 			t := p.next()
 			if t.kind == tkIdent && p.isOp("<") {
-				return nil, errAt(t, "Dela.ai 不支持 %s（矩阵、map）", t.text)
+				return nil, errAt(t, "DelaTrader 不支持 %s（矩阵、map）", t.text)
 			}
 			f.typ = t.text
 			if t.kind != tkIdent {
@@ -795,7 +795,7 @@ func (p *parser) tupleDecl(level int) (stmt, error) {
 	}
 	p.next()
 	if p.isOp(":=") {
-		return nil, errAt(p.peek(), "Dela.ai 不支持用 := 给 [a, b] 赋值，请用 =")
+		return nil, errAt(p.peek(), "DelaTrader 不支持用 := 给 [a, b] 赋值，请用 =")
 	}
 	p.next()
 	x, err := p.valueExpr(level)
@@ -971,7 +971,7 @@ func (p *parser) primary() (expr, error) {
 			return nil, errAt(t, "这里不该出现 %s", t.text)
 		}
 		if strings.HasPrefix(t.text, "matrix.") || strings.HasPrefix(t.text, "map.") {
-			return nil, errAt(t, "Dela.ai 不支持 %s（矩阵、map）", t.text)
+			return nil, errAt(t, "DelaTrader 不支持 %s（矩阵、map）", t.text)
 		}
 		if t.text == "array.new" && p.isOp("<") { // array.new<int>(…) is array.new_int(…)
 			p.next()

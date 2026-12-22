@@ -1,7 +1,7 @@
 {
-  "name": "Dela.ai",
+  "name": "DelaTrader",
   "identifier": "dev.margbug.candle",
-  "version": "0.20.2",
+  "version": "0.20.3",
   "out": "../outputs",
   "icon": "assets/icon-macos.png",
   "resources": [

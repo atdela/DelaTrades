@@ -1,7 +1,7 @@
 //go:build signalbot
 
 // The signal bot (package signalbot), built from this package so its charts
-// are Dela.ai's own: go build -tags signalbot -o signalbot . Its files are in
+// are DelaTrader's own: go build -tags signalbot -o signalbot . Its files are in
 // ~/.config/openbar: telegram.token (0600), chat.json, coach.md, inbox/,
 // sent/ and log.jsonl.
 //
@@ -65,7 +65,7 @@ func main() {
 	b.Run(ctx)
 }
 
-// drawSignal draws bars in Dela.ai's dark theme, EMA20 and VWAP on them, and
+// drawSignal draws bars in DelaTrader's dark theme, EMA20 and VWAP on them, and
 // the signal's plan as a long or short position. Without a label it is the
 // chart as the signal came, the plan stretched to the right; with one, the
 // chart of how it went, the label over the plan.

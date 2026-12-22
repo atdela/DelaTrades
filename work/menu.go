@@ -8,7 +8,7 @@ import (
 	"candle/lang"
 )
 
-// setMenu gives Dela.ai a menu bar on macOS, in the language it shows, with
+// setMenu gives DelaTrader a menu bar on macOS, in the language it shows, with
 // the settings in the app menu; it is set again when the language changes.
 // Windows has none: the title bar is the app's own.
 //
@@ -47,19 +47,19 @@ func (a *application) setMenu() {
 		}
 	}
 	mygo.App.SetMenu(mygo.NewMenu([]*mygo.MenuItem{
-		{Label: "Dela.ai", Submenu: []*mygo.MenuItem{
-			{Role: mygo.RoleAbout, Label: lang.T("关于 Dela.ai")},
+		{Label: "DelaTrader", Submenu: []*mygo.MenuItem{
+			{Role: mygo.RoleAbout, Label: lang.T("关于 DelaTrader")},
 			{Label: lang.T("检查更新…"), Click: checkUpdate},
 			mygo.Separator(),
 			{Label: lang.T("设置…"), Accelerator: "CmdOrCtrl+,", Click: settings},
 			mygo.Separator(),
 			{Role: mygo.RoleServices, Label: lang.T("服务")},
 			mygo.Separator(),
-			{Role: mygo.RoleHide, Label: lang.T("隐藏 Dela.ai")},
+			{Role: mygo.RoleHide, Label: lang.T("隐藏 DelaTrader")},
 			{Role: mygo.RoleHideOthers, Label: lang.T("隐藏其他")},
 			{Role: mygo.RoleUnhide, Label: lang.T("全部显示")},
 			mygo.Separator(),
-			{Role: mygo.RoleQuit, Label: lang.T("退出 Dela.ai")},
+			{Role: mygo.RoleQuit, Label: lang.T("退出 DelaTrader")},
 		}},
 		{Label: lang.T("显示"), Submenu: []*mygo.MenuItem{
 			{Label: lang.T("放大"), Accelerator: "CmdOrCtrl+=", Click: zoom(1)},

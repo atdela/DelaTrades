@@ -40,7 +40,7 @@ type Script struct {
 	MaxPolylines int
 	IsStrategy   bool
 	Strategy     StrategyConfig
-	Warnings     []*Error // what Dela.ai skips
+	Warnings     []*Error // what DelaTrader skips
 
 	late              func() *Script
 	globalTail        bool
@@ -323,7 +323,7 @@ const loopLimit = 200_000
 
 func (m *Machine) loop(n int) {
 	if n >= loopLimit {
-		panic(&RunError{Bar: m.i, Msg: lang.F("循环跑了 %d 次还没停，Dela.ai 把它停下了", loopLimit)})
+		panic(&RunError{Bar: m.i, Msg: lang.F("循环跑了 %d 次还没停，DelaTrader 把它停下了", loopLimit)})
 	}
 }
 

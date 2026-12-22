@@ -158,7 +158,7 @@ plot(close)
 	}
 }
 
-// runtime.* and log.* other than Dela.ai's, or without their text, do not
+// runtime.* and log.* other than DelaTrader's, or without their text, do not
 // compile.
 func TestRuntimeAndLogCompileErrors(t *testing.T) {
 	for src, want := range map[string]string{

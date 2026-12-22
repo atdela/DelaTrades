@@ -365,7 +365,7 @@ func TestMonoColors(t *testing.T) {
 	}
 }
 
-// Candle's folder becomes Dela.ai's, once; one Dela.ai has already is kept.
+// Candle's folder becomes DelaTrader's data folder (Dela.ai), once; one Dela.ai has already is kept.
 func TestAppDirMovesCandles(t *testing.T) {
 	base := t.TempDir()
 	if got := appDir(base); got != filepath.Join(base, "Dela.ai") {

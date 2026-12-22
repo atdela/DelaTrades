@@ -668,7 +668,7 @@ func TestAlertsFire(t *testing.T) {
 	a.checkAlerts("ETHUSDT", 99)
 	a.checkAlerts("ETHUSDT", 100) // up through 100
 	fired(1)
-	if a.set.Alerts[0].Active || len(desk) != 1 || !strings.HasPrefix(desk[0], "Dela.ai 价格警报|警报触发：ETHUSDT 上穿 100.") {
+	if a.set.Alerts[0].Active || len(desk) != 1 || !strings.HasPrefix(desk[0], "DelaTrader 价格警报|警报触发：ETHUSDT 上穿 100.") {
 		t.Fatalf("once fired: %+v, desktop %v", a.set.Alerts[0], desk)
 	}
 	a.checkAlerts("ETHUSDT", 94) // down through 95
