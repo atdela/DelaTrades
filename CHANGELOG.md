@@ -2,6 +2,10 @@
 
 应用里「设置 › 关于」显示的更新说明来自这里对应版本的一节；发版前先写好，`mygo build` 找不到这一节会停下。
 
+## 0.20.4
+
+- Fixed Exness charts not loading older history. Session-based symbols such as XAUUSD trade fewer bars per day than the page size, so the first page looked short and was treated as the start of the data. The first page now asks a wider candle window and keeps the newest bars, and a short older page is no longer treated as the start. Intraday days are assembled from short pages instead of being dropped as incomplete.
+
 ## 0.20.3
 
 - Renamed the app, executable, macOS bundle and Windows release assets to DelaTrader (`DelaTrader.app` / `DelaTrader` on macOS, `DelaTrader.exe` on Windows). `CFBundleIdentifier` remains `dev.margbug.candle`; settings/data remain in the `Dela.ai` folder so existing settings and history are preserved. `Dela.ai` / `trade.dela.ai` remains the brand, site and domain.
