@@ -80,6 +80,16 @@ var exnessPeriods = map[string]int64{
 // symbol fill a short first page with older bars instead of stopping early.
 const exnessWindowBars = 1000
 
+// exnessPageWindow caps a one-request window. Exness answers HTTP 500 to a
+// 1000-month request, whose range reaches back before its history; 400
+// months still fills any page and keeps the request inside its data.
+func exnessPageWindow(tf string, window int64) int64 {
+	if tf == "MN" && window > 400 {
+		return 400
+	}
+	return window
+}
+
 // IsExness is whether Dela.ai's name for a market is one of Exness's:
 // "Exness:EURUSD".
 func IsExness(id string) bool { return strings.HasPrefix(id, exnessPrefix) }
@@ -473,7 +483,7 @@ func (e *Exness) Klines(ctx context.Context, symbol, interval string, end int64,
 	// periods and the page stops early with older history still available.
 	// Ask a full window and keep the newest bars instead.
 	if end == 0 && len(bars) > 0 && len(bars) < limit && limit < exnessWindowBars {
-		if wide, werr := e.candlesWindow(ctx, code, tf, period, exnessWindowBars); werr == nil && len(wide) > 0 {
+		if wide, werr := e.candlesWindow(ctx, code, tf, period, exnessPageWindow(tf, exnessWindowBars)); werr == nil && len(wide) > 0 {
 			return wide[max(len(wide)-limit, 0):], nil
 		}
 	}
@@ -487,7 +497,14 @@ func (e *Exness) candles(ctx context.Context, code, tf string, period int64, end
 		"price_type": {"bid"},
 	}
 	if end > 0 {
-		start := time.UnixMilli(end).Add(-time.Duration(count-1) * time.Duration(period) * time.Millisecond)
+		window := int64(count)
+		if tf == "MN" && window > 400 {
+			// Exness answers HTTP 500 to a 1000-month request: the range
+			// reaches back before its history and the monthly bars are not
+			// worth the extra request. 400 months still fills any page.
+			window = 400
+		}
+		start := time.UnixMilli(end).Add(-time.Duration(window-1) * time.Duration(period) * time.Millisecond)
 		endAt := time.UnixMilli(end).Add(time.Duration(period) * time.Millisecond)
 		from, to := start.UnixMilli(), endAt.UnixMilli()
 		q.Set("from", time.UnixMilli(from).UTC().Format(time.RFC3339Nano))
