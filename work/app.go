@@ -792,7 +792,7 @@ func (a *application) feed(ctx context.Context, f *sharedFeed, feed market.Feed,
 				a.err = shorten(errText(err), 160)
 				return
 			}
-			a.feedPage, a.bars, a.atStart = page, page.bars, len(bars) < firstPageBars
+			a.feedPage, a.bars, a.atStart = page, page.bars, len(bars) == 0
 			a.historyChanged()
 			if a.cell == a.activeCell() {
 				a.strategySignalHook()
@@ -993,10 +993,13 @@ func (a *application) olderCame(got []market.Bar, err error) {
 		a.olderFailed = time.Now()
 		return
 	}
-	a.atStart = len(got) < fullPageBars
 	if len(a.bars) > 0 {
 		got = got[:sort.Search(len(got), func(i int) bool { return got[i].T >= a.bars[0].T })]
 	}
+	// A short page is not the start of the data: XAUUSD trades ~15 hours a
+	// day, so a 1000-bar page can hold fewer bars and still have earlier
+	// days. Only an empty page (after the cut) means the feed began.
+	a.atStart = len(got) == 0
 	if len(got) == 0 {
 		return
 	}

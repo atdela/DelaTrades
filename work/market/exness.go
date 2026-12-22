@@ -75,6 +75,11 @@ var exnessPeriods = map[string]int64{
 	"1w": 604_800_000, "1M": 2_592_000_000, // a month is grouped, not sampled 1:1
 }
 
+// exnessWindowBars is the widest range Exness accepts in one candle request:
+// about a thousand periods. Asking a whole window lets a session-based
+// symbol fill a short first page with older bars instead of stopping early.
+const exnessWindowBars = 1000
+
 // IsExness is whether Dela.ai's name for a market is one of Exness's:
 // "Exness:EURUSD".
 func IsExness(id string) bool { return strings.HasPrefix(id, exnessPrefix) }
@@ -463,6 +468,15 @@ func (e *Exness) Klines(ctx context.Context, symbol, interval string, end int64,
 	if err != nil {
 		return nil, err
 	}
+	// A short first page is not the start of the data: XAUUSD trades about
+	// fifteen hours a day, so three hundred bars do not fit in three hundred
+	// periods and the page stops early with older history still available.
+	// Ask a full window and keep the newest bars instead.
+	if end == 0 && len(bars) > 0 && len(bars) < limit && limit < exnessWindowBars {
+		if wide, werr := e.candlesWindow(ctx, code, tf, period, exnessWindowBars); werr == nil && len(wide) > 0 {
+			return wide[max(len(wide)-limit, 0):], nil
+		}
+	}
 	return bars[max(len(bars)-limit, 0):], nil
 }
 
@@ -485,6 +499,12 @@ func (e *Exness) candles(ctx context.Context, code, tf string, period int64, end
 		q.Set("from", from.Format(time.RFC3339Nano))
 		q.Set("count", strconv.Itoa(count))
 	}
+	return e.candlesQuery(ctx, code, tf, q)
+}
+
+// candlesQuery signs and sends a candle request built by candles, and parses
+// the answer.
+func (e *Exness) candlesQuery(ctx context.Context, code, tf string, q url.Values) ([]Bar, error) {
 	point, err := e.accessPoint(ctx)
 	if err != nil {
 		return nil, err
@@ -496,6 +516,21 @@ func (e *Exness) candles(ctx context.Context, code, tf string, period int64, end
 	}
 	_ = point
 	return parseExnessCandles(body)
+}
+
+// candlesWindow asks for the most recent window periods, ending now, and
+// returns every bar in it. Klines uses it to fill a first page that would
+// otherwise be short because the instrument trades only part of each day.
+func (e *Exness) candlesWindow(ctx context.Context, code, tf string, period, window int64) ([]Bar, error) {
+	now := time.Now().UTC()
+	q := url.Values{
+		"instrument": {code},
+		"timeframe":  {tf},
+		"price_type": {"bid"},
+	}
+	q.Set("from", now.Add(-time.Duration(window-1)*time.Duration(period)*time.Millisecond).Format(time.RFC3339Nano))
+	q.Set("to", now.Add(time.Duration(period)*time.Millisecond).Format(time.RFC3339Nano))
+	return e.candlesQuery(ctx, code, tf, q)
 }
 
 type exnessCandle struct {

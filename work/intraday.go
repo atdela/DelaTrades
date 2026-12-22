@@ -224,19 +224,28 @@ func barsIn(ctx context.Context, feed market.Feed, sym, iv string, from, open, t
 	if to > time.Now().UnixMilli() {
 		end = 0 // the day is still on
 	}
-	for range 4 {
+	// Page back until the day's open or the feed runs out. A short page is not
+	// the end of the history: XAUUSD trades about fifteen hours a day, so a
+	// day can hold fewer than a thousand minutes and still have earlier days.
+	// Stop only when a page adds nothing older.
+	lastOldest := int64(0)
+	for page := 0; page < 16; page++ {
 		got, err := feed.Klines(ctx, sym, iv, end, 1000)
 		if err != nil {
 			return nil, false, err
 		}
+		if len(got) == 0 {
+			break
+		}
 		bars = append(got, bars...)
-		if len(got) > 0 && got[0].T <= open {
+		if got[0].T <= open {
 			whole = true
 			break
 		}
-		if len(got) < 1000 {
+		if got[0].T == lastOldest {
 			break
 		}
+		lastOldest = got[0].T
 		end = got[0].T - 1
 	}
 	out := bars[:0]

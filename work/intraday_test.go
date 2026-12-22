@@ -77,6 +77,52 @@ func TestDayBars(t *testing.T) {
 	}
 }
 
+// windowFeed answers only the bars inside the last limit periods, as the
+// Exness API does, so a session with fewer minutes than a page shows up.
+type windowFeed struct {
+	market.Feed
+	bars   map[string][]market.Bar
+	period map[string]int64
+}
+
+func (f *windowFeed) Klines(_ context.Context, _, iv string, end int64, limit int) ([]market.Bar, error) {
+	all := f.bars[iv]
+	if end <= 0 {
+		return all, nil
+	}
+	p := f.period[iv]
+	lo := end - int64(limit)*p
+	all = all[sort.Search(len(all), func(i int) bool { return all[i].T > lo }):]
+	return all[:sort.Search(len(all), func(i int) bool { return all[i].T > end })], nil
+}
+
+// A session that trades fewer minutes than a page must still be assembled
+// from earlier pages, not dropped as "not whole".
+func TestDayBarsSessionShortPage(t *testing.T) {
+	day := time.Date(2026, 12, 18, 0, 0, 0, 0, time.UTC).UnixMilli()
+	const perDay = 878 // 07:20–21:57 UTC: less than a 1000-minute page
+	first := int64(7*3600_000 + 20*60_000)
+	var all []market.Bar
+	for d := -2; d <= 0; d++ {
+		base := day + int64(d)*86_400_000
+		for i := 0; i < perDay; i++ {
+			all = append(all, market.Bar{T: base + first + int64(i)*60_000, O: 1, H: 1, L: 1, C: 1, V: 1})
+		}
+	}
+	sort.Slice(all, func(i, j int) bool { return all[i].T < all[j].T })
+	f := &windowFeed{
+		bars:   map[string][]market.Bar{"1m": all},
+		period: map[string]int64{"1m": 60_000},
+	}
+	got, iv, err := dayBars(context.Background(), f, "XAUUSD", day, day, day+86_400_000)
+	if err != nil || iv != "1m" || len(got) != perDay {
+		t.Fatalf("session day: %d bars of %q, want %d: %v", len(got), iv, perDay, err)
+	}
+	if got[0].T != day+first || got[len(got)-1].T != day+first+int64(perDay-1)*60_000 {
+		t.Fatalf("session day range: %v..%v", time.UnixMilli(got[0].T), time.UnixMilli(got[len(got)-1].T))
+	}
+}
+
 // dailyApp is BTC's days, the minutes of each to be filled by fillMinutes.
 func dailyApp(t *testing.T) (*application, *ui.Tester) {
 	a := testApp()
