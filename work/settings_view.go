@@ -851,6 +851,34 @@ func (a *application) tradePage(t *ui.Theme, k palette) {
 		})
 	})
 
+	section(t, "警报通知")
+	sectionNote(t, "Telegram 和 LarkSuite 接收价格警报。开启后，新建警报时可选择发送到哪些渠道；未配置的渠道会在发送时提示。")
+	a.checkRow(&a.set.AlertTelegram, "Telegram", nil)
+	row("Telegram Bot", func() {
+		v := ui.NewSignal(a.set.AlertTelegramBotToken)
+		ui.TextInput(v).OnChange(func() { a.set.AlertTelegramBotToken = v.Peek(); a.clearAlertChannelErrors("telegram") }).
+			Placeholder("123456:ABC...").Key("alert-telegram-token").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).
+			Label(lang.T("Bot token"))
+	})
+	row("Telegram Chat", func() {
+		v := ui.NewSignal(a.set.AlertTelegramChatID)
+		ui.TextInput(v).OnChange(func() { a.set.AlertTelegramChatID = v.Peek(); a.clearAlertChannelErrors("telegram") }).
+			Placeholder("-1001234567890").Key("alert-telegram-chat").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).
+			Label(lang.T("Chat ID"))
+	})
+	a.checkRow(&a.set.AlertLark, "LarkSuite", nil)
+	row("Lark Webhook", func() {
+		v := ui.NewSignal(a.set.AlertLarkWebhook)
+		ui.TextInput(v).OnChange(func() { a.set.AlertLarkWebhook = v.Peek(); a.clearAlertChannelErrors("lark") }).
+			Placeholder("https://").Key("alert-lark-webhook").
+			Style(s.Grow(1), s.MinWidth(0), s.Height(32), s.FontSize(13), s.Background(k.field)).
+			Label(lang.T("Webhook 地址"))
+	})
+	ui.Text(lang.T("Telegram：@BotFather 取得 token，先给机器人发送 /start 再获取 chat ID。LarkSuite：在群里添加自定义机器人/接收网关，复制 webhook 地址。")).
+		Style(s.FontSize(12), s.TextColor(t.TextMuted), s.Padding(2, 0, 0, 162))
+
 }
 
 // tradingUIPage edits the order-ticket layouts. The layout controls which

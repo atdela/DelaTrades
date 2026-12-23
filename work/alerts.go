@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"cmp"
 	"encoding/json"
 	"errors"
@@ -47,6 +48,10 @@ type priceAlert struct {
 	NoDesktop   bool    `json:"noDesktop,omitempty"`
 	Webhook     string  `json:"webhook,omitempty"`
 	WebhookErr  string  `json:"webhookErr,omitempty"` // why the last POST failed
+	Telegram    bool    `json:"telegram,omitempty"`
+	Lark        bool    `json:"lark,omitempty"`
+	TelegramErr string  `json:"telegramErr,omitempty"` // why the last Telegram POST failed
+	LarkErr     string  `json:"larkErr,omitempty"`     // why the last Lark POST failed
 	ExpiresAt   int64   `json:"expiresAt,omitempty"`
 	Once        bool    `json:"once"`
 	Active      bool    `json:"active"`
@@ -199,6 +204,7 @@ func (a *application) fireAlert(al priceAlert, close float64, barT int64, script
 			a.post(func() { a.webhookSent(id, err) })
 		})
 	}
+	a.sendAlertChannels(al, cmp.Or(msg, text))
 }
 
 // alertPlaceholders are what a message may hold, TradingView's, for the
@@ -285,6 +291,208 @@ func (a *application) webhookSent(id int64, err error) {
 	if a.set.Alerts[i].WebhookErr != why {
 		a.set.Alerts[i].WebhookErr = why
 		a.save()
+	}
+}
+
+// telegramAPIBase is Telegram's Bot API root; tests point it at a fake server.
+var telegramAPIBase = "https://api.telegram.org"
+
+// alertHTTP is the client for alert webhook posts: the app's shared client
+// when set, else a bounded default.
+func (a *application) alertHTTP() *http.Client {
+	if a.webhookHTTP != nil {
+		return a.webhookHTTP
+	}
+	return &http.Client{Timeout: 10 * time.Second}
+}
+
+func (a *application) telegramConfigured() bool {
+	return strings.TrimSpace(a.set.AlertTelegramBotToken) != "" && strings.TrimSpace(a.set.AlertTelegramChatID) != ""
+}
+
+func (a *application) larkConfigured() bool {
+	return strings.TrimSpace(a.set.AlertLarkWebhook) != ""
+}
+
+// sendAlertChannels delivers the alert to the per-alert Telegram/Lark
+// destinations. Missing configuration is recorded, never silently dropped.
+func (a *application) sendAlertChannels(al priceAlert, msg string) {
+	if al.Telegram {
+		if !a.telegramConfigured() {
+			a.alertChannelSent(al.ID, "telegram", errors.New(lang.T("Telegram 尚未配置 Bot token/chat ID")))
+			return
+		}
+		token, chat, body := a.set.AlertTelegramBotToken, a.set.AlertTelegramChatID, truncateRunes(msg, 4096)
+		id, client := al.ID, a.alertHTTP()
+		a.spawn(func() {
+			err := sendTelegram(client, token, chat, body)
+			a.post(func() { a.alertChannelSent(id, "telegram", err) })
+		})
+	}
+	if al.Lark {
+		if !a.larkConfigured() {
+			a.alertChannelSent(al.ID, "lark", errors.New(lang.T("LarkSuite 尚未配置 Webhook 地址")))
+			return
+		}
+		hook, body := a.set.AlertLarkWebhook, truncateRunes(msg, 4000)
+		id, client := al.ID, a.alertHTTP()
+		a.spawn(func() {
+			err := sendLark(client, hook, body)
+			a.post(func() { a.alertChannelSent(id, "lark", err) })
+		})
+	}
+}
+
+// sendTelegram posts msg to a Telegram chat via the Bot API. The token stays
+// out of returned errors.
+func sendTelegram(client *http.Client, token, chat, text string) error {
+	body, err := json.Marshal(map[string]string{"chat_id": chat, "text": text})
+	if err != nil {
+		return err
+	}
+	req, err := http.NewRequest(http.MethodPost, telegramAPIBase+"/bot"+token+"/sendMessage", bytes.NewReader(body))
+	if err != nil {
+		return redactErr(err, token)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := client.Do(req)
+	if err != nil {
+		if ue := (*url.Error)(nil); errors.As(err, &ue) {
+			return ue.Err // without the URL, which holds the token
+		}
+		return redactErr(err, token)
+	}
+	defer resp.Body.Close()
+	var r struct {
+		OK          bool   `json:"ok"`
+		Description string `json:"description"`
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&r); err != nil {
+		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
+			return nil
+		}
+		return errors.New("telegram HTTP " + resp.Status)
+	}
+	if !r.OK {
+		return errors.New("telegram: " + r.Description)
+	}
+	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		return errors.New("telegram HTTP " + resp.Status)
+	}
+	return nil
+}
+
+// sendLark posts msg to a LarkSuite/Feishu group webhook as a text message.
+func sendLark(client *http.Client, hook, text string) error {
+	body, err := json.Marshal(map[string]any{
+		"msg_type": "text",
+		"content":  map[string]string{"text": text},
+	})
+	if err != nil {
+		return err
+	}
+	resp, err := client.Post(hook, "application/json; charset=utf-8", bytes.NewReader(body))
+	if err != nil {
+		if ue := (*url.Error)(nil); errors.As(err, &ue) {
+			return ue.Err // without the webhook URL
+		}
+		return redactErr(err, hook)
+	}
+	defer resp.Body.Close()
+	var r struct {
+		Code int    `json:"code"`
+		Msg  string `json:"msg"`
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&r); err != nil {
+		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
+			return nil
+		}
+		return errors.New("lark HTTP " + resp.Status)
+	}
+	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		return errors.New("lark HTTP " + resp.Status)
+	}
+	if r.Code != 0 {
+		return errors.New("lark: " + r.Msg)
+	}
+	return nil
+}
+
+// truncateRunes shortens s to n runes, keeping an ellipsis if it cuts.
+func truncateRunes(s string, n int) string {
+	r := []rune(s)
+	if len(r) <= n {
+		return s
+	}
+	if n <= 1 {
+		return string(r[:n])
+	}
+	return string(r[:n-1]) + "…"
+}
+
+// redactErr replaces secrets in an error message so tokens/webhook URLs do
+// not end up in alerts, logs or the UI.
+func redactErr(err error, secrets ...string) error {
+	if err == nil {
+		return nil
+	}
+	msg := err.Error()
+	for _, s := range secrets {
+		if s != "" {
+			msg = strings.ReplaceAll(msg, s, "[redacted]")
+		}
+	}
+	return errors.New(msg)
+}
+
+// clearAlertChannelErrors drops stale delivery errors for one channel after
+// its token/webhook changes, so the next send retests it.
+func (a *application) clearAlertChannelErrors(channel string) {
+	for i := range a.set.Alerts {
+		al := &a.set.Alerts[i]
+		switch channel {
+		case "telegram":
+			if al.Telegram {
+				al.TelegramErr = ""
+			}
+		case "lark":
+			if al.Lark {
+				al.LarkErr = ""
+			}
+		}
+	}
+	a.save()
+}
+
+// alertChannelSent records how alert id's Telegram/Lark POST went, and says
+// when it failed. The error is kept on the alert so the list can show it.
+func (a *application) alertChannelSent(id int64, channel string, err error) {
+	i := slices.IndexFunc(a.set.Alerts, func(al priceAlert) bool { return al.ID == id })
+	if i < 0 {
+		return
+	}
+	al := &a.set.Alerts[i]
+	var dst *string
+	name := "Telegram"
+	switch channel {
+	case "telegram":
+		dst = &al.TelegramErr
+	case "lark":
+		dst = &al.LarkErr
+		name = "LarkSuite"
+	default:
+		return
+	}
+	why := ""
+	if err != nil {
+		why = err.Error()
+	}
+	if *dst != why {
+		*dst = why
+		a.save()
+		if why != "" {
+			a.notify(lang.F("%s 警报没发出去：%s", name, why), "")
+		}
 	}
 }
 
@@ -610,6 +818,7 @@ type alertForm struct {
 	repeat                            bool // fires every time, not once
 	noToast, noDesktop, hook          bool
 	webhook                           string
+	telegram, lark                    bool
 	expiry                            string // a key of alertExpiries, or "keep" the alert's own
 	editID                            int64
 	err                               string
@@ -625,6 +834,10 @@ var alertExpiryDays = map[string]int{"1d": 1, "7d": 7, "30d": 30}
 func (f *alertForm) fill(al *priceAlert, now time.Time) bool {
 	al.Note, al.Once = strings.TrimSpace(f.note), !f.repeat
 	al.NoToast, al.NoDesktop = f.noToast, f.noDesktop
+	al.Telegram, al.Lark = f.telegram, f.lark
+	// Editing (or re-saving) an alert retests its channels: clear stale
+	// delivery errors so the list does not keep a failure that is fixed.
+	al.TelegramErr, al.LarkErr = "", ""
 	hook := ""
 	if f.hook {
 		hook = strings.TrimSpace(f.webhook)
@@ -660,7 +873,8 @@ func (a *application) openAlerts(price float64) {
 	a.alertsOpen = true
 	f := a.af
 	a.af = alertForm{symbol: a.symbol, target: "price", cond: cmp.Or(f.cond, "cross"), repeat: f.repeat, price: text, focus: true,
-		noToast: f.noToast, noDesktop: f.noDesktop, hook: f.hook, webhook: f.webhook}
+		noToast: f.noToast, noDesktop: f.noDesktop, hook: f.hook, webhook: f.webhook,
+		telegram: a.set.AlertTelegram && a.telegramConfigured(), lark: a.set.AlertLark && a.larkConfigured()}
 }
 
 // editAlert opens the alerts with al in the form, to change.
@@ -669,7 +883,7 @@ func (a *application) editAlert(al priceAlert) {
 	f := a.af
 	a.af = alertForm{symbol: al.Symbol, target: "price", cond: cmp.Or(al.Cond, "cross"), repeat: !al.Once, note: al.Note,
 		noToast: al.NoToast, noDesktop: al.NoDesktop, hook: al.Webhook != "", webhook: cmp.Or(al.Webhook, f.webhook),
-		editID: al.ID, focus: true}
+		telegram: al.Telegram, lark: al.Lark, editID: al.ID, focus: true}
 	if al.ExpiresAt > 0 {
 		a.af.expiry = "keep"
 	}
@@ -975,6 +1189,17 @@ func (a *application) alertFormView(t *ui.Theme, k palette, f *alertForm) {
 					Label(lang.T("Webhook 地址"))
 			})
 		})
+		ui.Row().Style(mygostyle.Width(mygostyle.Fill), mygostyle.Height(32), mygostyle.Gap(12), mygostyle.Align(mygostyle.Center)).Children(func() {
+			formLabel(t, "发送")
+			tgValue := ui.NewSignal(f.telegram)
+			ui.Checkbox(tgValue, "Telegram").OnChange(func() { f.telegram = tgValue.Peek() }).Key("alert-telegram").Style(mygostyle.NoShrink(true))
+			larkValue := ui.NewSignal(f.lark)
+			ui.Checkbox(larkValue, "LarkSuite").OnChange(func() { f.lark = larkValue.Peek() }).Key("alert-lark").Style(mygostyle.NoShrink(true))
+			if !a.telegramConfigured() || !a.larkConfigured() {
+				ui.Text(lang.T("未配置的渠道会在发送失败时提示；设置 > 交易 > 警报通知。")).
+					Style(mygostyle.FontSize(11), mygostyle.TextColor(t.TextMuted), mygostyle.MinWidth(0), mygostyle.Shrink(1))
+			}
+		})
 		ui.Row().Style(mygostyle.Width(mygostyle.Fill), mygostyle.Height(32), mygostyle.Gap(10), mygostyle.Align(mygostyle.Center)).Children(func() {
 			message := modelValue(a, func() string { return f.err })
 			ui.Show(func() bool { return message.Get() != "" }, func() {
@@ -1195,12 +1420,24 @@ func (a *application) alertRow(t *ui.Theme, k palette, al priceAlert) {
 			if al.WebhookErr != "" {
 				spans = append(spans, ui.Span{Text: " · " + lang.F("Webhook 失败：%s", al.WebhookErr), Style: mygostyle.Of(mygostyle.FontSize(11), mygostyle.TextColor(k.down))})
 			}
+			if al.TelegramErr != "" {
+				spans = append(spans, ui.Span{Text: " · " + lang.F("Telegram 失败：%s", al.TelegramErr), Style: mygostyle.Of(mygostyle.FontSize(11), mygostyle.TextColor(k.down))})
+			}
+			if al.LarkErr != "" {
+				spans = append(spans, ui.Span{Text: " · " + lang.F("LarkSuite 失败：%s", al.LarkErr), Style: mygostyle.Of(mygostyle.FontSize(11), mygostyle.TextColor(k.down))})
+			}
 			rest := ""
 			if al.ExpiresAt > 0 {
 				rest += " · " + lang.F("到 %s 为止", a.alertTime(al.ExpiresAt))
 			}
 			if al.Webhook != "" && al.WebhookErr == "" {
 				rest += " · Webhook"
+			}
+			if al.Telegram && al.TelegramErr == "" {
+				rest += " · Telegram"
+			}
+			if al.Lark && al.LarkErr == "" {
+				rest += " · LarkSuite"
 			}
 			if al.Note != "" {
 				rest += " · " + strings.Join(strings.Fields(al.Note), " ")

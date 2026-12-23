@@ -125,6 +125,14 @@ type settings struct {
 	CustomIntervals []string `json:",omitempty"`
 	// Alerts are the price alerts, of every market: see alerts.go.
 	Alerts []priceAlert `json:",omitempty"`
+	// AlertChannels are the Telegram and LarkSuite destinations for price
+	// alerts. The per-alert Telegram/Lark flags choose which alerts go; an
+	// empty token/chat/webhook means that channel is not configured.
+	AlertTelegramBotToken string `json:",omitempty"`
+	AlertTelegramChatID   string `json:",omitempty"`
+	AlertLarkWebhook      string `json:",omitempty"`
+	AlertTelegram         bool   `json:",omitempty"`
+	AlertLark             bool   `json:",omitempty"`
 	// Oanda is the user's OANDA account: its token and account, and whether
 	// it is the live one. Its markets' bars and prices come with them.
 	Oanda oandaSettings `json:",omitempty"`

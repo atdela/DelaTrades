@@ -2,6 +2,10 @@
 
 应用里「设置 › 关于」显示的更新说明来自这里对应版本的一节；发版前先写好，`mygo build` 找不到这一节会停下。
 
+## 0.20.7
+
+- 新增 Telegram 与 LarkSuite 警报推送：设置 › 交易 › 警报通知 可填 Bot token/chat ID 或 Lark webhook；每条警报可勾选发送渠道，失败提示、超长截断与密钥脱敏均已处理；新增渠道测试与英文串。
+
 ## 0.20.6
 
 - 新增 24 个 Pine 指标：ALMA、SWMA、STDEV、VARIANCE、MEAN DEV、MEDIAN、PERCENT RANK、HIGHEST、LOWEST、BARS SINCE HIGHEST/LOWEST、RANGE、CHANGE、MOMENTUM、STOCHASTIC、CORRELATION、TRUE RANGE、BBW、KCW、CMO、TSI、ACCUMULATION/DISTRIBUTION、NVI、PVI；指标总数从 50 增至 74。新增指标运行/目录测试，英文模式的指标名与输入不再显示中文；参数为空的指标不会触发参数变更重算。
