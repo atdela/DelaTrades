@@ -1,0 +1,6 @@
+//@version=6
+indicator("Momentum", "MOMENTUM", precision = 4)
+length = input.int(10, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.mom(src, length), "MOM", color = #2962ff)
+hline(0, "Zero", color = #787B86)

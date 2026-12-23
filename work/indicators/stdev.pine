@@ -1,0 +1,6 @@
+//@version=6
+indicator("Standard Deviation", "STDEV", precision = 2)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.stdev(src, length, true), "STDEV", color = #ff9800)
+hline(0, "Zero", color = #787B86)

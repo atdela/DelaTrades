@@ -1,0 +1,6 @@
+//@version=6
+indicator("Variance", "VARIANCE", precision = 4)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.variance(src, length, true), "VARIANCE", color = #ff9800)
+hline(0, "Zero", color = #787B86)

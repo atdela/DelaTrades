@@ -248,6 +248,13 @@ func TestSeriesUpdatesOnlyTheTail(t *testing.T) {
 			t.Fatalf("%s: another market began at %d", ind.Kind, s.from)
 		}
 		p := append([]float64(nil), ind.Params...)
+		if len(p) == 0 {
+			// A parameterless indicator has nothing to change; the test only
+			// needs to move on to the next kind.
+			bars = bars[:len(bars)-2]
+			bars = bars[1000:]
+			continue
+		}
 		p[0]++
 		s.update(k, p, "", bars, 2, pine.Env{}, "", nil)
 		if s.from != 0 {

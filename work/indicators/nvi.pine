@@ -1,0 +1,8 @@
+//@version=6
+indicator("Negative Volume Index", "NEGATIVE VOLUME INDEX", precision = 2)
+var float nvi = 100.0
+chg = close - (na(close[1]) ? close : close[1])
+base = na(close[1]) or close[1] == 0.0 ? close : close[1]
+nvi := na(nvi[1]) ? 100.0 : (volume < volume[1] ? nvi[1] * (1.0 + chg / base) : nvi[1])
+plot(nvi, "NVI", color = #2962ff)
+hline(100, "100", color = #787B86)

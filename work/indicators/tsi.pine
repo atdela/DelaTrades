@@ -1,0 +1,12 @@
+//@version=6
+indicator("True Strength Index", "TSI", precision = 2)
+length = input.int(25, "Length", minval = 1)
+smooth = input.int(13, "Smooth", minval = 1)
+src = input.source(close, "Source")
+chg = src - src[1]
+num = ta.rma(ta.rma(chg, length), smooth)
+den = ta.rma(ta.rma(math.abs(chg), length), smooth)
+plot(den == 0.0 ? 0.0 : 100.0 * num / den, "TSI", color = #7e57c2)
+hline(50, "Middle", color = #787B86)
+hline(100, "Overbought", color = #787B86)
+hline(-100, "Oversold", color = #787B86)

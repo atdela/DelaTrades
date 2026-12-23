@@ -1,0 +1,5 @@
+//@version=6
+indicator("Range", "RANGE", precision = 2)
+length = input.int(20, "Length", minval = 1)
+plot(ta.highest(high, length) - ta.lowest(low, length), "RANGE", color = #ff9800)
+hline(0, "Zero", color = #787B86)

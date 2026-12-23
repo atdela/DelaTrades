@@ -1,0 +1,7 @@
+//@version=6
+indicator("Correlation", "CORRELATION", precision = 2)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+vol = input.source(volume, "Volume")
+plot(ta.correlation(src, vol, length), "CORR", color = #7e57c2)
+hline(0, "Zero", color = #787B86)

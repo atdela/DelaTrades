@@ -1,0 +1,5 @@
+//@version=6
+indicator("Accumulation/Distribution", "ACCUMULATION DISTRIBUTION", precision = 0)
+denom = high - low
+adj = denom == 0.0 ? 0.0 : (close - low - (high - close)) / denom * volume
+plot(ta.cum(adj), "A/D", color = #2962ff)

@@ -1,0 +1,4 @@
+//@version=6
+indicator("Symmetric Weighted MA", "SWMA", overlay = true)
+src = input.source(close, "Source")
+plot(ta.swma(src), "SWMA", color = #2962ff, linewidth = 2)

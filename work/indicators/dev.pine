@@ -1,0 +1,6 @@
+//@version=6
+indicator("Mean Deviation", "MEAN DEV", precision = 4)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.dev(src, length), "MEAN DEV", color = #ff9800)
+hline(0, "Zero", color = #787B86)

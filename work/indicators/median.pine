@@ -1,0 +1,5 @@
+//@version=6
+indicator("Median", "MEDIAN", precision = 2)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.median(src, length), "MEDIAN", color = #7e57c2, linewidth = 2)

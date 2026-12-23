@@ -1,0 +1,6 @@
+//@version=6
+indicator("Change", "CHANGE", precision = 4)
+length = input.int(1, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.change(src, length), "CHANGE", color = #2962ff)
+hline(0, "Zero", color = #787B86)

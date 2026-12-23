@@ -1,0 +1,6 @@
+//@version=6
+indicator("Bars Since Lowest", "LOWEST BARS", precision = 0)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.lowestbars(src, length), "BARS", color = #ef5350)
+hline(0, "0", color = #787B86)

@@ -1,0 +1,5 @@
+//@version=6
+indicator("Highest", "HIGHEST", precision = 2)
+length = input.int(20, "Length", minval = 1)
+src = input.source(close, "Source")
+plot(ta.highest(src, length), "HIGHEST", color = #2962ff)

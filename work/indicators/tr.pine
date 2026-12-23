@@ -1,0 +1,4 @@
+//@version=6
+indicator("True Range", "TRUE RANGE", precision = 2)
+plot(ta.tr(true), "TR", color = #ff9800)
+hline(0, "Zero", color = #787B86)
