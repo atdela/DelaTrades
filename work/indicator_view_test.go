@@ -250,9 +250,9 @@ func TestIndicatorParamTipShowsOnHoverOnly(t *testing.T) {
 
 // The search finds kinds by their Chinese names too.
 func TestSearchKinds(t *testing.T) {
-	all := "MA EMA BOLL MACD RSI KDJ VOL AMO VPVR OI LIQ LIQMAP CVD VolZ SVWAP BigTrades OBI Absorb SpotPerp Heatmap WMA HMA VWMA VWAP KC DC Ichimoku SAR SuperTrend DMI Aroon Pivots HL StochRSI CCI WR ROC TRIX BIAS ATR OBV MFI CMF EMA Cross ST Strategy Trend Follow SMC Patterns Chan LinReg RSI Div"
-	for q, want := range map[string]string{"": all, "布林": "BOLL", "枢轴": "Pivots HL", "均线": "MA EMA MACD WMA HMA VWMA EMA Cross", "rsi": "RSI StochRSI RSI Div",
-		"抛物线": "SAR", "超级": "SuperTrend ST Strategy", "策略": "EMA Cross ST Strategy Trend Follow", "ichimoku": "Ichimoku", "成交量": "VOL AMO VPVR CVD VolZ SVWAP VWMA VWAP OBV MFI CMF",
+	all := "MA EMA BOLL MACD RSI KDJ VOL AMO VPVR OI LIQ LIQMAP CVD VolZ SVWAP BigTrades OBI Absorb SpotPerp Heatmap WMA HMA VWMA VWAP KC DC Ichimoku SAR SuperTrend DMI Aroon Pivots HL StochRSI CCI WR ROC TRIX BIAS ATR OBV MFI CMF EMA Cross ST Strategy Trend Follow SMC Patterns Chan LinReg RSI Div ALMA SWMA STDEV VARIANCE MEAN DEV MEDIAN PERCENT RANK HIGHEST LOWEST HIGHEST BARS LOWEST BARS RANGE CHANGE MOMENTUM STOCHASTIC CORRELATION TRUE RANGE BBW KCW CMO TSI ACCUMULATION DISTRIBUTION NEGATIVE VOLUME INDEX POSITIVE VOLUME INDEX"
+	for q, want := range map[string]string{"": all, "布林": "BOLL", "枢轴": "Pivots HL", "均线": "MA EMA MACD WMA HMA VWMA EMA Cross ALMA SWMA", "rsi": "RSI StochRSI RSI Div",
+		"抛物线": "SAR", "超级": "SuperTrend ST Strategy", "策略": "EMA Cross ST Strategy Trend Follow", "ichimoku": "Ichimoku", "成交量": "VOL AMO VPVR CVD VolZ SVWAP VWMA VWAP OBV MFI CMF ACCUMULATION DISTRIBUTION NEGATIVE VOLUME INDEX POSITIVE VOLUME INDEX",
 		"形态": "SMC Patterns Chan", "聪明钱": "SMC", "缠论": "Chan", "成交额": "AMO", "中枢": "Chan", "吞没": "Patterns", "线性回归": "LinReg", "背离": "CVD RSI Div", "zz": ""} {
 		var got []string
 		for _, k := range searchKinds(q) {

@@ -139,7 +139,7 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 ## DelaTrader vs. TradingView Desktop
 
-| Criterion | DelaTrader (v0.20.5) | TradingView Desktop (Free tier) |
+| Criterion | DelaTrader (v0.20.6) | TradingView Desktop (Free tier) |
 |---|---|---|
 | **Runtime & package size** | Native Go + MyGo binary (universal macOS DMG / Windows x64 and x86 ZIPs) | Electron / Chromium wrapper with larger footprint |
 | **Account & pricing** | MIT open-source, free, no login or API key for charting, no ads | Account required; paid plans unlock core charting limits |
@@ -171,11 +171,11 @@ The exchange validates tick size, quantity precision, minimum notional, permissi
 
 ## Download & Quick Start
 
-Download `v0.20.5` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
+Download `v0.20.6` from [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest):
 
-- **macOS 12+ (Apple Silicon and Intel)**: Download `DelaTrader-v0.20.5-macos-universal.dmg` and drag `DelaTrader.app` into **Applications** before opening.
-- **Windows 10 / 11 (x64)**: Download `DelaTrader-v0.20.5-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `DelaTrader.exe`.
-- **Windows 10 / 11 (x86, 32-bit)**: Download `DelaTrader-v0.20.5-windows-x86.zip`, extract to a user-writable folder, and launch `DelaTrader.exe`.
+- **macOS 12+ (Apple Silicon and Intel)**: Download `DelaTrader-v0.20.6-macos-universal.dmg` and drag `DelaTrader.app` into **Applications** before opening.
+- **Windows 10 / 11 (x64)**: Download `DelaTrader-v0.20.6-windows-x64.zip`, extract to a user-writable folder (avoid `Program Files` so in-app updates can replace the binary), and launch `DelaTrader.exe`.
+- **Windows 10 / 11 (x86, 32-bit)**: Download `DelaTrader-v0.20.6-windows-x86.zip`, extract to a user-writable folder, and launch `DelaTrader.exe`.
 - **Language & self-updates**: Follows OS locale automatically (English or Simplified Chinese; switchable under **Settings › Canvas › Language**). Checks GitHub on startup and every 12 hours, applying Ed25519-verified binary delta patches via **Settings › About**.
 
 ### Build from Source

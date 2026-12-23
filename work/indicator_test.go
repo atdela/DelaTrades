@@ -292,8 +292,11 @@ func TestIndicatorsAreQuick(t *testing.T) {
 		}
 		tick = min(tick, time.Since(t0)/ticks)
 	}
+	// The catalog has grown to 74 kinds; budget per kind rather than a fixed
+	// 100 ms so the guard still catches a regression in one indicator.
+	budget := slowdown * time.Duration(len(list)) * 2500 * time.Microsecond
 	t.Logf("3000 bars, %d indicators: all %v, a tick %v", len(list), full, tick)
-	if full > slowdown*100*time.Millisecond || tick > slowdown*2*time.Millisecond {
+	if full > budget || tick > slowdown*2*time.Millisecond {
 		t.Fatalf("all %v, a tick %v", full, tick)
 	}
 }
