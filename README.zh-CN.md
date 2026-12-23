@@ -140,7 +140,7 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 
 ## DelaTrader 与 TradingView 桌面版对比
 
-| 对比维度 | DelaTrader（v0.20.6） | TradingView 桌面版（免费档） |
+| 对比维度 | DelaTrader（v0.20.7） | TradingView 桌面版（免费档） |
 |---|---|---|
 | **底层架构与体积** | Go + MyGo 原生编译（macOS 通用安装包 / Windows x64 与 x86 ZIP） | Electron / Chromium 封装，体积与内存占用较大 |
 | **账号与订阅费用** | MIT 开源免费，看图免登录、免 API Key、无广告 | 需注册账号，多项核心功能需按月付费订阅 |
@@ -172,11 +172,11 @@ Binance 永续入场单的保护单在成交后另行提交。待保护记录保
 
 ## 下载安装与快速开始
 
-到 [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest) 下载最新版本（`v0.20.6`）：
+到 [GitHub Releases](https://github.com/atdela/DelaTrades/releases/latest) 下载最新版本（`v0.20.7`）：
 
-- **macOS 12 及以上（Apple 芯片与 Intel）**：下载 `DelaTrader-v0.20.6-macos-universal.dmg`，将 `DelaTrader.app` 拖进「应用程序」再打开。
-- **Windows 10 / 11（x64）**：下载 `DelaTrader-v0.20.6-windows-x64.zip`，解压到有写入权限的文件夹（如桌面或 `D:\DelaTrader`，勿放 `Program Files` 以免影响自动更新），双击 `DelaTrader.exe` 即可运行。
-- **Windows 10 / 11（x86，32 位）**：下载 `DelaTrader-v0.20.6-windows-x86.zip`，解压到有写入权限的文件夹后双击 `DelaTrader.exe` 运行。
+- **macOS 12 及以上（Apple 芯片与 Intel）**：下载 `DelaTrader-v0.20.7-macos-universal.dmg`，将 `DelaTrader.app` 拖进「应用程序」再打开。
+- **Windows 10 / 11（x64）**：下载 `DelaTrader-v0.20.7-windows-x64.zip`，解压到有写入权限的文件夹（如桌面或 `D:\DelaTrader`，勿放 `Program Files` 以免影响自动更新），双击 `DelaTrader.exe` 即可运行。
+- **Windows 10 / 11（x86，32 位）**：下载 `DelaTrader-v0.20.7-windows-x86.zip`，解压到有写入权限的文件夹后双击 `DelaTrader.exe` 运行。
 
 - **界面语言与自动更新**：默认随系统语言自动切换简体中文或 English（「设置 › 版面 › 语言」可手动改）。软件启动及每 12 小时自动检查 GitHub 新版，支持在「设置 › 关于」一键校验签名并增量更新重启。
 
@@ -367,9 +367,9 @@ CME 实时行情需要交易所付费授权，公开免费源（Yahoo、TradingV
 图标母版位于 [docs/icon.svg](docs/icon.svg) 与 [docs/icon-macos.svg](docs/icon-macos.svg)。改版本或图标后重新生成两份 `.syso`：
 
 ```powershell
-go run github.com/tc-hib/go-winres@v0.3.3 simply --arch amd64 --icon assets/icon.png --manifest gui --product-name DelaTrader --file-description "DelaTrader K 线图" --product-version 0.20.6 --file-version 0.20.6 --original-filename DelaTrader.exe
+go run github.com/tc-hib/go-winres@v0.3.3 simply --arch amd64 --icon assets/icon.png --manifest gui --product-name DelaTrader --file-description "DelaTrader K 线图" --product-version 0.20.7 --file-version 0.20.7 --original-filename DelaTrader.exe
 cd cmd/candleshim
-go run github.com/tc-hib/go-winres@v0.3.3 simply --arch amd64 --icon ../../assets/icon.png --manifest gui --product-name DelaTrader --file-description "DelaTrader（原 Candle）" --product-version 0.20.6 --file-version 0.20.6 --original-filename Candle.exe
+go run github.com/tc-hib/go-winres@v0.3.3 simply --arch amd64 --icon ../../assets/icon.png --manifest gui --product-name DelaTrader --file-description "DelaTrader（原 Candle）" --product-version 0.20.7 --file-version 0.20.7 --original-filename Candle.exe
 ```
 
 重新生成 macOS 图标：
@@ -392,18 +392,18 @@ go run tools/macicon.go docs/icon-macos.svg work/assets/icon-macos.png
 3. 生成或编辑 [`CHANGELOG.md`](CHANGELOG.md) 顶部的 `## <版本>` 说明：
 
    ```sh
-   dela-ai-release changelog 0.20.6
+   dela-ai-release changelog 0.20.7
    ```
 
 4. 一键测试、改版本号、提交打 tag 并发布：
 
    ```sh
    # 本机全并行签名构建 + 并发上传（私钥不出本机）
-   dela-ai-release cut 0.20.6 -mode local
+   dela-ai-release cut 0.20.7 -mode local
 
    # 或仅推送 tag，由 GitHub Actions (.github/workflows/release.yml) 双端并行构建发布
    # （需先在仓库 Secrets 配置 MYGO_UPDATER_PRIVATE_KEY）
-   dela-ai-release cut 0.20.6 -mode tag
+   dela-ai-release cut 0.20.7 -mode tag
    ```
 
 分步调用同样支持：`dela-ai-release bump <版本>`、`dela-ai-release build`、`dela-ai-release upload -publish`。私钥默认读取 `$HOME/Library/Application Support/mygo/update-keys/Candle/mygo-update.key` 或 `$HOME/.config/mygo/update-keys/mygo-update.key`（权限 600，绝不提交到仓库），也可通过 `MYGO_UPDATER_PRIVATE_KEY` 传入；公钥配置在 `work/mygo.json` 的 `updates.publicKey`。
